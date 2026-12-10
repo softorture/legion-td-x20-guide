@@ -13,12 +13,13 @@ DOCS = ROOT / "docs"
 PAGES = [  # key, title in the nav, folder under docs ('' = site root), markdown source or None
     ("cheat", "Основы", "", "README.md"),
     ("guide", "Гайд", "guide", "reference.md"),
+    ("captain", "Руль", "captain", "captain.md"),
     ("builds", "Билды по волнам", "builds", None),
     ("stats", "Статистика юнитов", "stats", None),
     ("tournament", "Турнирные факты", "tournament", "tournament.md"),
     ("research", "Подробный разбор", "research", "research.md"),
 ]
-LINKS = {"README.md": "", "reference.md": "guide/", "research.md": "research/", "tournament.md": "tournament/",
+LINKS = {"README.md": "", "reference.md": "guide/", "captain.md": "captain/", "research.md": "research/", "tournament.md": "tournament/",
          "https://softorture.github.io/legion-td-x20-guide/builds/": "builds/",
          "https://softorture.github.io/legion-td-x20-guide/stats/": "stats/", "https://softorture.github.io/legion-td-x20-guide/cheatsheet/": "", "https://softorture.github.io/legion-td-x20-guide/": "", "assets/": "assets/"}
 # kept for the stats page and the builds viewer, which carry their own light styles
@@ -532,6 +533,8 @@ _SVG = {
 }
 # section button icons by words in the heading, first match wins; unknown headings get no icon
 TOC_ICONS = [
+    ("что проверять", "svg:info"), ("арена", "svg:swords"), ("кинга", "new/i/king.png"), ("экономика", "new/i/wisp.png"),
+    ("за соперником", "svg:ask"), ("примеры с турниров", "svg:playg"),
     ("главное", "svg:bolt"), ("как читать", "svg:info"), ("словарь", "svg:book"), ("неизвестно", "svg:ask"),
     ("миф", "svg:check"), ("общий поток", "svg:swords"), ("вал по волнам", "svg:bars"),
     ("первая волна", "new/i/wave01.png"), ("маршрут", "new/i/wave05.png"), ("волны 10", "new/i/wave16.png"),
@@ -650,7 +653,9 @@ def render(src, depth):
 
 def page(key, src, depth):
     t, body, foot = render(src, depth)
-    return PAGE.format(title=html.escape(t), night_css=NIGHT_CSS, prose_css=PROSE_CSS, nav=nav(key, depth), body=body, footer=foot)
+    out = PAGE.format(title=html.escape(t), night_css=NIGHT_CSS, prose_css=PROSE_CSS, nav=nav(key, depth), body=body, footer=foot)
+    # a space inside a number such as 25 000 must not break a line
+    return re.sub(r"(?<=[\s>'(])(\d{1,3}) (\d{3})(?=[\s<.,:;)'])", "\\1\u00a0\\2", out)
 
 
 def cheatsheet(depth):
