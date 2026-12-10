@@ -188,6 +188,8 @@
   - при сильном засыле на 16-й кингу сначала качают атаку (Dark), его скилл лучше брать после 16-й, а свап кинга стоит сохранить на 16 и 17 волны;
   - 17-я волна сама по себе случайна: засыл в 15 000 иногда держат при 15 000 вала, а 10 000 пропускают при 20 000.
 
+Как стоят команды, пережившие засыл от 38 000 на 16-й и 17-й, видно на картинках в разделе [Примеры в билдах](#примеры-в-билдах).
+
 ### Примеры в билдах
 
 Расстановку можно посмотреть в [билдах по волнам](https://softorture.github.io/legion-td-x20-guide/builds/): ссылка открывает игру сразу на нужной волне и линии, а над линиями видно, сколько засыла пришло на каждую команду. Ниже линии, которые приняли крупный засыл, не пустили и держали вал от 80% рекомендованного.
@@ -199,6 +201,16 @@
 - Волна 8: [#393, зелёный, засыл 23 240](https://softorture.github.io/legion-td-x20-guide/builds/#g=393&w=8&p=6); [#1535, бирюзовый, засыл 17 320](https://softorture.github.io/legion-td-x20-guide/builds/#g=1535&w=8&p=2); [#295, жёлтый, засыл 16 800](https://softorture.github.io/legion-td-x20-guide/builds/#g=295&w=8&p=4).
 - Волна 9: [#1543, зелёный, засыл 33 560](https://softorture.github.io/legion-td-x20-guide/builds/#g=1543&w=9&p=6); [#1706, синий, засыл 27 360](https://softorture.github.io/legion-td-x20-guide/builds/#g=1706&w=9&p=1); [#815, розовый, засыл 27 340](https://softorture.github.io/legion-td-x20-guide/builds/#g=815&w=9&p=7).
 
+Так выглядят четыре линии из этого списка в момент волны. Крипы входят сверху, у красной черты: стенка стоит там, урон за ней. Справа от поля список юнитов линии с ценой.
+
+<div class="shots" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,470px),1fr))">
+<p><img src="assets/lanes/w04_2486_green.jpg" alt="Зелёный, Восток, волна 4" loading="lazy"><em>Волна 4, засыл 11 020. Три апнутых снайпера, Допли и Комодо стоят плотной группой у входа, Troll Fighter позади. Линия не пустила и ещё доела в миду. <a href="https://softorture.github.io/legion-td-x20-guide/builds/#g=2486&amp;w=4&amp;p=6">Открыть в билдах</a></em></p>
+<p><img src="assets/lanes/w06_2557_pink.jpg" alt="Розовый, Восток, волна 6" loading="lazy"><em>Волна 6, засыл 12 540. Впереди Greymane, за ним четыре апнутых снайпера и Blood Orc Warrior, сзади ряд лун. Линия доела в миду. <a href="https://softorture.github.io/legion-td-x20-guide/builds/#g=2557&amp;w=6&amp;p=7">Открыть в билдах</a></em></p>
+<p><img src="assets/lanes/w07_826_turquoise.jpg" alt="Бирюзовый, Запад, волна 7" loading="lazy"><em>Волна 7, засыл 19 880. Впереди два апнутых коня, Thrall и дубы, в середине турели и Medicine Man с аурой, сзади широкий ряд Ranger, Carrion Spitter и ос. <a href="https://softorture.github.io/legion-td-x20-guide/builds/#g=826&amp;w=7&amp;p=2">Открыть в билдах</a></em></p>
+<p><img src="assets/lanes/w09_1543_green.jpg" alt="Зелёный, Восток, волна 9" loading="lazy"><em>Волна 9, засыл 33 560. Впереди три апнутых коня и Royal Griffin, за ними осы, маврики и вода, сзади во всю ширину луны, Ranger и Colt. <a href="https://softorture.github.io/legion-td-x20-guide/builds/#g=1543&amp;w=9&amp;p=6">Открыть в билдах</a></em></p>
+</div>
+
+
 Команды, которые пережили самые крупные засылы на 16-й и 17-й и играли дальше:
 
 - [#2217, Запад, 17-я волна, засыл 40 700](https://softorture.github.io/legion-td-x20-guide/builds/#g=2217&w=17&p=0)
@@ -207,6 +219,13 @@
 - [#2102, Восток, 16-я волна, засыл 36 280](https://softorture.github.io/legion-td-x20-guide/builds/#g=2102&w=16&p=4)
 - [#2493, Запад, 16-я волна, засыл 35 520](https://softorture.github.io/legion-td-x20-guide/builds/#g=2493&w=16&p=0)
 - [#295, Восток, 16-я волна, засыл 35 260](https://softorture.github.io/legion-td-x20-guide/builds/#g=295&w=16&p=4)
+
+Вся команда Запада в двух из этих игр: четыре линии рядом, сверху вал и виспы с апами ламбера. На каждой линии клин: стенка у входа крипов, урон широким рядом сзади. Красная пунктирная рамка значит, что по золоту линия могла пустить, зелёная, что доела в миду.
+
+<div class="shots" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,470px),1fr))">
+<p><img src="assets/lanes/w16_153_west.jpg" alt="Запад, волна 16, игра 153" loading="lazy"><em>Волна 16, засыл 38 600. Вал по линиям от 14 880 до 16 105. <a href="https://softorture.github.io/legion-td-x20-guide/builds/#g=153&amp;w=16&amp;p=0">Открыть в билдах</a></em></p>
+<p><img src="assets/lanes/w17_2217_west.jpg" alt="Запад, волна 17, игра 2217" loading="lazy"><em>Волна 17, засыл 40 700. Вал по линиям от 17 855 до 18 915. <a href="https://softorture.github.io/legion-td-x20-guide/builds/#g=2217&amp;w=17&amp;p=0">Открыть в билдах</a></em></p>
+</div>
 
 По самой расстановке разница небольшая. Под засылом чаще текут линии, где почти весь вал стоит в первых восьми клетках от входа крипов: 18 из 55 таких линий против примерно 21% у остальных. Широкая расстановка на всю линию течёт чуть реже узкой.
 

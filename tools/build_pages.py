@@ -196,6 +196,9 @@ PROSE_CSS = """.prose{display:flex;flex-direction:column;gap:34px}
   .prose th,.prose td{padding:7px 9px}
   .prose h2{font-size:23px}
 }
+.prose p > img, .prose li > img{display:block;max-width:100%;height:auto;margin:10px 0 4px;border-radius:4px;box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.35)}
+.prose p > img + em, .prose p > img ~ em{display:block;font-style:normal;font-size:13.5px;color:var(--text-2);margin-bottom:6px}
+.prose .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 """
 
 # on a narrow screen a table that does not fit turns into stacked cards (first cell is the title, the rest get their column name)
@@ -750,7 +753,8 @@ def patch_nav(path, cur, depth):
 if __name__ == "__main__":
     (DOCS / "assets").mkdir(exist_ok=True)
     for f in (ROOT / "assets").glob("*"):
-        shutil.copy(f, DOCS / "assets" / f.name)
+        if f.is_dir(): shutil.copytree(f, DOCS / "assets" / f.name, dirs_exist_ok=True)
+        else: shutil.copy(f, DOCS / "assets" / f.name)
     for key, title, folder, src in PAGES:
         if not src:
             continue
