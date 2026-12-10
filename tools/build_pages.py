@@ -11,7 +11,7 @@ import markdown, markdown.extensions.toc
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 PAGES = [  # key, title in the nav, folder under docs ('' = site root), markdown source or None
-    ("cheat", "Шпаргалка", "cheatsheet", "README.md"),
+    ("cheat", "Основы", "cheatsheet", "README.md"),
     ("guide", "Гайд", "guide", "reference.md"),
     ("builds", "Билды по волнам", "builds", None),
     ("stats", "Статистика юнитов", "", None),
@@ -138,12 +138,28 @@ PROSE_CSS = """.prose{display:flex;flex-direction:column;gap:34px}
 .pc .col b{font-size:11.5px;font-weight:600;color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .pc .col img{width:24px;height:24px;border-radius:2px;box-shadow:0 0 0 1px var(--gold-dim)}
 .pc .col span{font-size:12px;color:var(--text-2)}
+.prose .tbl.stack{overflow:visible}
+.prose .tbl.stack table,.prose .tbl.stack tbody,.prose .tbl.stack tr,.prose .tbl.stack td{display:block;width:auto}
+.prose .tbl.stack thead{display:none}
+.prose .tbl.stack tr{padding:11px 14px 9px;border-bottom:1px solid var(--line)}
+.prose .tbl.stack tr:last-child{border-bottom:0}
+.prose .tbl.stack td{border:0;padding:3px 0 3px calc(38% + 10px);position:relative;min-height:1.5em;overflow-wrap:anywhere}
+.prose .tbl.stack td::before{content:attr(data-label);position:absolute;left:0;top:4px;width:38%;color:var(--text-2);font-size:12.5px;line-height:1.45}
+.prose .tbl.stack td:first-child{font-weight:600;font-size:15.5px;padding:0 0 6px;color:var(--text)}
+.prose .tbl.stack td:first-child::before{content:none}
+.prose .tbl.stack td:empty{display:none}
+.prose .tbl.stack .db{max-width:none}
 @media (max-width:700px){
   .pc .hb{grid-template-columns:96px 1fr 58px;gap:8px}
   .prose th,.prose td{padding:7px 9px}
   .prose h2{font-size:23px}
 }
 """
+
+# on a narrow screen a table that does not fit turns into stacked cards (first cell is the title, the rest get their column name)
+STACK_JS = """<script>(()=>{const mq=matchMedia('(max-width:700px)');
+function fit(){document.querySelectorAll('.prose .tbl').forEach(w=>{w.classList.remove('stack');if(!mq.matches||!w.offsetParent)return;if(w.scrollWidth>w.clientWidth+1)w.classList.add('stack');});}
+fit();addEventListener('load',fit);addEventListener('resize',fit);document.addEventListener('toggle',fit,true);if(document.fonts)document.fonts.ready.then(fit);})();</script>"""
 
 PAGE = """<!DOCTYPE html>
 <html lang="ru">
@@ -270,7 +286,8 @@ def parse_table(t):
 
 def build_table(head, rows, aligns=None):
     h = "<table><thead><tr>" + "".join(f"<th>{c}</th>" for c in head) + "</tr></thead><tbody>"
-    for r in rows: h += "<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>"
+    lab = lambda i: html.escape(strip(head[i]), quote=True) if i < len(head) else ""
+    for r in rows: h += "<tr>" + "".join(f'<td data-label="{lab(i)}">{c}</td>' for i, c in enumerate(r)) + "</tr>"
     return '<div class="tbl chamfer">' + h + "</tbody></table></div>"
 
 
@@ -462,7 +479,7 @@ CHARTS = {  # (markdown file, id of the heading the table sits under) -> builder
 
 def render(src, depth):
     text = (ROOT / src).read_text(encoding="utf-8")
-    text = re.sub(r"^\*\*\[Шпаргалка\].*\*\*\s*\n", "", text, flags=re.M)  # the markdown nav line is replaced by the page nav
+    text = re.sub(r"^\*\*\[(?:Шпаргалка|Основы)\].*\*\*\s*\n", "", text, flags=re.M)  # the markdown nav line is replaced by the page nav
     md = markdown.Markdown(extensions=["tables", "toc", "sane_lists"], extension_configs={"toc": {"slugify": markdown.extensions.toc.slugify_unicode}})
     body = md.convert(text)
     up = "../" * depth
@@ -518,7 +535,7 @@ def render(src, depth):
         if p.strip():
             sid = re.match(r'<h2 id="([^"]+)"', p).group(1)
             secs += f'<section aria-labelledby="{sid}">{p}</section>'
-    body = f'<header class="hero">{hero}</header>\n{toc}\n{secs}'
+    body = f'<header class="hero">{hero}</header>\n{toc}\n{secs}\n{STACK_JS}'
     return title, body, "\n".join(foot)
 
 
