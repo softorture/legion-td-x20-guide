@@ -129,6 +129,23 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;f
 .st .ch{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .st .ch b{font-size:20px;color:#9fdcb4}
 .st .ch small{display:block;font-size:12px;color:var(--text-2)}
+.cardlegend{margin:10px 0 0;font-size:14px;color:var(--text-2)}
+.cardlegend summary{cursor:pointer;color:var(--gold);font-weight:600;list-style:none}
+.cardlegend summary::before{content:"\25B8  ";}
+.cardlegend[open] summary::before{content:"\25BE  ";}
+.cardlegend p{margin:6px 0 0;max-width:80ch}
+.merc small{display:inline-flex;align-items:center;gap:2px}
+.merc small .li{width:13px;height:13px;margin:0;box-shadow:none}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;font-size:13.5px;color:var(--text-2)}
+.legend2 span{display:inline-flex;align-items:center;gap:4px}
+.ei{display:inline-block;width:16px;height:16px;vertical-align:-3px;border-radius:2px;box-shadow:0 0 0 1px var(--gold-dim)}
+.ei.half{opacity:.45}
+.st .txt .q{display:inline-flex;align-items:center;gap:3px;margin-right:8px;color:var(--text)}
+.st .txt .eco2,.st .txt .fill{display:flex;flex-wrap:wrap;align-items:center;gap:4px;color:var(--text);font-variant-numeric:tabular-nums}
+.fi{width:22px;height:22px;border-radius:2px;box-shadow:0 0 0 1px var(--gold-dim);margin-left:2px}
+.st .txt .corec,.corec{display:inline-flex;align-items:center;gap:2px;margin-left:6px;padding:0 6px;border-radius:3px;background:rgba(215,171,85,.14);color:var(--gold);font-size:13px;font-weight:600;vertical-align:1px}
+.st .ch .ei{width:18px;height:18px;margin-right:5px;vertical-align:-2px}
+
 .st.dim{opacity:.62}
 .st.dim .ch b{color:var(--text-2)}
 .st .tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:3px;background:rgba(224,89,77,.16);color:#f0b3ac;width:max-content}
@@ -187,10 +204,16 @@ footer{color:var(--text-2);font-size:14px;display:flex;flex-direction:column;gap
 </section>
 
 <section class="card chamfer" id="card" aria-live="polite"></section>
+<details class="cardlegend"><summary>Как читать карточку волны</summary>
+  <p><img class="ei" data-i="gold.png" alt=""> Вал: столько держат сильные игроки, которые до 9-й волны не текли. Слоты экономики: виспы вместе со стартовым и апы ламбера, как на табло.</p>
+  <p><img class="ei" data-i="lumber.png" alt=""> У наёмника цена в ламбере, красная цифра: доля от всего ламбера засыла на эту волну.</p>
+  <p>«Что ставить»: хай игры, юнит считается, если на него приходится от 15% вала линии (с 12-й волны от 8%); «текут» значит недобор золота больше 15% линии.</p>
+</details>
 
 <section>
   <h2>Старт на 750 золота под чемпа</h2>
-  <p class="sub">Составы на 1-ю волну почти из сотни хай игр и сколько игроков с каждым взяли чемпа. Цифра на иконке показывает, сколько таких юнитов стоит. Если основы мало, к ней добавляют юнит до нужного вала, а остаток золота уходит в виспов (50) и ап ламбера (60). Бледные строки: с этим составом чемпа берут заметно реже.</p>
+  <p class="sub">Составы на 1-ю волну почти из сотни хай игр. Если основы мало, к ней добавляют юнит до нужного вала, остаток золота уходит в виспов и апы ламбера. Бледные строки: с этим составом чемпа берут заметно реже.</p>
+  <p class="legend2" id="op-legend"></p>
   <div class="starts" id="openers" style="margin-top:14px"></div>
   <h3 class="rare">С этими стартами чемпа почти не берут</h3>
   <div class="starts" id="openers-rare" style="margin-top:10px"></div>
@@ -232,14 +255,14 @@ function rail(){
 }
 const ATK={'колющая':'atk_pierce','обычная':'atk_normal','магическая':'atk_magic','осадная':'atk_siege','хаос':'atk_chaos'}, ARM={'без брони':'arm_none','лёгкая':'arm_light','средняя':'arm_medium','тяжёлая':'arm_heavy','укреплённая':'arm_fort'};
 function tIco(f){return f?'<img class="tico" src="'+U+f+'.png" alt="" width="20" height="20">':'';}
-function mixh(m){return '<div class="merc">'+m.map(x=>'<span title="'+esc(x.n)+', '+x.p+' ламбера, '+pct(x.s)+' ламбера засыла"><img src="'+I+x.i+'" alt="">'+esc(x.n)+' <small>'+x.p+'</small><em>'+pct(x.s)+'</em></span>').join('')+'</div><p class="small" style="margin:6px 0 0">рядом с именем цена в ламбере, справа доля от всего ламбера засыла на эту волну</p>';}
+function mixh(m){return '<div class="merc">'+m.map(x=>'<span title="'+esc(x.n)+', '+x.p+' ламбера, '+pct(x.s)+' ламбера засыла"><img src="'+I+x.i+'" alt="">'+esc(x.n)+' <small><img class="li" src="'+I+'lumber.png" alt="ламбер">'+x.p+'</small><em>'+pct(x.s)+'</em></span>').join('')+'</div>';}
 function arenaCard(){
   const A=D.arena, H=A.high, P=A.pub;
   const lab={lo2:'отстаёт на 8 000 и больше',lo1:'отстаёт на 3 000 до 8 000',eq:'почти поровну, разница до 3 000',hi1:'опережает на 3 000 до 8 000',hi2:'опережает на 8 000 и больше'};
   const bars=['lo2','lo1','eq','hi1','hi2'].map(k=>{const [a,n]=H.bins[k];return '<div class="hbar win" title="'+a+' из '+n+'"><span>'+lab[k]+'</span><span class="t"><i style="width:'+(a/n*100)+'%"></i></span><b>'+pct(a/n)+'</b></div>';}).join('');
   let h='<div class="wave">'
    +'<div class="who"><div class="big arena-ic">'+SWORDS+'</div><div><h3>Арена</h3><p>после 10-й волны армии команд дерутся друг с другом, засыл идёт в этот бой</p>'
-   +'<div class="chips"><span class="chip">победа: +'+A.reward+' золота каждому</span><span class="chip">ничья: +'+A.draw+'</span><span class="chip">на арену засылают '+pct(H.send[0]/H.send[1])+' команд</span></div></div></div>'
+   +'<div class="chips"><span class="chip">победа <img class="tico" src="'+I+'gold.png" alt="" style="margin:0 4px">+'+A.reward+' каждому</span><span class="chip">ничья <img class="tico" src="'+I+'gold.png" alt="" style="margin:0 4px">+'+A.draw+'</span><span class="chip">на арену засылают '+pct(H.send[0]/H.send[1])+' команд</span></div></div></div>'
    +'<div class="block"><h4>Сколько ламбера шлёт команда</h4><div class="bignum"><img src="'+I+'lumber.png" alt="">'+sp(H.med)+'</div><p class="small" style="margin:8px 0 0">обычно от '+sp(H.q25)+' до '+sp(H.q75)+', обе команды вместе около '+sp(H.both)+'. В пабах команда шлёт около '+sp(P.med)+'.</p></div>'
    +'<div class="block"><h4>Чем засылают</h4>'+mixh(A.mix)+'</div>';
   h+='<div class="row"><div class="block"><h4>Кто забирает арену, по разнице в засыле</h4><div class="chart">'+bars+'</div>'
@@ -262,17 +285,16 @@ function unitsH(e){
   if(!u.good.length) return h+'<p class="small" style="margin:0">До этой волны доходит мало игр, сравнивать юниты не на чем.</p></div>';
   h+='<div class="uw">'+u.good.map(x=>ch(x,'текут '+pct(x.leak)+' против '+pct(u.avg))).join('')+'</div>';
   if(u.bad.length) h+='<h4 style="margin-top:12px">Чаще текут</h4><div class="uw bad">'+u.bad.map(x=>ch(x,'текут '+pct(x.leak)+' против '+pct(u.avg))).join('')+'</div>';
-  return h+'<p class="small" style="margin:8px 0 0">Хай игры. Юнит считается, если на него приходится от '+Math.round(u.thr*100)+'% вала линии; «текут» значит недобор золота больше 15% линии.</p></div>';
+  return h+'</div>';
 }
 function card(){
   if(cur==='a'){document.getElementById('card').innerHTML=arenaCard(); syncRail(); return;}
   const e=W[cur-1]; const [wi,lu]=e.eco.split('/').map(Number);
   let h='<div class="wave">'
    +'<div class="who"><div class="big"><img src="'+I+e.icon+'" alt=""></div><div><h3>Волна '+e.w+'</h3><p>'+esc(e.creep)+', '+e.count+' крипов на линию</p>'
-   +'<div class="chips">'+(e.atk?'<span class="chip">'+tIco(ATK[e.atk])+'атака: '+e.atk+'</span>':'')+(e.arm?'<span class="chip">'+tIco(ARM[e.arm])+'броня: '+e.arm+'</span>':'')+'<span class="chip">линия даёт '+sp(e.lane)+' золота</span>'+(e.champ_gold?'<span class="chip">чемп +'+e.champ_gold+'</span>':'')+'</div></div></div>'
-   +'<div class="block"><h4>Вал к началу волны</h4><div class="bignum"><img src="'+I+'gold.png" alt="">'+(e.val?sp(e.val):'нет данных')+'</div><p class="small" style="margin:8px 0 0">столько держат сильные игроки, которые до 9-й волны не текли</p></div>'
-   +'<div class="block"><h4>Экономика, как на табло: '+e.eco+'</h4>'+slots(wi,10,'wisp.png','виспов '+wi+' из 10')+slots(lu,9,'lumberup.png','апов ламбера '+lu+' из 9')
-   +'<p class="small" style="margin:6px 0 0">виспы вместе со стартовым и апы ламбера</p></div>';
+   +'<div class="chips">'+(e.atk?'<span class="chip">'+tIco(ATK[e.atk])+'атака: '+e.atk+'</span>':'')+(e.arm?'<span class="chip">'+tIco(ARM[e.arm])+'броня: '+e.arm+'</span>':'')+'<span class="chip" title="столько золота даёт линия за волну"><img class="tico" src="'+I+'gold.png" alt="">'+sp(e.lane)+' с линии</span>'+(e.champ_gold?'<span class="chip" title="награда за чемпа"><img class="tico" src="'+I+'champ.png" alt=""><img class="tico" src="'+I+'gold.png" alt="">+'+e.champ_gold+'</span>':'')+'</div></div></div>'
+   +'<div class="block"><h4>Вал к началу волны</h4><div class="bignum"><img src="'+I+'gold.png" alt="">'+(e.val?sp(e.val):'нет данных')+'</div></div>'
+   +'<div class="block"><h4>Экономика, как на табло</h4>'+slots(wi,10,'wisp.png','виспов '+wi+' из 10')+slots(lu,9,'lumberup.png','апов ламбера '+lu+' из 9')+'</div>';
   h+='<div class="row"><div class="block danger"><h4>Как часто здесь ломаются</h4>'
    +(e.tleak!=null?'<div class="dbar"><span>пускают на турнирах</span><b>'+pct(e.tleak)+'</b><span class="track"><i style="width:'+e.tleak*100+'%"></i></span></div>':'')
    +(e.w>=10?'<div class="dbar"><span>игр кончается на этой волне</span><b>'+pct(e.end)+'</b><span class="track"><i class="dark" style="width:'+e.end*100+'%"></i></span></div>':'')
@@ -299,16 +321,23 @@ function openers(){
   const G='<img class="gi" src="'+I+'gold.png" alt="золото" width="13" height="13">';
   const u=(x)=>'<span class="uc"><span class="u"><img src="'+U+x.i+'" alt="'+esc(x.nm||'')+'" title="'+esc(x.nm||'')+'" loading="lazy">'+(x.k>1?'<em>'+x.k+'</em>':'')+'</span>'
     +(x.pb!=null?'<span class="pr">'+G+x.pb+(x.pu!=null?'+'+x.pu:'')+'</span>':'')+'</span>';
-  const prl=(p)=>p?'<span class="prl">'+esc(p.base)+' '+G+p.bp+p.ups.map(x=>', ап'+(x.n?' до '+esc(x.n):'')+' '+G+'+'+x.g+', итого '+G+x.t+' за штуку').join('')+(p.ups.length?'':' за штуку')+'; основа стоит '+G+'<b>'+sp(p.core)+'</b></span>':'';
+  const IC=(f,t,cls)=>'<img class="'+(cls||'gi')+'" src="'+I+f+'" alt="'+t+'" title="'+t+'" width="16" height="16">';
+  const W=IC('wisp.png','висп','ei'), L=IC('lumberup.png','ап ламбера','ei'), Lh=IC('lumberup.png','ап ламбера у половины игроков','ei half'), CH=IC('champ.png','взяли чемпа','ei');
+  const ni=n=>{const f=(D.nick_icons||{})[n];return f?'<img class="fi" src="'+U+f+'" alt="'+esc(n)+'" title="'+esc(n)+'" width="22" height="22" loading="lazy">':esc(n);};
+  const wispx=x=>!x?'':'<span class="q">'+W+'×'+(x%1?Math.floor(x)+' или '+Math.ceil(x):x)+'</span>';
+  const lumx=x=>!x?'':(x===0.5?'<span class="q">'+Lh+'×1</span>':'<span class="q">'+L+'×'+(x%1?Math.floor(x)+' или '+Math.ceil(x):x)+'</span>');
   const row=(r,dim)=>{
     const good=r.c/r.n>=0.75;
+    const core=r.pr?'<span class="corec" title="столько стоит основа">'+G+sp(r.pr.core)+'</span>':'';
     return '<div class="st'+(good?'':' dim')+'"><div class="strip">'+r.units.map(x=>u(x)).join('')+'</div>'
-     +'<div class="txt"><b>'+esc(r.d)+'</b>'+prl(r.pr)
-     +(r.add>=60?'<span>плюс юнит примерно на '+sp(r.add)+' вала'+(r.top.length?': '+esc(r.top.join(', ')):'')+'</span>':'')
-     +'<span class="eco">всего около '+sp(r.val)+' вала, остальное: '+wisp(r.wisp)+', '+lum(r.lum)+'</span>'
+     +'<div class="txt"><b>'+esc(r.d)+' '+core+'</b>'
+     +(r.add>=60?'<span class="fill" title="плюс юнит до нужного вала">+'+G+'≈'+sp(r.add)+(r.top.length?' '+r.top.map(ni).join(''):'')+'</span>':'')
+     +'<span class="eco2" title="всего вала и что куплено на остаток">'+G+'≈'+sp(r.val)+' '+wispx(r.wisp)+' '+lumx(r.lum)+'</span>'
      +(!good&&!dim?'<span class="tag">чемпа берут реже</span>':'')+'</div>'
-     +'<div class="ch"><b>'+r.c+'</b> из '+r.n+'<small>взяли чемпа</small></div></div>';
+     +'<div class="ch" title="столько игроков с этим составом взяли чемпа">'+CH+'<b>'+r.c+'</b> из '+r.n+'</div></div>';
   };
+  const lg=document.getElementById('op-legend');
+  if(lg) lg.innerHTML='<span>'+G+'цена: под иконкой юнит и ап, рядом с составом вся основа</span><span>'+W+'висп '+G+'50</span><span>'+L+'ап ламбера '+G+'60</span><span>'+Lh+'ап у половины</span><span>'+CH+'взяли чемпа из стольких игроков</span>';
   const blk=(b,dim)=>'<div class="fam chamfer"><h3>'+esc(b.name)+'</h3>'+b.rows.map(r=>row(r,dim)).join('')+'</div>';
   document.getElementById('openers').innerHTML=D.openers.good.map(b=>blk(b,false)).join('');
   document.getElementById('openers-rare').innerHTML=D.openers.rare.map(b=>blk(b,true)).join('');
@@ -318,6 +347,7 @@ function under(){
   document.getElementById('under').innerHTML=D.under.map(x=>'<div class="hbar" title="'+x.a+' из '+x.n+'"><span>вал '+x.k+'</span><span class="t"><i style="width:'+(x.a/x.n/mx*100)+'%"></i></span><b>'+pct(x.a/x.n)+'</b></div>').join('')
    +'<p class="small" style="margin:0">Без засыла на тех же волнах текут 5 до 18%.</p>';
 }
+document.querySelectorAll('img[data-i]').forEach(e=>{e.src=I+e.dataset.i;});
 rail(); openers(); under();
 try{const m=location.hash.match(/w=(\d+|a)/); if(m) cur=m[1]==='a'?'a':Math.min(20,Math.max(1,+m[1]));}catch(_){}
 card();
