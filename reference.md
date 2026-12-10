@@ -169,6 +169,28 @@
   - при сильном засыле на 16-й кингу сначала качают атаку (Dark), его скилл лучше брать после 16-й, а свап кинга стоит сохранить на 16 и 17 волны;
   - 17-я волна сама по себе случайна: засыл в 15 000 иногда держат при 15 000 вала, а 10 000 пропускают при 20 000.
 
+### Примеры в билдах
+
+Расстановку можно посмотреть в [билдах по волнам](https://softorture.github.io/legion-td-x20-guide/builds/): ссылка открывает игру сразу на нужной волне и линии, а над линиями видно, сколько засыла пришло на каждую команду. Ниже линии, которые приняли крупный засыл, не пустили и держали вал от 80% рекомендованного.
+
+- Волна 4: [#2486, зелёный, засыл 11 020](https://softorture.github.io/legion-td-x20-guide/builds/#g=2486&w=4&p=6); [#525, жёлтый, засыл 6 160](https://softorture.github.io/legion-td-x20-guide/builds/#g=525&w=4&p=4); [#1903, фиолетовый, засыл 4 400](https://softorture.github.io/legion-td-x20-guide/builds/#g=1903&w=4&p=3).
+- Волна 5: [#2486, зелёный, засыл 9 980](https://softorture.github.io/legion-td-x20-guide/builds/#g=2486&w=5&p=6); [#43, розовый, засыл 8 820](https://softorture.github.io/legion-td-x20-guide/builds/#g=43&w=5&p=7); [#1035, зелёный, засыл 8 440](https://softorture.github.io/legion-td-x20-guide/builds/#g=1035&w=5&p=6).
+- Волна 6: [#2557, розовый, засыл 12 540](https://softorture.github.io/legion-td-x20-guide/builds/#g=2557&w=6&p=7); [#1591, фиолетовый, засыл 11 540](https://softorture.github.io/legion-td-x20-guide/builds/#g=1591&w=6&p=3); [#790, красный, засыл 10 760](https://softorture.github.io/legion-td-x20-guide/builds/#g=790&w=6&p=0).
+- Волна 7: [#826, бирюзовый, засыл 19 880](https://softorture.github.io/legion-td-x20-guide/builds/#g=826&w=7&p=2); [#2503, розовый, засыл 19 260](https://softorture.github.io/legion-td-x20-guide/builds/#g=2503&w=7&p=7); [#2041, бирюзовый, засыл 17 500](https://softorture.github.io/legion-td-x20-guide/builds/#g=2041&w=7&p=2).
+- Волна 8: [#393, зелёный, засыл 23 240](https://softorture.github.io/legion-td-x20-guide/builds/#g=393&w=8&p=6); [#1535, бирюзовый, засыл 17 320](https://softorture.github.io/legion-td-x20-guide/builds/#g=1535&w=8&p=2); [#295, жёлтый, засыл 16 800](https://softorture.github.io/legion-td-x20-guide/builds/#g=295&w=8&p=4).
+- Волна 9: [#1543, зелёный, засыл 33 560](https://softorture.github.io/legion-td-x20-guide/builds/#g=1543&w=9&p=6); [#846, розовый, засыл 30 120](https://softorture.github.io/legion-td-x20-guide/builds/#g=846&w=9&p=7); [#1706, синий, засыл 27 360](https://softorture.github.io/legion-td-x20-guide/builds/#g=1706&w=9&p=1).
+
+Команды, которые пережили самые крупные засылы на 16-й и 17-й:
+
+- [#2233, Восток, 17-я волна, засыл 52 660](https://softorture.github.io/legion-td-x20-guide/builds/#g=2233&w=17&p=4)
+- [#934, Восток, 16-я волна, засыл 41 340](https://softorture.github.io/legion-td-x20-guide/builds/#g=934&w=16&p=4)
+- [#2217, Запад, 17-я волна, засыл 40 700](https://softorture.github.io/legion-td-x20-guide/builds/#g=2217&w=17&p=0)
+- [#153, Запад, 16-я волна, засыл 38 600](https://softorture.github.io/legion-td-x20-guide/builds/#g=153&w=16&p=0)
+- [#1836, Запад, 17-я волна, засыл 38 560](https://softorture.github.io/legion-td-x20-guide/builds/#g=1836&w=17&p=0)
+- [#1339, Восток, 17-я волна, засыл 36 880](https://softorture.github.io/legion-td-x20-guide/builds/#g=1339&w=17&p=4)
+
+По самой расстановке разница небольшая. Под засылом чаще текут линии, где почти весь вал стоит в первых восьми клетках от входа крипов: 18 из 55 таких линий против примерно 21% у остальных. Широкая расстановка на всю линию течёт чуть реже узкой.
+
 ## Волны 10 до 20
 
 К 10-й волне эко закрыто: все 9 виспов и 9 апов ламбера. Дальше золото идёт в вал, а ламбер в засыл и апы короля.
