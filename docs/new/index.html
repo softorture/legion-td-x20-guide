@@ -41,9 +41,9 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.2;mar
 .sub{color:var(--text-2);margin:0;max-width:66ch}
 /* the wave rail */
 .rail-wrap{overflow-x:auto;scroll-snap-type:x proximity;padding:6px 2px 10px;margin:0 -2px}
-.rail{display:grid;grid-template-columns:repeat(10,minmax(48px,1fr)) 20px repeat(10,minmax(48px,1fr));gap:6px;min-width:1040px;align-items:end}
+.rail{display:grid;grid-template-columns:repeat(10,minmax(48px,1fr)) 30px repeat(10,minmax(48px,1fr));gap:6px;min-width:1040px;align-items:end}
 .gate{align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding-bottom:30px}
-.gate img{width:20px;height:20px;opacity:.85}
+.gate svg{width:30px;height:30px;filter:drop-shadow(0 0 6px rgba(215,171,85,.35))}
 .gate span{width:2px;flex:1;background:linear-gradient(var(--gold-dim),transparent)}
 .wv{all:unset;cursor:pointer;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 0 4px;border-radius:2px}
 .wv .meter{position:relative;width:100%;height:64px;display:flex;align-items:flex-end;justify-content:center}
@@ -138,7 +138,7 @@ footer{color:var(--text-2);font-size:14px;display:flex;flex-direction:column;gap
     <span><span class="bar"></span>доля игроков, пустивших на турнирах</span>
     <span><svg viewBox="0 0 16 16" width="16" height="16" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M2 12h12l1-8-4 3-3-5-3 5-4-3z" fill="#d7ab55"/></svg>чемпа берут больше половины сильных</span>
     <span><svg viewBox="0 0 16 16" width="16" height="16" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M3 1v14M3 2h9l-2 3 2 3H3" fill="none" stroke="#e0594d" stroke-width="2" stroke-linejoin="round"/></svg>волна, на которую засылает каждая третья команда и чаще</span>
-    <span><img src="i/arena.png" alt="">арена</span>
+    <span><svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:-5px;margin-right:6px" aria-hidden="true"><circle cx="12" cy="12" r="11.3" fill="#1c2a44" stroke="#d7ab55" stroke-width="1.1"/><g transform="translate(12 12) scale(.82) translate(-12 -12)"><path d="M4 4l2.6.5 9 9-2.1 2.1-9-9z" fill="#ece4d2"/><path d="M20 4l-2.6.5-9 9 2.1 2.1 9-9z" fill="#ece4d2"/><path d="M11.6 17.4l5.8-5.8M6.6 11.6l5.8 5.8" stroke="#d7ab55" stroke-width="2" stroke-linecap="round"/><path d="M15.6 15.6l3 3M8.4 15.6l-3 3" stroke="#d7ab55" stroke-width="2.4" stroke-linecap="round"/><circle cx="19.4" cy="19.4" r="1.5" fill="#d7ab55"/><circle cx="4.6" cy="19.4" r="1.5" fill="#d7ab55"/></g></svg>арена, бой команда на команду после 10-й волны</span>
   </div>
 </section>
 
@@ -165,6 +165,7 @@ footer{color:var(--text-2);font-size:14px;display:flex;flex-direction:column;gap
 <script>
 const D=JSON.parse(document.getElementById('data').textContent);
 const W=D.waves, U='../icons/', I='i/';
+const SWORDS='<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11.3" fill="#1c2a44" stroke="#d7ab55" stroke-width="1.1"/><g transform="translate(12 12) scale(.82) translate(-12 -12)"><path d="M4 4l2.6.5 9 9-2.1 2.1-9-9z" fill="#ece4d2"/><path d="M20 4l-2.6.5-9 9 2.1 2.1 9-9z" fill="#ece4d2"/><path d="M11.6 17.4l5.8-5.8M6.6 11.6l5.8 5.8" stroke="#d7ab55" stroke-width="2" stroke-linecap="round"/><path d="M15.6 15.6l3 3M8.4 15.6l-3 3" stroke="#d7ab55" stroke-width="2.4" stroke-linecap="round"/><circle cx="19.4" cy="19.4" r="1.5" fill="#d7ab55"/><circle cx="4.6" cy="19.4" r="1.5" fill="#d7ab55"/></g></svg>';
 const CROWN='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 12h12l1-8-4 3-3-5-3 5-4-3z" fill="#d7ab55"/></svg>', FLAG='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 1v14M3 2h9l-2 3 2 3H3" fill="none" stroke="#e0594d" stroke-width="2" stroke-linejoin="round"/></svg>';
 const MAXL=Math.max(...W.filter(e=>e.tleak!=null).map(e=>e.tleak));
 const sp=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
@@ -174,7 +175,7 @@ let cur=1;
 function rail(){
   let h='';
   W.forEach((e,k)=>{
-    if(e.w===11) h+='<div class="gate" aria-hidden="true"><img src="'+I+'arena.png" alt=""><span></span></div>';
+    if(e.w===11) h+='<div class="gate" title="арена: команда на команду" aria-hidden="true">'+SWORDS+'<span></span></div>';
     const has=e.tleak!=null;
     const marks=(e.champ>=0.5?'<span title="чемпа берут '+pct(e.champ)+'">'+CROWN+'</span>':'')+((e.send_share||0)>=0.3?'<span title="засылают '+pct(e.send_share)+' команд">'+FLAG+'</span>':'');
     h+='<button class="wv" data-w="'+e.w+'" aria-pressed="'+(e.w===cur)+'" aria-label="Волна '+e.w+(has?', пускают '+pct(e.tleak):'')+'">'
