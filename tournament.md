@@ -2,7 +2,7 @@
 
 **[Основы](README.md) · [Полный гайд](reference.md) · [Билды по волнам](https://softorture.github.io/legion-td-x20-guide/builds/) · [Статистика юнитов](https://softorture.github.io/legion-td-x20-guide/stats/) · [Турнирные факты](tournament.md)**
 
-Факты из записей турнирных игр на YouTube-канале Ilyshatheslayer_ltdx20. Концовки игр и слова комментаторов собраны по картинке и речи первых шести записей (около 30 часов, 27 доигранных игр). Точные пуски каждого игрока прочитаны с табло в 35 играх из восьми записей. Каждая ссылка открывает запись на нужной секунде.
+Факты из записей турнирных игр на YouTube: в основном канал Ilyshatheslayer_ltdx20, ещё onemoredota и HappyGhoull. Концовки игр и слова комментаторов собраны по картинке и речи первых шести записей (около 30 часов, 27 доигранных игр). Точные пуски каждого игрока прочитаны с табло примерно в 70 играх из 24 записей. Каждая ссылка открывает запись на нужной секунде.
 
 Рейтинг игроков по этим играм с поиском по нику, победами и частой ролью: [Рейтинг](https://softorture.github.io/legion-td-x20-guide/rating/).
 
@@ -36,22 +36,23 @@
 | Волна | Пустили |
 | --- | --- |
 | 2 | 10% |
-| 3 | 15% |
-| 4 | 34% |
-| 5 | 28% |
-| 6 | 24% |
-| 7 | 27% |
-| 8 | 44% |
-| 9 | 16% |
+| 3 | 14% |
+| 4 | 37% |
+| 5 | 29% |
+| 6 | 22% |
+| 7 | 26% |
+| 8 | 42% |
+| 9 | 19% |
 | 10 | 2% |
-| 11 | 16% |
-| 12 | 22% |
-| 13 | 31% |
-| 14 | 16% |
+| 11 | 15% |
+| 12 | 21% |
+| 13 | 30% |
+| 14 | 17% |
 | 15 | 19% |
 | 16 | 43% |
-| 17 | 47% |
-| 18 | 31% |
+| 17 | 41% |
+| 18 | 24% |
+| 19 | 47% |
 
 - Тяжелее всего турнирным игрокам дались 4-я, 8-я, 13-я, 16-я и 17-я волны: на каждой пускает примерно треть игроков и больше. [8-я волна, пустили шестеро из восьми](https://www.youtube.com/watch?v=G7Ov2d7UsQw&t=4779s)
 
@@ -59,8 +60,8 @@
     *Кадр из записи канала Ilyshatheslayer_ltdx20, [1:19:39](https://www.youtube.com/watch?v=G7Ov2d7UsQw&t=4779s)*
 
 - На 4-й и 5-й около двух третей пусков дал плановый корм: игрок нарочно держит вал ниже команды и пропускает волну в мид к дефам ради экономики. Подробнее в разделе [Корм](#корм-кто-быстрее-возвращается).
-- 10-я волна почти не течёт (2%), а сразу после арены, на 11-й и 12-й, пускает каждый пятый или шестой. [12-я волна, пустили пятеро](https://www.youtube.com/watch?v=4GUOxJmenlM&t=9946s)
-- До 18-й волны доходит меньше половины игр, поэтому 17-я и 18-я посчитаны по меньшему числу игроков. [Игра, дошедшая до 19-й](https://www.youtube.com/watch?v=8ExFc2Df0_M&t=7061s)
+- 10-я волна почти не течёт (2%), а сразу после арены, на 11-й и 12-й, пускает примерно каждый шестой. [12-я волна, пустили пятеро](https://www.youtube.com/watch?v=4GUOxJmenlM&t=9946s)
+- До 18-й волны доходит меньше половины игр, поэтому волны с 17-й посчитаны по меньшему числу игроков. [Игра, дошедшая до 19-й](https://www.youtube.com/watch?v=8ExFc2Df0_M&t=7061s)
 - Ранний засыл орками на 2-ю волну: в игре #73 левая команда заслала около 900 ламбера орками, Hermit и лучниками, одна линия правой команды пустила 19 крипов, три удержали чисто. [0:10:40](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=640s)
 
     ![2-я волна под засылом орками, на табло 243 моба у правой команды](assets/frames/wave2_orc_send_73.jpg)
@@ -73,23 +74,29 @@
 
 | Игрок | Игр в дефе | Волн без пуска | Волны засыла без пуска | Вал к рекомендованному | Момент |
 | --- | --- | --- | --- | --- | --- |
-| **BogHblu)** | 4 | 100% | 11 из 11 | 103% | [14-я, 7:45:12](https://www.youtube.com/watch?v=QXUw0QFohbE&t=27912s) |
-| **bakhzveR** | 3 | 98% | 7 из 7 | 99% | [13-я, 2:36:51](https://www.youtube.com/watch?v=G7Ov2d7UsQw&t=9411s) |
-| **Cpt_Bravo** | 4 | 96% | 10 из 10 | 103% | [8-я, 2:28:30](https://www.youtube.com/watch?v=QXUw0QFohbE&t=8910s) |
-| **onemo7e** | 7 | 94% | 21 из 21 | 105% | [17-я, 10:17:35](https://www.youtube.com/watch?v=QXUw0QFohbE&t=37055s) |
-| **-sASH** | 12 | 92% | 37 из 43 | 103% | [16-я, 3:00:58](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=10858s) |
-| **SAD_LOD** | 3 | 92% | 10 из 10 | 97% | [8-я, 1:22:14](https://www.youtube.com/watch?v=QXUw0QFohbE&t=4934s) |
-| **Veter** | 8 | 91% | 27 из 29 | 103% | [16-я, 3:00:58](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=10858s) |
-| **HappyGhoull** | 5 | 91% | 15 из 17 | 105% | [17-я, 1:54:01](https://www.youtube.com/watch?v=8ExFc2Df0_M&t=6841s) |
-| **He4CB** | 3 | 90% | 8 из 8 | 105% | [13-я, 0:47:09](https://www.youtube.com/watch?v=ZdqW8ejkbuk&t=2829s) |
+| **run-Vasya-run** | 5 | 97% | 13 из 14 | 103% | [17-я, 4:16:30](https://www.youtube.com/watch?v=s_cQtbrSTxo&t=15390s) |
+| **bakhzveR** | 4 | 96% | 9 из 10 | 100% | [13-я, 2:36:51](https://www.youtube.com/watch?v=G7Ov2d7UsQw&t=9411s) |
+| **Bobs** | 3 | 96% | 8 из 8 | 102% | [15-я, 1:41:52](https://www.youtube.com/watch?v=yE4G-aT2CXY&t=6112s) |
+| **samnek** | 11 | 93% | 29 из 33 | 104% | [17-я, 2:09:47](https://www.youtube.com/watch?v=LgWboDNkdjc&t=7787s) |
+| **[-toxic-]** | 8 | 93% | 23 из 26 | 99% | [16-я, 1:43:32](https://www.youtube.com/watch?v=CnXjfIi_5VY&t=6212s) |
+| **MARTINFCB** | 7 | 92% | 19 из 21 | 103% | [17-я, 1:01:54](https://www.youtube.com/watch?v=riXe96W3EYA&t=3714s) |
+| **BogHblu)** | 6 | 92% | 15 из 16 | 103% | [9-я, 2:25:10](https://www.youtube.com/watch?v=Dt5100cj0T0&t=8710s) |
+| **onemo7e** | 10 | 92% | 27 из 28 | 105% | [17-я, 10:17:35](https://www.youtube.com/watch?v=QXUw0QFohbE&t=37055s) |
+| **Veter** | 12 | 91% | 36 из 40 | 105% | [16-я, 3:00:58](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=10858s) |
+| **Cpt_Bravo** | 6 | 91% | 14 из 17 | 102% | [8-я, 2:28:30](https://www.youtube.com/watch?v=QXUw0QFohbE&t=8910s) |
+| **byshkass** | 4 | 90% | 9 из 10 | 105% | [9-я, 0:39:38](https://www.youtube.com/watch?v=LgWboDNkdjc&t=2378s) |
+| **-sASH** | 18 | 90% | 50 из 59 | 102% | [16-я, 3:00:58](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=10858s) |
 | **ilyshatheslayer** | 3 | 90% | 6 из 7 | 107% | [9-я, 6:32:49](https://www.youtube.com/watch?v=G7Ov2d7UsQw&t=23569s) |
-| **MARTINFCB** | 4 | 89% | 12 из 14 | 102% | [17-я, 1:01:54](https://www.youtube.com/watch?v=riXe96W3EYA&t=3714s) |
-| **N-O-O-O-B** | 4 | 88% | 10 из 11 | 99% | [8-я, 1:19:49](https://www.youtube.com/watch?v=G7Ov2d7UsQw&t=4789s) |
-| **_LTD_PRO_** | 4 | 88% | 9 из 11 | 99% | [13-я, 0:47:09](https://www.youtube.com/watch?v=ZdqW8ejkbuk&t=2829s) |
+| **HappyGhoull** | 6 | 89% | 19 из 21 | 103% | [17-я, 1:54:01](https://www.youtube.com/watch?v=8ExFc2Df0_M&t=6841s) |
+| **SOFA** | 9 | 88% | 18 из 25 | 103% | [15-я, 1:41:52](https://www.youtube.com/watch?v=yE4G-aT2CXY&t=6112s) |
+| **Frenk92** | 3 | 88% | 5 из 9 | 100% |  |
+| **N-O-O-O-B** | 7 | 88% | 18 из 20 | 99% | [8-я, 1:19:49](https://www.youtube.com/watch?v=G7Ov2d7UsQw&t=4789s) |
+| **ROYKSOPP** | 6 | 88% | 17 из 20 | 99% | [16-я, 1:52:28](https://www.youtube.com/watch?v=0twX10Pgzbw&t=6748s) |
+| **SAD_LOD** | 4 | 88% | 13 из 14 | 97% | [8-я, 1:22:14](https://www.youtube.com/watch?v=QXUw0QFohbE&t=4934s) |
 
-Дефа чаще всего ставят третьим и четвёртым игроком команды на табло: в этих слотах дефом играют 78% игроков, кормом только 4%. Корм почти всегда в первых двух слотах команды.
+Дефа чаще всего ставят третьим и четвёртым игроком команды на табло: в этих слотах дефом играют 76% игроков, кормом только 4%. Корм почти всегда в первых двух слотах команды.
 
-Среди дефов с 5 играми и больше линию лучше всех держат **onemo7e** (94% волн без пуска, все волны засыла чисто) и **-sASH** (92% в 12 играх). Самая сильная волна **-sASH** это 16-я, на которой пустили шесть игроков из восьми, а **-sASH** и **Veter** удержали свои линии. [16-я волна](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=10848s) Ещё у **-sASH** вал к 15-й волне в среднем на 5% выше лобби. [Игра без единого пуска](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=3214s)
+Среди дефов с 5 играми и больше линию лучше всех держат **run-Vasya-run** (97% волн без пуска в 5 играх, 13 из 14 волн засыла) и **samnek** (93% в 11 играх). У **-sASH** 90% волн без пуска в 18 играх в роли дефа. Самая сильная волна **-sASH** это 16-я, на которой пустили шесть игроков из восьми, а **-sASH** и **Veter** удержали свои линии. [16-я волна](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=10848s) Ещё у **-sASH** вал к 15-й волне в среднем на 5% выше лобби. [Игра без единого пуска](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=3214s)
 
 ![Табло сразу после 16-й волны](assets/frames/sash_wave16_hold.jpg)
 *Кадр из записи канала Ilyshatheslayer_ltdx20, [3:00:48](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=10848s)*
@@ -100,27 +107,31 @@
 
 | Игрок | Игр кормом | Без пуска с 6-й по 15-ю | Лучший возврат | Инк к 10-й к лобби | Момент |
 | --- | --- | --- | --- | --- | --- |
-| **Passion.LTD** | 5 | 78% | с 6-й | +6% | [6-я, 10:50:31](https://www.youtube.com/watch?v=QXUw0QFohbE&t=39031s) |
-| **xlopni_pastb** | 8 | 78% | с 6-й | +5% | [6-я, 2:22:08](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=8528s) |
-| **AGENTyC** | 4 | 78% | с 6-й | +2% | [6-я, 0:23:29](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=1409s) |
-| **Fox_logo** | 2 | 70% | с 13-й | +11% | [7-я, 10:52:41](https://www.youtube.com/watch?v=QXUw0QFohbE&t=39161s) |
-| **MoonNoob** | 5 | 70% | с 6-й | +9% | [6-я, 1:16:16](https://www.youtube.com/watch?v=QXUw0QFohbE&t=4576s) |
-| **Peqpsi** | 2 | 70% | с 7-й | +7% | [7-я, 6:13:20](https://www.youtube.com/watch?v=QXUw0QFohbE&t=22400s) |
+| **[-toxic-]** | 2 | 95% | с 5-й | +7% | [5-я, 0:12:38](https://www.youtube.com/watch?v=H5TW-y4kHxA&t=758s) |
+| **Veter** | 4 | 81% | с 6-й | +2% | [6-я, 1:34:46](https://www.youtube.com/watch?v=riXe96W3EYA&t=5686s) |
+| **Passion.LTD** | 6 | 78% | с 6-й | +5% | [6-я, 10:50:31](https://www.youtube.com/watch?v=QXUw0QFohbE&t=39031s) |
+| **AGENTyC** | 8 | 76% | с 6-й | +2% | [6-я, 0:23:29](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=1409s) |
+| **ROYKSOPP** | 2 | 75% | с 12-й | +36% | [12-я, 2:43:27](https://www.youtube.com/watch?v=CnXjfIi_5VY&t=9807s) |
+| **Gr1ff1N** | 4 | 75% | с 9-й | +1% | [6-я, 1:34:46](https://www.youtube.com/watch?v=riXe96W3EYA&t=5686s) |
+| **Cska924** | 3 | 75% | с 5-й | -16% | [5-я, 2:21:21](https://www.youtube.com/watch?v=CnXjfIi_5VY&t=8481s) |
+| **Peqpsi** | 4 | 72% | с 7-й | +6% | [7-я, 6:13:20](https://www.youtube.com/watch?v=QXUw0QFohbE&t=22400s) |
+| **xlopni_pastb** | 11 | 72% | с 6-й | +6% | [6-я, 2:22:08](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=8528s) |
+| **MoonNoob** | 6 | 72% | с 6-й | +6% | [6-я, 1:16:16](https://www.youtube.com/watch?v=QXUw0QFohbE&t=4576s) |
 | **Posilnee** | 3 | 70% | с 14-й | +4% | [6-я, 1:20:55](https://www.youtube.com/watch?v=8ExFc2Df0_M&t=4855s) |
 | **√Ck** | 2 | 70% | с 15-й | +4% | [15-я, 2:50:15](https://www.youtube.com/watch?v=QXUw0QFohbE&t=10215s) |
-| **Gr1ff1N** | 3 | 70% | с 10-й | +3% | [6-я, 1:34:46](https://www.youtube.com/watch?v=riXe96W3EYA&t=5686s) |
-| **run-Vasya-run** | 2 | 70% | с 5-й | +2% | [5-я, 2:24:11](https://www.youtube.com/watch?v=4GUOxJmenlM&t=8651s) |
 
-Сильнее всех экономику в роли корма разгоняли **braga** (инк к 10-й на 17% выше лобби) и **Fox_logo** (на 11%).
+Сильнее всех экономику в роли корма разгоняли **ROYKSOPP** (инк к 10-й на 36% выше лобби) и **braga** (инк к 10-й на 17% выше лобби).
+
 
 ### Кто разгонял экономику
 
 Во всех ролях сразу: инк игрока к 15-й волне по табло в сравнении со средним по лобби той же игры, игроки хотя бы с 3 играми. Ссылка ведёт на 15-ю волну игры, где отрыв был больше всего.
 
-- **ROYKSOPP** и **run-Vasya-run**: в среднем на 11% выше лобби (по 5 игр). [0:47:32](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=2852s)
-- **OverGoodSkill**: на 11% выше лобби (4 игры), к 10-й волне на 13%. [1:41:57](https://www.youtube.com/watch?v=G7Ov2d7UsQw&t=6117s)
-- **Posilnee**: на 9% выше лобби (4 игры). [1:47:12](https://www.youtube.com/watch?v=8ExFc2Df0_M&t=6432s)
-- **o_O[penza]O_o**: на 8% выше лобби (5 игр). [0:47:32](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=2852s)
+- **spongy9**: в среднем на 14% выше лобби (7 игр). [0:45:06](https://www.youtube.com/watch?v=Ay0BAXVGEIE&t=2706s)
+- **AKK-1**: в среднем на 10% выше лобби (3 игры). [0:43:37](https://www.youtube.com/watch?v=nu6127HpDgI&t=2617s)
+- **Fox_logo**: в среднем на 9% выше лобби (3 игры). [10:09:34](https://www.youtube.com/watch?v=QXUw0QFohbE&t=36574s)
+- **Zef**: в среднем на 8% выше лобби (3 игры). [0:43:37](https://www.youtube.com/watch?v=nu6127HpDgI&t=2617s)
+- **Cska924**: в среднем на 8% выше лобби (3 игры). [0:43:37](https://www.youtube.com/watch?v=nu6127HpDgI&t=2617s)
 
 ## Яркие моменты
 
@@ -132,7 +143,7 @@
 - **OverGoodSkill** удержал 16-ю волну, на которой пустили шесть игроков из восьми. [2:03:39](https://www.youtube.com/watch?v=riXe96W3EYA&t=7419s)
 - **N-O-O-O-B** удержал 6-ю и 8-ю волны, на каждой из которых пустили шесть игроков из восьми. [1:13:05](https://www.youtube.com/watch?v=G7Ov2d7UsQw&t=4385s)
 - **Veter** прошёл без пуска все 18 волн игры, которая потом дошла до бонусных волн. [1:57:53](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=7073s)
-- **MOKLAUD1988** прошёл без пуска 18 волн и к концу той же игры держал самый большой инк на табло за все прочитанные игры: 1 346. [1:51:57](https://www.youtube.com/watch?v=4GUOxJmenlM&t=6717s)
+- **MOKLAUD1988** прошёл без пуска 18 волн и к концу той же игры поднял инк до 1 346. [1:51:57](https://www.youtube.com/watch?v=4GUOxJmenlM&t=6717s)
 - **MARTINFCB** прошёл без пуска все 17 волн игры и удержал 17-ю, на которой пустили пятеро. [1:01:44](https://www.youtube.com/watch?v=riXe96W3EYA&t=3704s)
 
     ![Линия MARTINFCB после 17-й волны](assets/frames/martinfcb_wave17.jpg)
@@ -143,6 +154,13 @@
 - **onemo7e** за одну запись трижды прошёл всю игру без пуска, в одной из них вместе с **-sASH** и **Veter**. [0:45:35](https://www.youtube.com/watch?v=QXUw0QFohbE&t=2735s)
 - **onemo7e** и **HappyGhoull** удержали 17-ю волну, на которой пустили шесть игроков из восьми. [10:17:25](https://www.youtube.com/watch?v=QXUw0QFohbE&t=37045s)
 - **HappyGhoull**, **rioter31** и **Fox_logo** удержали 5-ю волну, на которой пустили пятеро. [10:47:25](https://www.youtube.com/watch?v=QXUw0QFohbE&t=38845s)
+- **spongy9** к 19-й волне довёл инк до 1 731, это самый большой инк на табло за все прочитанные игры. [капитанский турнир, 2:58:00](https://www.youtube.com/watch?v=Dt5100cj0T0&t=10680s)
+- **[-toxic-]** прошёл без пуска все 18 волн игры. [капитанский турнир, 4:22:11](https://www.youtube.com/watch?v=s_cQtbrSTxo&t=15731s)
+- **AKK-1** прошёл без пуска все 17 волн игры. [капитанский турнир, 4:06:39](https://www.youtube.com/watch?v=CnXjfIi_5VY&t=14799s)
+- **Tapali4** прошёл без пуска все 17 волн игры. [капитанский турнир, 0:51:22](https://www.youtube.com/watch?v=H5TW-y4kHxA&t=3082s)
+- **Frenk92** и **Zef** прошли без пуска все 17 волн одной игры. [капитанский турнир, 0:53:32](https://www.youtube.com/watch?v=nu6127HpDgI&t=3212s)
+- **NervniyRick** и **Ravenb** удержали 16-ю волну, на которой пустили шесть игроков из восьми. [капитанский турнир, 0:46:43](https://www.youtube.com/watch?v=fLvaMUQBQm8&t=2803s)
+- На 2-й волне пустили шестеро из восьми, а **run-Vasya-run** и **Veter** удержали свои линии. [капитанский турнир, 0:06:11](https://www.youtube.com/watch?v=0twX10Pgzbw&t=371s)
 - **Frenk92** собрал самый большой вал на табло за все прочитанные игры: 31 630 в бонусных волнах. [2:03:20](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=7400s)
 
     ![Табло бонусной волны с валом 31 630](assets/frames/frenk92_top_value.jpg)
@@ -184,6 +202,6 @@
 - [youtu.be/8ExFc2Df0_M](https://youtu.be/8ExFc2Df0_M): около 4,5 часа, турнирный день
 - [youtu.be/4GUOxJmenlM](https://youtu.be/4GUOxJmenlM): около 3 часов, турнирный день
 
-Табло 11,5-часовой записи турнирного дня ещё читается, её игры добавятся в таблицы выше.
+Здесь записи, из которых взяты слова комментаторов. Все турниры и записи, чьи табло прочитаны, перечислены со ссылками внизу страницы [Рейтинг](https://softorture.github.io/legion-td-x20-guide/rating/).
 
 Есть предложения, как улучшить гайд? Пишите в Telegram: [@rarealmatysnowflake](https://t.me/rarealmatysnowflake).
