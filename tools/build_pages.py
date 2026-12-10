@@ -68,10 +68,40 @@ PROSE_CSS = """.prose{display:flex;flex-direction:column;gap:34px}
 .prose .hero{display:flex;flex-direction:column;gap:10px}
 .prose h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0;max-width:30ch;text-wrap:balance}
 .prose .hero p{color:var(--text-2);font-size:17px;max-width:66ch;margin:0}
-.prose .toc{display:flex;flex-wrap:wrap;gap:6px}
-.prose .toc a{--cut:6px;font-size:14px;padding:4px 12px;background:var(--panel);color:var(--text-2);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line);
+.prose .toc{display:flex;flex-wrap:wrap;gap:8px}
+.prose .toc a{--cut:7px;display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;line-height:1.2;padding:6px 14px 6px 7px;background:linear-gradient(180deg,var(--raised),var(--panel));color:var(--text);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line);
   clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
-.prose .toc a:hover{color:var(--text);box-shadow:inset 0 0 0 1px var(--gold-dim)}
+.prose .toc a.noi{padding-left:14px}
+.prose .toc .ti{width:26px;height:26px;flex:none;border-radius:2px;display:grid;place-items:center;background:var(--night);box-shadow:0 0 0 1px var(--gold-dim)}
+.prose .toc .ti img{width:26px;height:26px;border-radius:2px;display:block}
+.prose .toc .ti svg{width:17px;height:17px;display:block}
+.prose .toc a:hover,.prose .toc a:focus-visible{outline:none;color:#fff;box-shadow:inset 0 0 0 1px var(--gold);background:linear-gradient(180deg,#2a4068,var(--raised))}
+.prose .toc a:hover .ti,.prose .toc a:focus-visible .ti{box-shadow:0 0 0 1px var(--gold)}
+@media (max-width:600px){
+  .prose .toc{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .prose .toc a{font-size:13.5px;padding:6px 8px 6px 6px;gap:8px}
+  .prose .toc a.noi{padding-left:10px}
+}
+/* tournament cards */
+.prose .quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:4px 0 16px}
+.prose .qc{--cut:9px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);padding:14px 18px 16px;margin:0;display:flex;flex-direction:column;gap:12px}
+.prose .qc .qm{font-family:var(--display);font-size:46px;line-height:.5;height:16px;color:var(--gold);opacity:.6}
+.prose .qc p{margin:0;font-size:16px;max-width:none;flex:1}
+.prose .qc strong,.prose .facts strong{color:var(--gold);font-weight:700}
+.prose .tbtn{--cut:6px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 9px;background:var(--raised);color:var(--text);text-decoration:none;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 1px var(--gold-dim);
+  clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
+.prose .tbtn svg{width:14px;height:14px;flex:none}
+.prose .tbtn:hover,.prose .tbtn:focus-visible{outline:none;color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.prose .facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:4px 0 16px;padding:0;list-style:none}
+.prose .facts li{margin:0;padding:13px 15px;background:var(--panel);box-shadow:inset 3px 0 0 var(--gold),inset 0 0 0 1px var(--line);max-width:none}
+.prose .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:4px 0 16px}
+.prose .vid{--cut:9px;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:12px 14px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;color:var(--text)}
+.prose .vid .pl{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(224,89,77,.14);box-shadow:inset 0 0 0 1px var(--red)}
+.prose .vid .pl svg{width:16px;height:16px;margin-left:3px}
+.prose .vid b{display:block;font-weight:600;font-size:15px}
+.prose .vid span{font-size:14px;color:var(--text-2)}
+.prose .vid:hover,.prose .vid:focus-visible{outline:none;box-shadow:inset 0 0 0 1px var(--gold)}
+.prose img.wvi{display:inline-block;width:20px;height:20px;border-radius:2px;vertical-align:-5px;margin-right:5px;box-shadow:0 0 0 1px var(--gold-dim)}
 .prose section{display:flex;flex-direction:column;gap:0;scroll-margin-top:16px}
 .prose h2{font-family:var(--display);font-weight:700;font-size:27px;line-height:1.2;margin:0 0 12px;text-wrap:balance;display:flex;align-items:center;gap:12px}
 .prose h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold-dim),transparent)}
@@ -488,6 +518,71 @@ CHARTS = {  # (markdown file, id of the heading the table sits under) -> builder
 }
 
 
+_SVG = {
+    "bolt": '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 1 3 9h4l-1 6 6.5-8h-4z" fill="#d7ab55"/></svg>',
+    "check": '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5 5.5 12 9 5" fill="none" stroke="#4fb575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m10 9 4 4m0-4-4 4" stroke="#e0594d" stroke-width="2" stroke-linecap="round"/></svg>',
+    "bars": '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14h12" stroke="#8c7342" stroke-width="1.4"/><rect x="3" y="8" width="2.6" height="5" fill="#d7ab55"/><rect x="6.7" y="5" width="2.6" height="8" fill="#d7ab55"/><rect x="10.4" y="2" width="2.6" height="11" fill="#d7ab55"/></svg>',
+    "info": '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="none" stroke="#d7ab55" stroke-width="1.4"/><path d="M8 7v4.5" stroke="#ece4d2" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="4.6" r="1.1" fill="#ece4d2"/></svg>',
+    "book": '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.2c2.2-.8 4.2-.6 6 .8 1.8-1.4 3.8-1.6 6-.8V13c-2.2-.8-4.2-.6-6 .8-1.8-1.4-3.8-1.6-6-.8z" fill="none" stroke="#d7ab55" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 4v9.6" stroke="#d7ab55" stroke-width="1.1"/></svg>',
+    "ask": '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.6 5.6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6" fill="none" stroke="#d7ab55" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="12.8" r="1.1" fill="#d7ab55"/></svg>',
+    "star": '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m8 1.6 1.9 4.1 4.5.5-3.4 3 1 4.4L8 11.4l-4 2.2 1-4.4-3.4-3 4.5-.5z" fill="#d7ab55"/></svg>',
+    "swords": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l2.6.5 9 9-2.1 2.1-9-9z" fill="#ece4d2"/><path d="M20 4l-2.6.5-9 9 2.1 2.1 9-9z" fill="#ece4d2"/><path d="M15.6 15.6l3 3M8.4 15.6l-3 3" stroke="#d7ab55" stroke-width="2.4" stroke-linecap="round"/></svg>',
+    "play": '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="#e0594d"/></svg>',
+    "playg": '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>',
+}
+# section button icons by words in the heading, first match wins; unknown headings get no icon
+TOC_ICONS = [
+    ("главное", "svg:bolt"), ("как читать", "svg:info"), ("словарь", "svg:book"), ("неизвестно", "svg:ask"),
+    ("миф", "svg:check"), ("общий поток", "svg:swords"), ("вал по волнам", "svg:bars"),
+    ("первая волна", "new/i/wave01.png"), ("маршрут", "new/i/wave05.png"), ("волны 10", "new/i/wave16.png"),
+    ("опасные", "new/i/wave17.png"), ("ломаются", "new/i/wave17.png"),
+    ("держать", "new/i/merc_ballista.png"), ("засыл", "new/i/merc_behemoth.png"),
+    ("виспы", "new/i/wisp.png"), ("ламб", "new/i/lumberup.png"),
+    ("чемп", "new/i/champ.png"), ("король", "new/i/king.png"), ("геро", "svg:star"),
+    ("лики", "new/i/gold.png"), ("золот", "new/i/gold.png"),
+    ("ролл", "icons/BTNSummonWaterElemental.png"), ("тир", "icons/BTNSummonWaterElemental.png"),
+]
+
+
+def toc_link(i, t, up):
+    label = re.sub("<[^>]+>", "", t); k = label.lower()
+    ico = next((v for w, v in TOC_ICONS if w in k), None)
+    if not ico:
+        return f'<a class="noi" href="#{i}">{label}</a>'
+    inner = _SVG[ico[4:]] if ico.startswith("svg:") else f'<img src="{up}{ico}" alt="">'
+    return f'<a href="#{i}"><span class="ti">{inner}</span>{label}</a>'
+
+
+def tournament_cards(body, up):
+    """lists on the tournament page become cards: quotes with a timestamp button, videos, short facts"""
+    ts = re.compile(r'\s*<a href="(https://youtu\.be/[^"]+[?&]t=\d+)">([^<]+)</a>\s*\.?\s*$', re.S)
+    vid = re.compile(r'^\s*<a href="(https://youtu\.be/[^"?]+)">([^<]+)</a>\s*:?\s*(.*)$', re.S)
+
+    def ul(m):
+        items = re.findall(r"<li>(.*?)</li>", m.group(1), re.S)
+        if not items or "<ul" in m.group(1):
+            return m.group(0)
+        if all(ts.search(x) for x in items):
+            cards = ""
+            for x in items:
+                t = ts.search(x); text = x[:t.start()].strip()
+                cards += (f'<figure class="qc chamfer"><span class="qm" aria-hidden="true">“</span><p>{text}</p>'
+                          f'<a class="tbtn" href="{t.group(1)}" title="Открыть запись на этой секунде">{_SVG["playg"]}{t.group(2)}</a></figure>')
+            return f'<div class="quotes">{cards}</div>'
+        if all(vid.match(x) for x in items):
+            cards = ""
+            for x in items:
+                v = vid.match(x); about = v.group(3).strip()
+                cards += (f'<a class="vid chamfer" href="{v.group(1)}"><span class="pl">{_SVG["play"]}</span>'
+                          f'<span><b>{about[:1].upper() + about[1:] if about else v.group(2)}</b><span>{v.group(2)}</span></span></a>')
+            return f'<div class="vids">{cards}</div>'
+        return f'<ul class="facts">{m.group(1)}</ul>'
+    body = re.sub(r"<ul>(.*?)</ul>", ul, body, flags=re.S)
+    # creep icon next to a wave number in running text
+    rx = re.compile(r"(?<![\d/.,:])(20|1\d|[1-9])-(я|ю|й|ой|ую)(?=(?:(?:,| и) (?:20|1\d|[1-9])-(?:я|ю|й|ой|ую))* волн)")
+    return text_sub(body, rx, lambda m: f'<span class="nw"><img class="wvi" src="{up}new/i/wave{int(m.group(1)):02d}.png" alt="">{m.group(0)}</span>')
+
+
 def render(src, depth):
     text = (ROOT / src).read_text(encoding="utf-8")
     text = re.sub(r"^\*\*\[(?:Шпаргалка|Основы)\].*\*\*\s*\n", "", text, flags=re.M)  # the markdown nav line is replaced by the page nav
@@ -534,12 +629,15 @@ def render(src, depth):
     body = text_sub(body, re.compile(r"(?<![\d/])(10)/(\d{1,2})(?![\d/%])"),
                     lambda m: f'<span class="nw" title="{m.group(1)} виспов, {m.group(2)} апов ламбера"><img class="ei" src="{up}new/i/wisp.png" alt="">{m.group(1)}/<img class="ei" src="{up}new/i/lumberup.png" alt="">{m.group(2)}</span>')
 
+    if src == "tournament.md":
+        body = tournament_cards(body, up)
+
     # hero, contents and sections
     title = re.sub("<[^>]+>", "", re.search(r"<h1[^>]*>(.*?)</h1>", body).group(1))
     first = body.find("<h2")
     hero, rest = (body[:first], body[first:]) if first >= 0 else (body, "")
     heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', rest)
-    toc = ('<nav class="toc" aria-label="Содержание">' + "".join(f'<a href="#{i}">{re.sub("<[^>]+>", "", t)}</a>' for i, t in heads) + "</nav>") if len(heads) >= 5 else ""
+    toc = ('<nav class="toc" aria-label="Содержание">' + "".join(toc_link(i, t, up) for i, t in heads) + "</nav>") if len(heads) >= 5 else ""
     parts = re.split(r'(?=<h2 id=")', rest)
     secs = ""
     for p in parts:

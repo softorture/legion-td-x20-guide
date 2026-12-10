@@ -40,10 +40,40 @@ footer p{margin:0}
 .prose .hero{display:flex;flex-direction:column;gap:10px}
 .prose h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0;max-width:30ch;text-wrap:balance}
 .prose .hero p{color:var(--text-2);font-size:17px;max-width:66ch;margin:0}
-.prose .toc{display:flex;flex-wrap:wrap;gap:6px}
-.prose .toc a{--cut:6px;font-size:14px;padding:4px 12px;background:var(--panel);color:var(--text-2);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line);
+.prose .toc{display:flex;flex-wrap:wrap;gap:8px}
+.prose .toc a{--cut:7px;display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;line-height:1.2;padding:6px 14px 6px 7px;background:linear-gradient(180deg,var(--raised),var(--panel));color:var(--text);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line);
   clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
-.prose .toc a:hover{color:var(--text);box-shadow:inset 0 0 0 1px var(--gold-dim)}
+.prose .toc a.noi{padding-left:14px}
+.prose .toc .ti{width:26px;height:26px;flex:none;border-radius:2px;display:grid;place-items:center;background:var(--night);box-shadow:0 0 0 1px var(--gold-dim)}
+.prose .toc .ti img{width:26px;height:26px;border-radius:2px;display:block}
+.prose .toc .ti svg{width:17px;height:17px;display:block}
+.prose .toc a:hover,.prose .toc a:focus-visible{outline:none;color:#fff;box-shadow:inset 0 0 0 1px var(--gold);background:linear-gradient(180deg,#2a4068,var(--raised))}
+.prose .toc a:hover .ti,.prose .toc a:focus-visible .ti{box-shadow:0 0 0 1px var(--gold)}
+@media (max-width:600px){
+  .prose .toc{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .prose .toc a{font-size:13.5px;padding:6px 8px 6px 6px;gap:8px}
+  .prose .toc a.noi{padding-left:10px}
+}
+/* tournament cards */
+.prose .quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:4px 0 16px}
+.prose .qc{--cut:9px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);padding:14px 18px 16px;margin:0;display:flex;flex-direction:column;gap:12px}
+.prose .qc .qm{font-family:var(--display);font-size:46px;line-height:.5;height:16px;color:var(--gold);opacity:.6}
+.prose .qc p{margin:0;font-size:16px;max-width:none;flex:1}
+.prose .qc strong,.prose .facts strong{color:var(--gold);font-weight:700}
+.prose .tbtn{--cut:6px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 9px;background:var(--raised);color:var(--text);text-decoration:none;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 1px var(--gold-dim);
+  clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
+.prose .tbtn svg{width:14px;height:14px;flex:none}
+.prose .tbtn:hover,.prose .tbtn:focus-visible{outline:none;color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.prose .facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:4px 0 16px;padding:0;list-style:none}
+.prose .facts li{margin:0;padding:13px 15px;background:var(--panel);box-shadow:inset 3px 0 0 var(--gold),inset 0 0 0 1px var(--line);max-width:none}
+.prose .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:4px 0 16px}
+.prose .vid{--cut:9px;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:12px 14px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;color:var(--text)}
+.prose .vid .pl{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(224,89,77,.14);box-shadow:inset 0 0 0 1px var(--red)}
+.prose .vid .pl svg{width:16px;height:16px;margin-left:3px}
+.prose .vid b{display:block;font-weight:600;font-size:15px}
+.prose .vid span{font-size:14px;color:var(--text-2)}
+.prose .vid:hover,.prose .vid:focus-visible{outline:none;box-shadow:inset 0 0 0 1px var(--gold)}
+.prose img.wvi{display:inline-block;width:20px;height:20px;border-radius:2px;vertical-align:-5px;margin-right:5px;box-shadow:0 0 0 1px var(--gold-dim)}
 .prose section{display:flex;flex-direction:column;gap:0;scroll-margin-top:16px}
 .prose h2{font-family:var(--display);font-weight:700;font-size:27px;line-height:1.2;margin:0 0 12px;text-wrap:balance;display:flex;align-items:center;gap:12px}
 .prose h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold-dim),transparent)}
@@ -150,32 +180,17 @@ footer p{margin:0}
 
 <section aria-labelledby="как-заканчивались-игры"><h2 id="как-заканчивались-игры">Как заканчивались игры</h2>
 <div class="pc chamfer"><h4>Сколько турнирных игр закончилось на каждой волне</h4><div class="hb w" title="Волна 15: 3 из 26 игр"><span class="wl"><img src="../new/i/wave15.png" alt="">15</span><span class="t"><i style="width:33.33%;background:#bb8a30"></i></span><b>3</b></div><div class="hb w" title="Волна 16: 5 из 26 игр"><span class="wl"><img src="../new/i/wave16.png" alt="">16</span><span class="t"><i style="width:55.56%;background:#bb8a30"></i></span><b>5</b></div><div class="hb w" title="Волна 17: 9 из 26 игр"><span class="wl"><img src="../new/i/wave17.png" alt="">17</span><span class="t"><i style="width:100.00%;background:#bb8a30"></i></span><b>9</b></div><div class="hb w" title="Волна 18: 3 из 26 игр"><span class="wl"><img src="../new/i/wave18.png" alt="">18</span><span class="t"><i style="width:33.33%;background:#bb8a30"></i></span><b>3</b></div><div class="hb w" title="Волна 19: 4 из 26 игр"><span class="wl"><img src="../new/i/wave19.png" alt="">19</span><span class="t"><i style="width:44.44%;background:#bb8a30"></i></span><b>4</b></div><div class="hb w" title="Волна 20: 2 из 26 игр"><span class="wl"><img src="../new/i/wave20.png" alt="">20</span><span class="t"><i style="width:22.22%;background:#bb8a30"></i></span><b>2</b></div></div><details class="raw"><summary>Таблица</summary><div class="tbl chamfer"><table><thead><tr><th>Последняя волна</th><th>Игр</th></tr></thead><tbody><tr><td data-label="Последняя волна">15</td><td data-label="Игр">3</td></tr><tr><td data-label="Последняя волна">16</td><td data-label="Игр">5</td></tr><tr><td data-label="Последняя волна">17</td><td data-label="Игр">9</td></tr><tr><td data-label="Последняя волна">18</td><td data-label="Игр">3</td></tr><tr><td data-label="Последняя волна">19</td><td data-label="Игр">4</td></tr><tr><td data-label="Последняя волна">20</td><td data-label="Игр">2</td></tr></tbody></table></div></details>
-<ul>
-<li>17-я волна решила треть турнирных игр, ровно как в обычных хай играх (там 31%).</li>
+<ul class="facts">
+<li><span class="nw"><img class="wvi" src="../new/i/wave17.png" alt="">17-я</span> волна решила треть турнирных игр, ровно как в обычных хай играх (там 31%).</li>
 <li>Ещё одна игра дошла до бонусных волн после 20-й.</li>
 <li>Восток выиграл 19 игр из 27. В 94 обычных хай играх стороны равны (48 побед Запада на 46 побед Востока), так что дело скорее в составах команд, чем в карте.</li>
 </ul>
 </section><section aria-labelledby="кого-отметили-комментаторы"><h2 id="кого-отметили-комментаторы">Кого отметили комментаторы</h2>
-<ul>
-<li>Билд Джеффри универсален: уверенно держит 6-ю, 7-ю и 8-ю волны. <a href="https://youtu.be/3BAc1aXJSaw?t=4527">1:15:27</a></li>
-<li>У Русика очень лёгкий деф 5-й волны благодаря подходящему билду. <a href="https://youtu.be/QXUw0QFohbE?t=20173">5:36:13</a></li>
-<li>Русику на связке медузы с тремя катами можно спокойно брать чемпа на 7-й волне. <a href="https://youtu.be/QXUw0QFohbE?t=15281">4:14:41</a></li>
-<li>У команды HappyGhoul хороший пик под деф 17-й волны. <a href="https://youtu.be/QXUw0QFohbE?t=15712">4:21:52</a></li>
-<li>У Овера крепкий передний ряд, катапульты, пирс под козами и хилки, поэтому 17-я волна ему не так страшна. <a href="https://youtu.be/riXe96W3EYA?t=3188">0:53:08</a></li>
-<li>По расчётам комментатора, к 17-й волне лучше всех в команде подготовлен Мартин. <a href="https://youtu.be/riXe96W3EYA?t=10920">3:02:00</a></li>
-<li>На арене после 10-й волны у Fox_logo много турелей и пирса, и это даёт ему преимущество. <a href="https://youtu.be/QXUw0QFohbE?t=39721">11:02:01</a></li>
-</ul>
+<div class="quotes"><figure class="qc chamfer"><span class="qm" aria-hidden="true">“</span><p>Билд Джеффри универсален: уверенно держит <span class="nw"><img class="wvi" src="../new/i/wave06.png" alt="">6-ю</span>, <span class="nw"><img class="wvi" src="../new/i/wave07.png" alt="">7-ю</span> и <span class="nw"><img class="wvi" src="../new/i/wave08.png" alt="">8-ю</span> волны.</p><a class="tbtn" href="https://youtu.be/3BAc1aXJSaw?t=4527" title="Открыть запись на этой секунде"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>1:15:27</a></figure><figure class="qc chamfer"><span class="qm" aria-hidden="true">“</span><p>У Русика очень лёгкий деф <span class="nw"><img class="wvi" src="../new/i/wave05.png" alt="">5-й</span> волны благодаря подходящему билду.</p><a class="tbtn" href="https://youtu.be/QXUw0QFohbE?t=20173" title="Открыть запись на этой секунде"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>5:36:13</a></figure><figure class="qc chamfer"><span class="qm" aria-hidden="true">“</span><p>Русику на связке медузы с тремя катами можно спокойно брать чемпа на <span class="nw"><img class="wvi" src="../new/i/wave07.png" alt="">7-й</span> волне.</p><a class="tbtn" href="https://youtu.be/QXUw0QFohbE?t=15281" title="Открыть запись на этой секунде"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>4:14:41</a></figure><figure class="qc chamfer"><span class="qm" aria-hidden="true">“</span><p>У команды HappyGhoul хороший пик под деф <span class="nw"><img class="wvi" src="../new/i/wave17.png" alt="">17-й</span> волны.</p><a class="tbtn" href="https://youtu.be/QXUw0QFohbE?t=15712" title="Открыть запись на этой секунде"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>4:21:52</a></figure><figure class="qc chamfer"><span class="qm" aria-hidden="true">“</span><p>У Овера крепкий передний ряд, катапульты, пирс под козами и хилки, поэтому <span class="nw"><img class="wvi" src="../new/i/wave17.png" alt="">17-я</span> волна ему не так страшна.</p><a class="tbtn" href="https://youtu.be/riXe96W3EYA?t=3188" title="Открыть запись на этой секунде"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>0:53:08</a></figure><figure class="qc chamfer"><span class="qm" aria-hidden="true">“</span><p>По расчётам комментатора, к <span class="nw"><img class="wvi" src="../new/i/wave17.png" alt="">17-й</span> волне лучше всех в команде подготовлен Мартин.</p><a class="tbtn" href="https://youtu.be/riXe96W3EYA?t=10920" title="Открыть запись на этой секунде"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>3:02:00</a></figure><figure class="qc chamfer"><span class="qm" aria-hidden="true">“</span><p>На арене после <span class="nw"><img class="wvi" src="../new/i/wave10.png" alt="">10-й</span> волны у Fox_logo много турелей и пирса, и это даёт ему преимущество.</p><a class="tbtn" href="https://youtu.be/QXUw0QFohbE?t=39721" title="Открыть запись на этой секунде"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>11:02:01</a></figure></div>
 </section><section aria-labelledby="что-говорят-о-юнитах-и-волнах"><h2 id="что-говорят-о-юнитах-и-волнах">Что говорят о юнитах и волнах</h2>
 <p>Самые частые утверждения комментаторов проверены на 94 хай играх в разделе <a href="../guide/#мифы-и-правда">Мифы и правда</a>.</p>
 </section><section aria-labelledby="записи"><h2 id="записи">Записи</h2>
-<ul>
-<li><a href="https://youtu.be/riXe96W3EYA">youtu.be/riXe96W3EYA</a>: 3 часа, серия до двух побед</li>
-<li><a href="https://youtu.be/3BAc1aXJSaw">youtu.be/3BAc1aXJSaw</a>: 3 часа, серия плей-офф</li>
-<li><a href="https://youtu.be/OTuN9N5YxV8">youtu.be/OTuN9N5YxV8</a>: 3 часа, серия нижней сетки</li>
-<li><a href="https://youtu.be/QXUw0QFohbE">youtu.be/QXUw0QFohbE</a>: 11,5 часа, турнирный день</li>
-<li><a href="https://youtu.be/G7Ov2d7UsQw">youtu.be/G7Ov2d7UsQw</a>: 7 часов, турнирный день</li>
-<li><a href="https://youtu.be/96wTtqB1cnQ">youtu.be/96wTtqB1cnQ</a>: 1,3 часа, игра от первого лица с разбором</li>
-</ul>
+<div class="vids"><a class="vid chamfer" href="https://youtu.be/riXe96W3EYA"><span class="pl"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="#e0594d"/></svg></span><span><b>3 часа, серия до двух побед</b><span>youtu.be/riXe96W3EYA</span></span></a><a class="vid chamfer" href="https://youtu.be/3BAc1aXJSaw"><span class="pl"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="#e0594d"/></svg></span><span><b>3 часа, серия плей-офф</b><span>youtu.be/3BAc1aXJSaw</span></span></a><a class="vid chamfer" href="https://youtu.be/OTuN9N5YxV8"><span class="pl"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="#e0594d"/></svg></span><span><b>3 часа, серия нижней сетки</b><span>youtu.be/OTuN9N5YxV8</span></span></a><a class="vid chamfer" href="https://youtu.be/QXUw0QFohbE"><span class="pl"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="#e0594d"/></svg></span><span><b>11,5 часа, турнирный день</b><span>youtu.be/QXUw0QFohbE</span></span></a><a class="vid chamfer" href="https://youtu.be/G7Ov2d7UsQw"><span class="pl"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="#e0594d"/></svg></span><span><b>7 часов, турнирный день</b><span>youtu.be/G7Ov2d7UsQw</span></span></a><a class="vid chamfer" href="https://youtu.be/96wTtqB1cnQ"><span class="pl"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="#e0594d"/></svg></span><span><b>1,3 часа, игра от первого лица с разбором</b><span>youtu.be/96wTtqB1cnQ</span></span></a></div>
 <p>Точные пуски каждого игрока на каждой волне по табло из этих записей добавятся сюда, когда записи будут прочитаны.</p>
 </section>
 <script>(()=>{const mq=matchMedia('(max-width:700px)');

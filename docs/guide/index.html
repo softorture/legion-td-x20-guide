@@ -40,10 +40,40 @@ footer p{margin:0}
 .prose .hero{display:flex;flex-direction:column;gap:10px}
 .prose h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0;max-width:30ch;text-wrap:balance}
 .prose .hero p{color:var(--text-2);font-size:17px;max-width:66ch;margin:0}
-.prose .toc{display:flex;flex-wrap:wrap;gap:6px}
-.prose .toc a{--cut:6px;font-size:14px;padding:4px 12px;background:var(--panel);color:var(--text-2);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line);
+.prose .toc{display:flex;flex-wrap:wrap;gap:8px}
+.prose .toc a{--cut:7px;display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;line-height:1.2;padding:6px 14px 6px 7px;background:linear-gradient(180deg,var(--raised),var(--panel));color:var(--text);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line);
   clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
-.prose .toc a:hover{color:var(--text);box-shadow:inset 0 0 0 1px var(--gold-dim)}
+.prose .toc a.noi{padding-left:14px}
+.prose .toc .ti{width:26px;height:26px;flex:none;border-radius:2px;display:grid;place-items:center;background:var(--night);box-shadow:0 0 0 1px var(--gold-dim)}
+.prose .toc .ti img{width:26px;height:26px;border-radius:2px;display:block}
+.prose .toc .ti svg{width:17px;height:17px;display:block}
+.prose .toc a:hover,.prose .toc a:focus-visible{outline:none;color:#fff;box-shadow:inset 0 0 0 1px var(--gold);background:linear-gradient(180deg,#2a4068,var(--raised))}
+.prose .toc a:hover .ti,.prose .toc a:focus-visible .ti{box-shadow:0 0 0 1px var(--gold)}
+@media (max-width:600px){
+  .prose .toc{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .prose .toc a{font-size:13.5px;padding:6px 8px 6px 6px;gap:8px}
+  .prose .toc a.noi{padding-left:10px}
+}
+/* tournament cards */
+.prose .quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:4px 0 16px}
+.prose .qc{--cut:9px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);padding:14px 18px 16px;margin:0;display:flex;flex-direction:column;gap:12px}
+.prose .qc .qm{font-family:var(--display);font-size:46px;line-height:.5;height:16px;color:var(--gold);opacity:.6}
+.prose .qc p{margin:0;font-size:16px;max-width:none;flex:1}
+.prose .qc strong,.prose .facts strong{color:var(--gold);font-weight:700}
+.prose .tbtn{--cut:6px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 9px;background:var(--raised);color:var(--text);text-decoration:none;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 1px var(--gold-dim);
+  clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
+.prose .tbtn svg{width:14px;height:14px;flex:none}
+.prose .tbtn:hover,.prose .tbtn:focus-visible{outline:none;color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.prose .facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:4px 0 16px;padding:0;list-style:none}
+.prose .facts li{margin:0;padding:13px 15px;background:var(--panel);box-shadow:inset 3px 0 0 var(--gold),inset 0 0 0 1px var(--line);max-width:none}
+.prose .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:4px 0 16px}
+.prose .vid{--cut:9px;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:12px 14px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;color:var(--text)}
+.prose .vid .pl{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(224,89,77,.14);box-shadow:inset 0 0 0 1px var(--red)}
+.prose .vid .pl svg{width:16px;height:16px;margin-left:3px}
+.prose .vid b{display:block;font-weight:600;font-size:15px}
+.prose .vid span{font-size:14px;color:var(--text-2)}
+.prose .vid:hover,.prose .vid:focus-visible{outline:none;box-shadow:inset 0 0 0 1px var(--gold)}
+.prose img.wvi{display:inline-block;width:20px;height:20px;border-radius:2px;vertical-align:-5px;margin-right:5px;box-shadow:0 0 0 1px var(--gold-dim)}
 .prose section{display:flex;flex-direction:column;gap:0;scroll-margin-top:16px}
 .prose h2{font-family:var(--display);font-weight:700;font-size:27px;line-height:1.2;margin:0 0 12px;text-wrap:balance;display:flex;align-items:center;gap:12px}
 .prose h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold-dim),transparent)}
@@ -148,7 +178,7 @@ footer p{margin:0}
 <p>Обновлено 2 декабря 2026. Короткая версия на один экран: <a href="../">Основы</a>.</p>
 <p>Все цифры из 94 реплеев хай игр (режим Prophet, 4 на 4, карта 4.5 OZ x20). Проценты показывают, сколько сильных игроков так делает. Подробности и проверка лежат в <a href="../research/">большом гайде</a> и на <a href="../stats/">странице статистики</a>.</p>
 </header>
-<nav class="toc" aria-label="Содержание"><a href="#главное-за-минуту">Главное за минуту</a><a href="#первая-волна">Первая волна</a><a href="#маршрут-волны-1-до-9">Маршрут: волны 1 до 9</a><a href="#вал-по-волнам">Вал по волнам</a><a href="#чемпион">Чемпион</a><a href="#герой-виспы-и-ламбер">Герой, виспы и ламбер</a><a href="#засыл">Засыл</a><a href="#как-держать-волны-под-засылом">Как держать волны под засылом</a><a href="#волны-10-до-20">Волны 10 до 20</a><a href="#где-ломаются">Где ломаются</a><a href="#мифы-и-правда">Мифы и правда</a><a href="#что-брать-из-ролла">Что брать из ролла</a><a href="#сколько-золота-приходит">Сколько золота приходит</a></nav>
+<nav class="toc" aria-label="Содержание"><a href="#главное-за-минуту"><span class="ti"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 1 3 9h4l-1 6 6.5-8h-4z" fill="#d7ab55"/></svg></span>Главное за минуту</a><a href="#первая-волна"><span class="ti"><img src="../new/i/wave01.png" alt=""></span>Первая волна</a><a href="#маршрут-волны-1-до-9"><span class="ti"><img src="../new/i/wave05.png" alt=""></span>Маршрут: волны 1 до 9</a><a href="#вал-по-волнам"><span class="ti"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14h12" stroke="#8c7342" stroke-width="1.4"/><rect x="3" y="8" width="2.6" height="5" fill="#d7ab55"/><rect x="6.7" y="5" width="2.6" height="8" fill="#d7ab55"/><rect x="10.4" y="2" width="2.6" height="11" fill="#d7ab55"/></svg></span>Вал по волнам</a><a href="#чемпион"><span class="ti"><img src="../new/i/champ.png" alt=""></span>Чемпион</a><a href="#герой-виспы-и-ламбер"><span class="ti"><img src="../new/i/wisp.png" alt=""></span>Герой, виспы и ламбер</a><a href="#засыл"><span class="ti"><img src="../new/i/merc_behemoth.png" alt=""></span>Засыл</a><a href="#как-держать-волны-под-засылом"><span class="ti"><img src="../new/i/merc_ballista.png" alt=""></span>Как держать волны под засылом</a><a href="#волны-10-до-20"><span class="ti"><img src="../new/i/wave16.png" alt=""></span>Волны 10 до 20</a><a href="#где-ломаются"><span class="ti"><img src="../new/i/wave17.png" alt=""></span>Где ломаются</a><a href="#мифы-и-правда"><span class="ti"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5 5.5 12 9 5" fill="none" stroke="#4fb575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m10 9 4 4m0-4-4 4" stroke="#e0594d" stroke-width="2" stroke-linecap="round"/></svg></span>Мифы и правда</a><a href="#что-брать-из-ролла"><span class="ti"><img src="../icons/BTNSummonWaterElemental.png" alt=""></span>Что брать из ролла</a><a href="#сколько-золота-приходит"><span class="ti"><img src="../new/i/gold.png" alt=""></span>Сколько золота приходит</a></nav>
 <section aria-labelledby="главное-за-минуту"><h2 id="главное-за-минуту">Главное за минуту</h2>
 <ol>
 <li>На первой секунде покупают двух виспов, один раз делают рерол и берут воду, клетку, крузиков или ос.</li>
