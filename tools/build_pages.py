@@ -17,11 +17,12 @@ PAGES = [  # key, title in the nav, folder under docs ('' = site root), markdown
     ("builds", "Билды по волнам", "builds", None),
     ("stats", "Статистика юнитов", "stats", None),
     ("tournament", "Турнирные факты", "tournament", "tournament.md"),
+    ("rating", "Рейтинг", "rating", None),
     ("research", "Подробный разбор", "research", "research.md"),
 ]
 LINKS = {"README.md": "", "reference.md": "guide/", "captain.md": "captain/", "research.md": "research/", "tournament.md": "tournament/",
          "https://softorture.github.io/legion-td-x20-guide/builds/": "builds/",
-         "https://softorture.github.io/legion-td-x20-guide/stats/": "stats/", "https://softorture.github.io/legion-td-x20-guide/cheatsheet/": "", "https://softorture.github.io/legion-td-x20-guide/": "", "assets/": "assets/"}
+         "https://softorture.github.io/legion-td-x20-guide/stats/": "stats/", "https://softorture.github.io/legion-td-x20-guide/rating/": "rating/", "https://softorture.github.io/legion-td-x20-guide/cheatsheet/": "", "https://softorture.github.io/legion-td-x20-guide/": "", "assets/": "assets/"}
 # kept for the stats page and the builds viewer, which carry their own light styles
 NAV_CSS = """.sitenav{display:flex;flex-wrap:wrap;gap:8px}
 .sitenav a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:500}
@@ -49,8 +50,8 @@ body{background:var(--night);color:var(--text);font-family:var(--body);font-size
 main{max-width:1080px;margin:0 auto;padding:22px 18px 64px;display:flex;flex-direction:column;gap:30px}
 a{color:var(--gold)}
 .chamfer{clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
-.sitenav{display:flex;flex-wrap:wrap;gap:8px}
-.sitenav a{--cut:7px;display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;background:var(--panel);color:var(--text);text-decoration:none;font-weight:500;
+.sitenav{display:flex;flex-wrap:wrap;gap:6px}
+.sitenav a{--cut:7px;display:inline-flex;align-items:center;min-height:40px;padding:8px 12px;background:var(--panel);color:var(--text);text-decoration:none;font-weight:500;
   clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut));
   box-shadow:inset 0 0 0 1px var(--gold-dim)}
 .sitenav a:hover{box-shadow:inset 0 0 0 1px var(--gold)}
@@ -662,7 +663,7 @@ _SVG = {
 }
 # section button icons by words in the heading, first match wins; unknown headings get no icon
 TOC_ICONS = [
-    ("что сказать", "new/i/wave07.png"), ("пять решений", "new/i/champ.png"), ("фразы", "svg:chat"),
+    ("корм и деф", "new/i/wisp.png"), ("что сказать", "new/i/wave07.png"), ("пять решений", "new/i/champ.png"), ("фразы", "svg:chat"),
     ("пик своей", "icons/BTNstromgardefootman.png"), ("что проверять", "svg:info"), ("арена", "svg:swords"), ("кинга", "new/i/king.png"), ("экономика", "new/i/wisp.png"),
     ("за соперником", "svg:ask"), ("примеры с турниров", "svg:playg"),
     ("главное", "svg:bolt"), ("как читать", "svg:info"), ("словарь", "svg:book"), ("неизвестно", "svg:ask"),
@@ -983,4 +984,6 @@ if __name__ == "__main__":
         (DOCS / "cheatsheet").mkdir(exist_ok=True)  # old address of Основы: forward to the site root
         (DOCS / "cheatsheet" / "index.html").write_text('<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Основы</title><meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="../"></head><body><a href="../">Основы</a></body></html>', encoding="utf-8")
         patch_nav(DOCS / "builds" / "index.html", "builds", 1)
+        if (DOCS / "rating" / "index.html").exists():  # the rating page is written by /home/claude/scripts/rating_page.py
+            patch_nav(DOCS / "rating" / "index.html", "rating", 1)
         print("nav patched")
