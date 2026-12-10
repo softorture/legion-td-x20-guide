@@ -1,5 +1,7 @@
 # Legion TD x20 OZ: гайд по режиму Prophet (черновик)
 
+**[Шпаргалка](README.md) · [Полный гайд](reference.md) · [Билды по волнам](https://softorture.github.io/legion-td-x20-guide/builds/) · [Статистика юнитов](https://softorture.github.io/legion-td-x20-guide/)**
+
 Обновлено 1 декабря 2026. Шпаргалка лежит в [README](README.md), справочник с цифрами в [reference.md](reference.md).
 
 ## Как читать этот гайд

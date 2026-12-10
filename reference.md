@@ -1,5 +1,7 @@
 # Legion TD x20 OZ: справочник
 
+**[Шпаргалка](README.md) · [Полный гайд](reference.md) · [Билды по волнам](https://softorture.github.io/legion-td-x20-guide/builds/) · [Статистика юнитов](https://softorture.github.io/legion-td-x20-guide/)**
+
 Обновлено 2 декабря 2026. Короткая версия на один экран лежит в [README](README.md).
 
 Все цифры из 94 реплеев хай игр (режим Prophet, 4 на 4, карта 4.5 OZ x20). Проценты показывают, сколько сильных игроков так делает. Подробности и проверка лежат в [большом гайде](research.md) и на [странице статистики](https://softorture.github.io/legion-td-x20-guide/).

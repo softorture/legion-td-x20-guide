@@ -1,5 +1,7 @@
 # Legion TD x20 OZ: шпаргалка
 
+**[Шпаргалка](README.md) · [Полный гайд](reference.md) · [Билды по волнам](https://softorture.github.io/legion-td-x20-guide/builds/) · [Статистика юнитов](https://softorture.github.io/legion-td-x20-guide/)**
+
 Режим Prophet, 4 на 4, по 94 хай играм. Откуда цифры и все подробности: [справочник](reference.md).
 
 ## Старт на 750 золота
