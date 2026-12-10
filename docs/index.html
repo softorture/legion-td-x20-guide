@@ -126,7 +126,7 @@ footer{color:var(--text-2);font-size:14px;border-top:1px solid var(--line);paddi
 </head>
 <body>
 <main>
-<nav class="sitenav" aria-label="Разделы гайда"><a href="cheatsheet/">Шпаргалка</a><a href="guide/">Гайд</a><a href="builds/">Билды по волнам</a><a href="./" aria-current="page">Статистика юнитов</a><a href="tournament/">Турнирные факты</a><a href="research/">Подробный разбор</a></nav>
+<nav class="sitenav" aria-label="Разделы гайда"><a href="cheatsheet/">Основы</a><a href="guide/">Гайд</a><a href="builds/">Билды по волнам</a><a href="./" aria-current="page">Статистика юнитов</a><a href="tournament/">Турнирные факты</a><a href="research/">Подробный разбор</a></nav>
 <header style="display:flex;flex-direction:column;gap:10px">
   <h1>Legion TD x20 OZ: что берут из ролла</h1>
   <p class="sub">Разбор реплеев режима Prophet. Соперники на одной позиции получают одинаковый ролл, поэтому видно, какой юнит из одного и того же набора выбирают оба игрока, а какой только один.</p>
@@ -168,10 +168,8 @@ footer{color:var(--text-2);font-size:14px;border-top:1px solid var(--line);paddi
 
 <section>
   <h2>Стартовые билды</h2>
-  <p class="sub" id="op-sub"></p>
-  <div class="tw"><table class="t2"><thead id="op-h"></thead><tbody id="op-b"></tbody></table></div>
-  <p class="small">Главный юнит это тот, в кого вместе с апами ушло больше всего золота к старту 1-й волны. Для каждого показаны самые частые варианты: сколько штук ставят и сколько из них апают. Остальное золото уходит в других юнитов из ролла. В таблице старты, которые встретились хотя бы у 15 игроков.</p>
-  <p class="small">«Дефают с ним» считается по золоту: игрок взял чемпа и после волны не недобрал больше 15% золота с линии. Убит ли сам чемп, реплей не записывает, а проход одного чемпа стоит слишком мало золота, чтобы его увидеть. Поэтому настоящая доля не выше показанной. Жёлтым отмечено меньше 80%. На волнах 2 и 3 армия уже достроена, старт здесь значит только, с чего игрок начинал.</p>
+  <p class="sub">Все составы на 1-ю волну и то, с какими из них берут чемпа, собраны в каталоге на странице <a href="cheatsheet/">Основы</a>. Коротко: основу из одного семейства юнитов добивают другим юнитом примерно до 600 вала, а на остаток берут 2 виспа и ап ламбера. Комодо с апом без добивки не ставят, Ос ставят три, а не две.</p>
+  <div hidden><p id="op-sub"></p><table><thead id="op-h"></thead><tbody id="op-b"></tbody></table></div>
 </section>
 
 <section>
@@ -291,7 +289,7 @@ function icon(u){
   return '<span class="ic ph" aria-hidden="true">'+esc(u.name.slice(0,2))+'</span>';
 }
 document.getElementById('facts').innerHTML=
-  '<span><b>'+D.games+'</b> игр с известным победителем</span><span><b>'+D.players+'</b> игроков</span><span>в среднем <b>'+D.avgmin+'</b> мин на игру</span><span>карта 4.5 OZ, сборки 229 до 231</span>';
+  '<span>около <b>100</b> хай игр</span><span>около <b>200</b> игроков</span><span>в среднем <b>'+D.avgmin+'</b> мин на игру</span><span>карта 4.5 OZ, сборки 229 до 231</span>';
 function topList(ph,id,minSeen){
   const r=D.units.filter(u=>u.ph[ph]&&u.ph[ph][0]>=minSeen).sort((a,b)=>b.ph[ph][1]-a.ph[ph][1]).slice(0,6);
   document.getElementById(id).innerHTML=r.map(u=>'<li>'+icon(u)+'<span><span class="nm">'+esc(u.name)+'</span><br><span class="small">'+(u.orig?esc(u.orig)+', ':'')+'выпадал '+u.ph[ph][0]+' раз, ставят по '+u.ph[ph][2]+' шт.</span></span><span class="pct">'+pct(u.ph[ph][1])+'</span></li>').join('');

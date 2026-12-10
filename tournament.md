@@ -1,6 +1,6 @@
 # Legion TD x20 OZ: турнирные факты
 
-**[Шпаргалка](README.md) · [Полный гайд](reference.md) · [Билды по волнам](https://softorture.github.io/legion-td-x20-guide/builds/) · [Статистика юнитов](https://softorture.github.io/legion-td-x20-guide/) · [Турнирные факты](tournament.md)**
+**[Основы](README.md) · [Полный гайд](reference.md) · [Билды по волнам](https://softorture.github.io/legion-td-x20-guide/builds/) · [Статистика юнитов](https://softorture.github.io/legion-td-x20-guide/) · [Турнирные факты](tournament.md)**
 
 Факты из записей турнирных игр на YouTube-канале Ilyshatheslayer_ltdx20: шесть записей, около 30 часов, 27 доигранных игр. Собраны по картинке и речи комментаторов, каждая ссылка открывает запись на нужной секунде.
 
