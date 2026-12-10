@@ -199,6 +199,24 @@ PROSE_CSS = """.prose{display:flex;flex-direction:column;gap:34px}
 .prose p > img, .prose li > img{display:block;max-width:100%;height:auto;margin:10px 0 4px;border-radius:4px;box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.35)}
 .prose p > img + em, .prose p > img ~ em{display:block;font-style:normal;font-size:13.5px;color:var(--text-2);margin-bottom:6px}
 .prose .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.prose details.why{--cut:8px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);padding:0 16px;margin:4px 0 6px}
+.prose details.why>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:12px 0;font-weight:600;color:var(--gold)}
+.prose details.why>summary::-webkit-details-marker{display:none}
+.prose details.why>summary::before{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg);transition:transform .15s}
+.prose details.why[open]>summary::before{transform:rotate(45deg)}
+.prose details.why>summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.prose details.why[open]{padding-bottom:14px}
+.prose details.why[open]>summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+@media (prefers-reduced-motion:reduce){.prose details.why>summary::before{transition:none}}
+.prose ol.cl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.prose ol.cl li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);padding:10px 12px;border-radius:3px;line-height:1.45}
+.prose ol.cl li img{width:30px;height:30px;border-radius:3px;box-shadow:0 0 0 1px var(--gold-dim)}
+.prose .chat{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.prose .chat .ph{display:flex;flex-direction:column;gap:4px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);border-left:3px solid var(--gold);padding:9px 12px;border-radius:2px}
+.prose .chat q{quotes:none;font-family:"Golos Text",sans-serif;font-weight:700;color:var(--text);font-size:16.5px}
+.prose .chat .ph span{font-size:13.5px;color:var(--text-2)}
+.prose h3 .hi,.prose h3 img.hi{display:inline-flex;width:26px;height:26px;vertical-align:-5px;margin-right:9px;border-radius:3px;box-shadow:0 0 0 1px var(--gold-dim)}
+.prose h3 span.hi svg{width:26px;height:26px}
 """
 
 # on a narrow screen a table that does not fit turns into stacked cards (first cell is the title, the rest get their column name)
@@ -578,10 +596,13 @@ _SVG = {
     "star": '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m8 1.6 1.9 4.1 4.5.5-3.4 3 1 4.4L8 11.4l-4 2.2 1-4.4-3.4-3 4.5-.5z" fill="#d7ab55"/></svg>',
     "swords": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l2.6.5 9 9-2.1 2.1-9-9z" fill="#ece4d2"/><path d="M20 4l-2.6.5-9 9 2.1 2.1 9-9z" fill="#ece4d2"/><path d="M15.6 15.6l3 3M8.4 15.6l-3 3" stroke="#d7ab55" stroke-width="2.4" stroke-linecap="round"/></svg>',
     "play": '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="#e0594d"/></svg>',
+    "chat": '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3h11v7.5H7l-3 2.5v-2.5H2.5z" fill="none" stroke="#d7ab55" stroke-width="1.4" stroke-linejoin="round"/><path d="M5 6.7h6" stroke="#ece4d2" stroke-width="1.4" stroke-linecap="round"/></svg>',
+    "warn": '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 15 14H1z" fill="#e0594d"/><path d="M8 6v4" stroke="#152036" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="12" r="1" fill="#152036"/></svg>',
     "playg": '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>',
 }
 # section button icons by words in the heading, first match wins; unknown headings get no icon
 TOC_ICONS = [
+    ("что сказать", "new/i/wave07.png"), ("пять решений", "new/i/champ.png"), ("фразы", "svg:chat"),
     ("пик своей", "icons/BTNstromgardefootman.png"), ("что проверять", "svg:info"), ("арена", "svg:swords"), ("кинга", "new/i/king.png"), ("экономика", "new/i/wisp.png"),
     ("за соперником", "svg:ask"), ("примеры с турниров", "svg:playg"),
     ("главное", "svg:bolt"), ("как читать", "svg:info"), ("словарь", "svg:book"), ("неизвестно", "svg:ask"),
@@ -635,10 +656,130 @@ def tournament_cards(body, up):
     return text_sub(body, rx, lambda m: f'<span class="nw"><img class="wvi" src="{up}new/i/wave{int(m.group(1)):02d}.png" alt="">{m.group(0)}</span>')
 
 
+CAP_BADGE = {  # decision type -> icon (path under the site root or svg key), short label, css class
+    "champ_yes": ("new/i/champ.png", "чемп берём", "ok"), "champ_no": ("new/i/champ.png", "чемп пропускаем", "no"),
+    "champ_mid": ("new/i/champ.png", "чемп по ситуации", "mid"), "send": ("new/i/merc_ballista.png", "окно засыла", "send"),
+    "save": ("new/i/lumber.png", "копим ламб", ""), "value": ("new/i/gold.png", "вал", ""), "gold": ("new/i/gold.png", "золото", ""),
+    "eco": ("new/i/wisp.png", "эко", ""), "pick": ("icons/role_dps.png", "пик", ""), "debuff": ("icons/role_debuff.png", "дебаф", ""),
+    "pierce": ("icons/atk_pierce.png", "пирс", ""), "arena": ("svg:swords", "арена", ""), "warn": ("svg:warn", "осторожно", "warn"),
+    "info": ("svg:info", "мало данных", ""),
+}
+CAP_LINK = {"champ": ("Чемп", "чемп"), "send": ("Засылать или копить", "засылать-или-копить"), "eco": ("Вал или эко", "вал-или-эко"),
+            "arena": ("Арена", "арена"), "king": ("Кинг", "кинг"), "pick": ("Пик своей команды", "пик-своей-команды"), "enemy": ("За соперником", "за-соперником")}
+CAP_ATK = {"колющая": "atk_pierce", "обычная": "atk_normal", "магическая": "atk_magic", "осадная": "atk_siege", "хаос": "atk_chaos"}
+CAP_ARM = {"без брони": "arm_none", "лёгкая": "arm_light", "средняя": "arm_medium", "тяжёлая": "arm_heavy", "укреплённая": "arm_fort"}
+CAP_CSS = """
+.crail-wrap{overflow-x:auto;scroll-snap-type:x proximity;margin:0 -4px;padding:4px 4px 10px;scrollbar-width:thin}
+.crail{display:flex;gap:3px;min-width:max-content}
+.crail button{all:unset;cursor:pointer;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 1px 5px;border-radius:3px;min-width:44px}
+.crail button:hover,.crail button:focus-visible{background:var(--raised)}
+.crail button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.crail button[aria-pressed="true"]{background:var(--raised);box-shadow:inset 0 0 0 1px var(--gold)}
+.crail .wi{width:36px;height:36px;border-radius:2px;box-shadow:0 0 0 1px var(--gold-dim)}
+.crail .n{font-family:Philosopher,serif;font-weight:700;font-size:16px;line-height:1;color:var(--text)}
+.crail button[aria-pressed="true"] .n{color:var(--gold)}
+.crail .bd{display:flex;gap:2px;height:13px}
+.crail .bd .cbg,.crail .bd .cbg img,.crail .bd .cbg svg{width:13px;height:13px}
+.crail .bd .cbg.no::after{top:5px}
+.crail .gate{justify-content:flex-end}
+.crail .gate>svg{width:32px;height:32px;padding:3px;border-radius:50%;background:var(--panel);box-shadow:0 0 0 1px var(--gold)}
+.crail .gate .n{font-size:12.5px;color:var(--gold)}
+.cbg{position:relative;display:inline-flex;width:16px;height:16px;flex:none}
+.cbg img,.cbg svg{width:16px;height:16px;border-radius:2px}
+.cbg.no::after{content:"";position:absolute;left:-1px;right:-1px;top:7px;height:2px;background:var(--red);transform:rotate(-40deg)}
+.cbg.mid{opacity:.5}
+.cbg.ok img{box-shadow:0 0 0 1px var(--green)}
+.cbg.send img{box-shadow:0 0 0 1px var(--red)}
+.ccard{--cut:10px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);padding:16px 18px;margin-top:6px}
+.ccard .hd{display:grid;grid-template-columns:46px 1fr;align-items:center;gap:12px;margin-bottom:10px}
+.ccard .hd>div{min-width:0}
+.ccard .hd>img,.ccard .hd>svg{width:46px;height:46px;border-radius:2px;box-shadow:0 0 0 1px var(--gold-dim)}
+.ccard .hd>svg{border-radius:50%;padding:4px;background:var(--night)}
+.ccard h3{margin:0;font-size:22px}
+.ccard .chips{display:flex;flex-wrap:wrap;gap:6px}
+.ccard .chip{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;padding:2px 9px;border-radius:3px;background:var(--raised);color:var(--text-2)}
+.ccard .chip img{width:18px;height:18px;border-radius:2px}
+.ccard ul.calls{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ccard ul.calls li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font-size:16px;line-height:1.45}
+.ccard ul.calls .cbg,.ccard ul.calls .cbg img,.ccard ul.calls .cbg svg{width:22px;height:22px}
+.ccard ul.calls .cbg.no::after{top:10px}
+.ccard .units{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--text-2)}
+.ccard .units span{display:inline-flex;align-items:center;gap:5px;color:var(--text)}
+.ccard .units img{width:22px;height:22px;border-radius:2px;box-shadow:0 0 0 1px var(--gold-dim)}
+.ccard .more{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ccard .more a{font-size:13.5px;padding:3px 10px;border-radius:3px;background:var(--raised);color:var(--gold);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line)}
+.ccard .more a:hover,.ccard .more a:focus-visible{box-shadow:inset 0 0 0 1px var(--gold)}
+.ckey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--text-2);margin-top:4px}
+.ckey span{display:inline-flex;align-items:center;gap:5px}
+@media (max-width:600px){.ccard{padding:14px 12px}.ccard ul.calls li{font-size:15px}.ccard .hd{grid-template-columns:40px 1fr;gap:10px}.ccard .hd>img,.ccard .hd>svg{width:40px;height:40px}.ccard h3{font-size:19px}}
+"""
+
+
+def captain_rail(up):
+    """wave rail with decision badges and a card per wave for the Руль page"""
+    import json as _json
+    tools = Path(__file__).resolve().parent
+    C = _json.loads((tools / "captain_waves.json").read_text(encoding="utf-8"))
+    D = _json.loads((tools / "concept_data.json").read_text(encoding="utf-8"))
+    W = {str(w["w"]): w for w in D["waves"]}
+
+    def bg(t, big=False):
+        ico, lab, cls = CAP_BADGE[t]
+        inner = _SVG[ico[4:]] if ico.startswith("svg:") else f'<img src="{up}{ico}" alt="">'
+        return f'<span class="cbg {cls}" title="{lab}">{inner}</span>'
+
+    order = [str(i) for i in range(1, 11)] + ["a"] + [str(i) for i in range(11, 21)]
+    rail, cards = "", ""
+    for k in order:
+        calls = C["waves"].get(k, [])
+        types = []
+        for t, _, _ in calls:
+            if t not in types: types.append(t)
+        badges = "".join(bg(t) for t in types[:3])
+        if k == "a":
+            rail += f'<button class="gate" data-w="a" aria-pressed="false" aria-label="Арена">{_SVG["swords"]}<span class="n">арена</span><span class="bd">{badges}</span></button>'
+            head = f'{_SVG["swords"]}<div><h3>Арена после 10-й</h3><div class="chips"><span class="chip">армии команд дерутся друг с другом, засыл идёт в этот бой</span></div></div>'
+        else:
+            w = W.get(k, {})
+            rail += f'<button data-w="{k}" aria-pressed="false" aria-label="Волна {k}"><img class="wi" src="{up}new/i/wave{int(k):02d}.png" alt=""><span class="n">{k}</span><span class="bd">{badges}</span></button>'
+            chips = ""
+            if w.get("atk"): chips += f'<span class="chip"><img src="{up}icons/{CAP_ATK.get(w["atk"], "atk_normal")}.png" alt="">атака {esc(w["atk"])}</span>'
+            if w.get("arm"): chips += f'<span class="chip"><img src="{up}icons/{CAP_ARM.get(w["arm"], "arm_none")}.png" alt="">броня {esc(w["arm"])}</span>'
+            rec = C["rec"].get(k)
+            if rec: chips += f'<span class="chip"><img src="{up}new/i/gold.png" alt="">рекомендованный вал {rec:,}</span>'.replace(",", " ")
+            head = f'<img src="{up}new/i/wave{int(k):02d}.png" alt=""><div><h3>Волна {k}: {esc(w.get("creep", ""))}</h3><div class="chips">{chips}</div></div>'
+        items = "".join(f'<li>{bg(t)}<span>{esc(txt)}</span></li>' for t, txt, _ in calls)
+        units = ""
+        u = (W.get(k) or {}).get("units") or {}
+        if u.get("mode") == "hold" and u.get("good"):
+            g = u["good"][:3]
+            units = '<div class="units">Держат лучше:' + "".join(f'<span><img src="{up}icons/{esc(x["icon"])}" alt="">{esc(x["name"])}</span>' for x in g) + f'<span style="color:var(--text-2)">с {esc(g[0]["name"])} текут {round(g[0]["leak"] * 100)}% против {round(u["avg"] * 100)}%</span></div>'
+        elif u.get("mode") == "pick" and u.get("top"):
+            units = '<div class="units">Чаще всего стоят:' + "".join(f'<span><img src="{up}icons/{esc(x["icon"])}" alt="">{esc(x["name"])}</span>' for x in u["top"][:4]) + '</div>'
+        links = []
+        for _, _, l in calls:
+            if l not in links: links.append(l)
+        more = '<div class="more">' + "".join(f'<a href="#{CAP_LINK[l][1]}">{CAP_LINK[l][0]}</a>' for l in links) + '</div>'
+        cards += f'<div class="ccard chamfer" data-w="{k}"{"" if k == "1" else " hidden"}><div class="hd">{head}</div><ul class="calls">{items}</ul>{units}{more}</div>'
+    key = "".join(f'<span>{bg(t)}{CAP_BADGE[t][1]}</span>' for t in ("champ_yes", "champ_no", "send", "save", "value", "eco", "debuff", "warn"))
+    js = """<script>(()=>{const r=document.querySelector('.crail'),cs=[...document.querySelectorAll('.ccard[data-w]')];
+const seq=[...r.querySelectorAll('button')].map(b=>b.dataset.w);
+function show(w,focus){if(!seq.includes(w))w='1';r.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w));
+cs.forEach(c=>c.hidden=c.dataset.w!==w);const b=r.querySelector('button[data-w="'+w+'"]');if(focus)b.focus();
+const wr=r.parentElement;if(wr.scrollWidth>wr.clientWidth)wr.scrollTo({left:Math.max(0,b.offsetLeft-wr.clientWidth/2+b.offsetWidth/2),behavior:'smooth'});
+try{history.replaceState(null,'','#w='+w)}catch(_){}}
+r.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.w)});
+r.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const b=e.target.closest('button');if(!b)return;
+const i=seq.indexOf(b.dataset.w);show(seq[Math.max(0,Math.min(seq.length-1,i+(e.key==='ArrowRight'?1:-1)))],true);e.preventDefault()});
+let w='1';try{const m=location.hash.match(/w=(\\d+|a)/);if(m)w=m[1]}catch(_){}show(w)})();</script>"""
+    return (f'<style>{CAP_CSS}</style><div class="crail-wrap"><div class="crail" role="group" aria-label="Волны 1 до 20 и арена">{rail}</div></div>'
+            f'<div class="ckey">{key}</div>{cards}{js}')
+
+
 def render(src, depth):
     text = (ROOT / src).read_text(encoding="utf-8")
     text = re.sub(r"^\*\*\[(?:Шпаргалка|Основы)\].*\*\*\s*\n", "", text, flags=re.M)  # the markdown nav line is replaced by the page nav
-    md = markdown.Markdown(extensions=["tables", "toc", "sane_lists"], extension_configs={"toc": {"slugify": markdown.extensions.toc.slugify_unicode}})
+    md = markdown.Markdown(extensions=["tables", "toc", "sane_lists", "md_in_html"], extension_configs={"toc": {"slugify": markdown.extensions.toc.slugify_unicode}})
     body = md.convert(text)
     up = "../" * depth
 
@@ -653,6 +794,12 @@ def render(src, depth):
                 break
         return f'href="{href}"' if m.group(0).startswith("href") else f'src="{href}"'
     body = re.sub(r'(?:href|src)="([^"]+)"', lambda m: fix(m), body)
+    body = body.replace('src="UP/', f'src="{up}')
+    if src == "captain.md":
+        body = body.replace('<div id="captain-rail"></div>', captain_rail(up))
+        hico = {"Чемп": "new/i/champ.png", "Засылать или копить": "new/i/merc_ballista.png", "Вал или эко": "new/i/wisp.png", "Кинг": "new/i/king.png"}
+        body = re.sub(r'(<h3 id="[^"]+">)(Чемп|Засылать или копить|Вал или эко|Арена|Кинг)(</h3>)',
+                      lambda m: m.group(1) + (f'<span class="hi">{_SVG["swords"]}</span>' if m.group(2) == "Арена" else f'<img class="hi" src="{up}{hico[m.group(2)]}" alt="">') + m.group(2) + m.group(3), body)
     body = re.sub(r"<th([^>]*)>([^<]+)</th>", lambda m: f"<th{m.group(1)}>{term_icons(m.group(2), up)}</th>" if html.unescape(m.group(2)).strip().lower() in TERM else m.group(0), body)
     body = re.sub(r"(<h3[^>]*>)(Стенка|Настрел|Аура и поддержка|Ауры и поддержка|Дебаферы)(</h3>)", lambda m: m.group(1) + term_icons(m.group(2), up) + m.group(3), body)
 
@@ -706,7 +853,7 @@ def page(key, src, depth):
     t, body, foot = render(src, depth)
     up = "../" * depth
     body = re.sub(r"<th([^>]*)>([^<]+)</th>", lambda m: f"<th{m.group(1)}>{term_icons(m.group(2), up)}</th>" if html.unescape(m.group(2)).strip().lower() in TERM else m.group(0), body)
-    body = re.sub(r"(<(p|li)\b[^>]*>)(.*?)(</\2>)", lambda m: m.group(1) + prose_terms(m.group(3), up) + m.group(4), body, flags=re.S)
+    body = re.sub(r"(<(p|li)>)(.*?)(</\2>)", lambda m: m.group(1) + prose_terms(m.group(3), up) + m.group(4), body, flags=re.S)
     out = PAGE.format(title=html.escape(t), night_css=NIGHT_CSS, prose_css=PROSE_CSS, nav=nav(key, depth), body=body, footer=foot)
     # a space inside a number such as 25 000 must not break a line
     return re.sub(r"(?<=[\s>'(])(\d{1,3}) (\d{3})(?=[\s<.,:;)'])", "\\1\u00a0\\2", out)

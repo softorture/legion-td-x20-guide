@@ -167,6 +167,27 @@ footer p{margin:0}
   .prose th,.prose td{padding:7px 9px}
   .prose h2{font-size:23px}
 }
+.prose p > img, .prose li > img{display:block;max-width:100%;height:auto;margin:10px 0 4px;border-radius:4px;box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.35)}
+.prose p > img + em, .prose p > img ~ em{display:block;font-style:normal;font-size:13.5px;color:var(--text-2);margin-bottom:6px}
+.prose .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.prose details.why{--cut:8px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);padding:0 16px;margin:4px 0 6px}
+.prose details.why>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:12px 0;font-weight:600;color:var(--gold)}
+.prose details.why>summary::-webkit-details-marker{display:none}
+.prose details.why>summary::before{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg);transition:transform .15s}
+.prose details.why[open]>summary::before{transform:rotate(45deg)}
+.prose details.why>summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.prose details.why[open]{padding-bottom:14px}
+.prose details.why[open]>summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+@media (prefers-reduced-motion:reduce){.prose details.why>summary::before{transition:none}}
+.prose ol.cl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.prose ol.cl li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);padding:10px 12px;border-radius:3px;line-height:1.45}
+.prose ol.cl li img{width:30px;height:30px;border-radius:3px;box-shadow:0 0 0 1px var(--gold-dim)}
+.prose .chat{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.prose .chat .ph{display:flex;flex-direction:column;gap:4px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);border-left:3px solid var(--gold);padding:9px 12px;border-radius:2px}
+.prose .chat q{quotes:none;font-family:"Golos Text",sans-serif;font-weight:700;color:var(--text);font-size:16.5px}
+.prose .chat .ph span{font-size:13.5px;color:var(--text-2)}
+.prose h3 .hi,.prose h3 img.hi{display:inline-flex;width:26px;height:26px;vertical-align:-5px;margin-right:9px;border-radius:3px;box-shadow:0 0 0 1px var(--gold-dim)}
+.prose h3 span.hi svg{width:26px;height:26px}
 
 </style>
 </head>
