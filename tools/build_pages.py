@@ -12,9 +12,10 @@ PAGES = [  # key, title in the nav, folder under docs ('' = site root), markdown
     ("guide", "Гайд", "guide", "reference.md"),
     ("builds", "Билды по волнам", "builds", None),
     ("stats", "Статистика юнитов", "", None),
+    ("tournament", "Турнирные факты", "tournament", "tournament.md"),
     ("research", "Подробный разбор", "research", "research.md"),
 ]
-LINKS = {"README.md": "cheatsheet/", "reference.md": "guide/", "research.md": "research/",
+LINKS = {"README.md": "cheatsheet/", "reference.md": "guide/", "research.md": "research/", "tournament.md": "tournament/",
          "https://softorture.github.io/legion-td-x20-guide/builds/": "builds/",
          "https://softorture.github.io/legion-td-x20-guide/": "", "assets/": "assets/"}
 NAV_CSS = """.sitenav{display:flex;flex-wrap:wrap;gap:8px}
