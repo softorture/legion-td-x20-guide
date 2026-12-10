@@ -178,16 +178,16 @@
 - Волна 6: [#2557, розовый, засыл 12 540](https://softorture.github.io/legion-td-x20-guide/builds/#g=2557&w=6&p=7); [#1591, фиолетовый, засыл 11 540](https://softorture.github.io/legion-td-x20-guide/builds/#g=1591&w=6&p=3); [#790, красный, засыл 10 760](https://softorture.github.io/legion-td-x20-guide/builds/#g=790&w=6&p=0).
 - Волна 7: [#826, бирюзовый, засыл 19 880](https://softorture.github.io/legion-td-x20-guide/builds/#g=826&w=7&p=2); [#2503, розовый, засыл 19 260](https://softorture.github.io/legion-td-x20-guide/builds/#g=2503&w=7&p=7); [#2041, бирюзовый, засыл 17 500](https://softorture.github.io/legion-td-x20-guide/builds/#g=2041&w=7&p=2).
 - Волна 8: [#393, зелёный, засыл 23 240](https://softorture.github.io/legion-td-x20-guide/builds/#g=393&w=8&p=6); [#1535, бирюзовый, засыл 17 320](https://softorture.github.io/legion-td-x20-guide/builds/#g=1535&w=8&p=2); [#295, жёлтый, засыл 16 800](https://softorture.github.io/legion-td-x20-guide/builds/#g=295&w=8&p=4).
-- Волна 9: [#1543, зелёный, засыл 33 560](https://softorture.github.io/legion-td-x20-guide/builds/#g=1543&w=9&p=6); [#846, розовый, засыл 30 120](https://softorture.github.io/legion-td-x20-guide/builds/#g=846&w=9&p=7); [#1706, синий, засыл 27 360](https://softorture.github.io/legion-td-x20-guide/builds/#g=1706&w=9&p=1).
+- Волна 9: [#1543, зелёный, засыл 33 560](https://softorture.github.io/legion-td-x20-guide/builds/#g=1543&w=9&p=6); [#1706, синий, засыл 27 360](https://softorture.github.io/legion-td-x20-guide/builds/#g=1706&w=9&p=1); [#815, розовый, засыл 27 340](https://softorture.github.io/legion-td-x20-guide/builds/#g=815&w=9&p=7).
 
-Команды, которые пережили самые крупные засылы на 16-й и 17-й:
+Команды, которые пережили самые крупные засылы на 16-й и 17-й и играли дальше:
 
-- [#2233, Восток, 17-я волна, засыл 52 660](https://softorture.github.io/legion-td-x20-guide/builds/#g=2233&w=17&p=4)
-- [#934, Восток, 16-я волна, засыл 41 340](https://softorture.github.io/legion-td-x20-guide/builds/#g=934&w=16&p=4)
 - [#2217, Запад, 17-я волна, засыл 40 700](https://softorture.github.io/legion-td-x20-guide/builds/#g=2217&w=17&p=0)
 - [#153, Запад, 16-я волна, засыл 38 600](https://softorture.github.io/legion-td-x20-guide/builds/#g=153&w=16&p=0)
 - [#1836, Запад, 17-я волна, засыл 38 560](https://softorture.github.io/legion-td-x20-guide/builds/#g=1836&w=17&p=0)
-- [#1339, Восток, 17-я волна, засыл 36 880](https://softorture.github.io/legion-td-x20-guide/builds/#g=1339&w=17&p=4)
+- [#2102, Восток, 16-я волна, засыл 36 280](https://softorture.github.io/legion-td-x20-guide/builds/#g=2102&w=16&p=4)
+- [#2493, Запад, 16-я волна, засыл 35 520](https://softorture.github.io/legion-td-x20-guide/builds/#g=2493&w=16&p=0)
+- [#295, Восток, 16-я волна, засыл 35 260](https://softorture.github.io/legion-td-x20-guide/builds/#g=295&w=16&p=4)
 
 По самой расстановке разница небольшая. Под засылом чаще текут линии, где почти весь вал стоит в первых восьми клетках от входа крипов: 18 из 55 таких линий против примерно 21% у остальных. Широкая расстановка на всю линию течёт чуть реже узкой.
 
