@@ -984,6 +984,6 @@ if __name__ == "__main__":
         (DOCS / "cheatsheet").mkdir(exist_ok=True)  # old address of Основы: forward to the site root
         (DOCS / "cheatsheet" / "index.html").write_text('<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Основы</title><meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="../"></head><body><a href="../">Основы</a></body></html>', encoding="utf-8")
         patch_nav(DOCS / "builds" / "index.html", "builds", 1)
-        if (DOCS / "rating" / "index.html").exists():  # the rating page is written by /home/claude/scripts/rating_page.py
+        if (DOCS / "rating" / "index.html").exists():  # the rating page is written by scripts/rating_page.py
             patch_nav(DOCS / "rating" / "index.html", "rating", 1)
         print("nav patched")
