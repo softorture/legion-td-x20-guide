@@ -3,172 +3,401 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Legion TD x20 OZ: шпаргалка</title>
+<title>Legion TD x20 OZ: шпаргалка по волнам</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* layout: reading page. navigation row, then the guide text in one column of comfortable width */
-:root{--bg:#f4f3ef;--surface:#fff;--ink:#1b1d1f;--ink-2:#5f6468;--line:#dedcd5;--accent:#257de0;--accent-soft:#dbe9fa;
-  --font-display:"Unbounded","Golos Text",system-ui,sans-serif;--font-body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif}
-@media (prefers-color-scheme: dark){:root{color-scheme:dark;--bg:#15171a;--surface:#1e2125;--ink:#eceae4;--ink-2:#a0a4a8;--line:#33373c;--accent:#338ced;--accent-soft:#1d3552}}
+/* Night map: the page is the map at night. Lanes are grids, waves are a rail of creep icons, gold frames come from the game's tooltips.
+   One loud thing: the wave rail. Everything else stays quiet. */
+:root{
+  --night:#152036; --panel:#1c2a44; --raised:#23365a; --line:#33476b;
+  --gold:#d7ab55; --gold-dim:#8c7342; --text:#ece4d2; --text-2:#a7b1c3;
+  --red:#e0594d; --green:#4fb575; --ice:#8fbbe3;
+  --display:"Philosopher","Golos Text",serif; --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --cut:10px;
+}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6}
-main{max-width:860px;margin:0 auto;padding:28px 16px 64px;display:flex;flex-direction:column;gap:24px}
-article{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px 28px}
-article h1{font-family:var(--font-display);font-weight:600;font-size:26px;line-height:1.25;margin:0 0 12px;text-wrap:balance}
-article h2{font-family:var(--font-display);font-weight:500;font-size:19px;line-height:1.3;margin:32px 0 10px;text-wrap:balance}
-article h3{font-size:16px;font-weight:600;margin:22px 0 8px}
-article p,article li{max-width:72ch}
-article p{margin:0 0 12px}
-article ul,article ol{margin:0 0 12px;padding-left:22px}
-article li{margin:4px 0}
-article a{color:var(--accent)}
-article strong{font-weight:600}
-article code{font-size:.92em;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
-article img{max-width:100%;height:auto;background:#fff;border-radius:8px;border:1px solid var(--line)}
-article blockquote{margin:0 0 12px;padding:4px 14px;border-left:3px solid var(--accent);color:var(--ink-2)}
-.tbl{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:8px}
-table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600;background:var(--bg)}
-tr:last-child td{border-bottom:0}
-.toc{font-size:14px;color:var(--ink-2)}
-.toc a{color:inherit}
+body{background:var(--night);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.55;
+  background-image:linear-gradient(rgba(143,187,227,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(143,187,227,.045) 1px,transparent 1px);
+  background-size:32px 32px}
+main{max-width:1160px;margin:0 auto;padding:22px 18px 64px;display:flex;flex-direction:column;gap:34px}
+a{color:var(--gold)}
+img{display:block}
+.chamfer{clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
+/* nav: menu buttons of the game, active one filled with gold */
 .sitenav{display:flex;flex-wrap:wrap;gap:8px}
-.sitenav a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:500}
-.sitenav a:hover{border-color:var(--accent)}
-.sitenav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.sitenav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
-
-@media (max-width:600px){article{padding:18px 16px} article h1{font-size:21px}}
+.sitenav a{--cut:7px;display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;background:var(--panel);color:var(--text);text-decoration:none;font-weight:500;
+  clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut));
+  box-shadow:inset 0 0 0 1px var(--gold-dim)}
+.sitenav a:hover{box-shadow:inset 0 0 0 1px var(--gold)}
+.sitenav a[aria-current="page"]{background:var(--gold);color:#1a1408;box-shadow:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+/* hero */
+.hero{display:flex;flex-direction:column;gap:12px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,5.2vw,52px);line-height:1.08;margin:0;max-width:20ch;letter-spacing:.005em;text-wrap:balance}
+.lead{color:var(--text-2);font-size:17px;max-width:62ch;margin:0}
+h2{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--text-2);margin:0;max-width:66ch}
+/* the wave rail */
+.rail-wrap{overflow-x:auto;scroll-snap-type:x proximity;padding:6px 2px 10px;margin:0 -2px}
+.rail{display:grid;grid-template-columns:repeat(10,minmax(48px,1fr)) 30px repeat(10,minmax(48px,1fr));gap:6px;min-width:1040px;align-items:end}
+.gate{align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:0 2px 8px}
+.gate .num{font-size:12px;font-weight:600;color:var(--gold);font-family:inherit}
+.gate:hover svg,.gate[aria-pressed="true"] svg{filter:drop-shadow(0 0 10px rgba(215,171,85,.75))}
+.gate[aria-pressed="true"] .num{text-decoration:underline;text-underline-offset:3px}
+.gate svg{width:30px;height:30px;filter:drop-shadow(0 0 6px rgba(215,171,85,.35))}
+.gate span{width:2px;flex:1;background:linear-gradient(var(--gold-dim),transparent)}
+.wv{all:unset;cursor:pointer;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 0 4px;border-radius:2px}
+.wv .meter{position:relative;width:100%;height:64px;display:flex;align-items:flex-end;justify-content:center}
+.wv .meter i{display:block;width:12px;border-radius:4px 4px 0 0;background:var(--red);height:var(--h);transform-origin:bottom;animation:grow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k) * 40ms)}
+.wv .meter i.none{background:repeating-linear-gradient(135deg,var(--line) 0 3px,transparent 3px 6px);height:100%;width:12px;opacity:.5}
+.wv .meter b{position:absolute;top:0;font-size:11.5px;font-weight:600;color:var(--text-2);font-variant-numeric:tabular-nums}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.wv .meter i{animation:none}}
+.wv .ic{width:46px;height:46px;box-shadow:0 0 0 1px var(--gold-dim),0 0 0 3px var(--night);background:#000}
+.wv .ic img{width:46px;height:46px}
+.wv .num{font-family:var(--display);font-weight:700;font-size:17px;line-height:1;color:var(--text)}
+.wv .marks{height:14px;display:flex;gap:2px;align-items:center}
+.wv .marks span{display:flex}
+.wv .marks img{width:14px;height:14px;border-radius:2px}
+.wv[aria-pressed="true"] .ic{box-shadow:0 0 0 2px var(--gold),0 0 0 4px var(--night),0 0 18px 2px rgba(215,171,85,.45)}
+.wv[aria-pressed="true"] .num{color:var(--gold)}
+.wv:hover .ic{box-shadow:0 0 0 1px var(--gold),0 0 0 3px var(--night)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--text-2);align-items:center}
+.legend img{width:16px;height:16px;display:inline-block;vertical-align:-3px;margin-right:6px;border-radius:2px}
+.legend .bar{display:inline-block;width:8px;height:14px;background:var(--red);border-radius:3px 3px 0 0;vertical-align:-2px;margin-right:6px}
+/* wave card */
+.card{--cut:14px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--gold-dim),inset 0 0 0 5px var(--panel),inset 0 0 0 6px rgba(215,171,85,.18);padding:24px 26px}
+.wave{display:grid;grid-template-columns:auto 1fr 1fr;gap:22px 30px;align-items:start}
+.who{display:flex;gap:16px;align-items:center;grid-column:1/-1}
+.who .big{width:84px;height:84px;box-shadow:0 0 0 1px var(--gold),0 0 0 4px var(--panel),0 0 0 5px var(--gold-dim)}
+.who .big img{width:84px;height:84px}
+.who h3{font-family:var(--display);font-size:32px;line-height:1.1;margin:0}
+.who p{margin:4px 0 0;color:var(--text-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:13px;padding:2px 9px;border-radius:3px;background:var(--raised);color:var(--text)}
+.block h4{font-size:14px;font-weight:600;color:var(--text-2);margin:0 0 8px}
+.bignum{font-family:var(--display);font-weight:700;font-size:36px;line-height:1;color:var(--gold);display:flex;align-items:center;gap:10px;font-variant-numeric:lining-nums}
+.bignum img{width:28px;height:28px}
+.slots{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0 2px}
+.slots img{width:24px;height:24px;border-radius:2px}
+.slots img.off{filter:grayscale(1) brightness(.35);opacity:.6}
+.small{font-size:13.5px;color:var(--text-2)}
+.danger{display:flex;flex-direction:column;gap:10px}
+.dbar{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline}
+.dbar .track{grid-column:1/-1;height:8px;background:var(--raised);border-radius:4px;overflow:hidden}
+.dbar .track i{display:block;height:100%;background:var(--red);border-radius:4px}
+.dbar .track i.dark{background:#b23b33}
+.dbar b{font-variant-numeric:tabular-nums}
+.row{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;border-top:1px solid var(--line);padding-top:18px}
+.merc{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.merc span{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.merc img{width:26px;height:26px;border-radius:2px;box-shadow:0 0 0 1px var(--red)}
+.merc span{white-space:nowrap}
+.merc small{color:var(--text-2);font-size:12px}
+.merc em{font-style:normal;font-size:12px;font-weight:600;color:#f0b3ac;background:rgba(224,89,77,.14);border-radius:3px;padding:0 5px}
+.hbar.win .t i{background:var(--gold)}
+.hbar.win{grid-template-columns:250px 1fr 52px}
+.arena-ic{display:flex;align-items:center;justify-content:center}
+.arena-ic svg{width:78%;height:78%}
+ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.holds{display:flex;flex-wrap:wrap;gap:6px}
+.holds span{font-size:14px;padding:2px 9px;border-radius:3px;background:rgba(79,181,117,.16);color:#bfe6cc}
+.note{grid-column:1/-1;margin:0;font-size:17px;max-width:70ch;padding-left:14px;border-left:3px solid var(--gold)}
+/* openers */
+.starts{columns:2 440px;column-gap:12px}
+.starts>.fam{break-inside:avoid;margin-bottom:12px}
+.fam{--cut:9px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);padding:14px 16px 6px}
+.fam h3{font-family:Philosopher,serif;font-size:21px;margin:0 0 4px;color:var(--text)}
+.st{display:grid;grid-template-columns:90px 1fr auto;gap:6px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.fam h3+.st{border-top:0}
+.st .txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.st .txt b{font-weight:600}
+.st .txt span{font-size:14px;color:var(--text-2)}
+.st .eco img{width:16px;height:16px;vertical-align:-3px;margin-right:3px}
+.st .ch{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st .ch b{font-size:20px;color:#9fdcb4}
+.st .ch small{display:block;font-size:12px;color:var(--text-2)}
+.st.dim{opacity:.62}
+.st.dim .ch b{color:var(--text-2)}
+.st .tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:3px;background:rgba(224,89,77,.16);color:#f0b3ac;width:max-content}
+.rare{margin-top:18px;font-family:Philosopher,serif;font-size:24px;font-weight:700}
+.strip{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.strip .u{position:relative;width:38px;height:38px;flex:none}
+.strip .u img{width:38px;height:38px;border-radius:2px;box-shadow:0 0 0 1px var(--gold-dim)}
+.strip .u em{position:absolute;right:-5px;bottom:-5px;font-style:normal;font-size:12px;font-weight:700;background:var(--night);color:var(--gold);border-radius:3px;padding:0 4px;line-height:16px}
+.legend .bar.hatch{background:repeating-linear-gradient(135deg,var(--line) 0 3px,transparent 3px 6px)}
+/* chart */
+.chart{display:flex;flex-direction:column;gap:12px;max-width:620px}
+.hbar{display:grid;grid-template-columns:150px 1fr 52px;gap:12px;align-items:center}
+.hbar .t{height:22px;background:var(--raised);border-radius:0 4px 4px 0;position:relative}
+.hbar .t i{position:absolute;left:0;top:0;bottom:0;background:var(--red);border-radius:0 4px 4px 0}
+.hbar b{font-variant-numeric:tabular-nums;text-align:right}
+footer{color:var(--text-2);font-size:14px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:820px){
+  .wave{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr}
+  .card{padding:18px 16px}
+  .hbar{grid-template-columns:118px 1fr 44px}
+  .hbar.win{grid-template-columns:130px 1fr 44px}
+  .sitenav{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none}
+  .sitenav a{flex:none}
+  .starts{columns:1}
+  .fam{padding:12px 12px 4px}
+  .st{grid-template-columns:84px 1fr;gap:6px 10px}
+  .st .ch{grid-column:2;text-align:left}
+  .st .ch small{display:inline;margin-left:6px}
+}
+.prose{display:flex;flex-direction:column;gap:34px}
+.prose .hero{display:flex;flex-direction:column;gap:10px}
+.prose h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0;max-width:30ch;text-wrap:balance}
+.prose .hero p{color:var(--text-2);font-size:17px;max-width:66ch;margin:0}
+.prose .toc{display:flex;flex-wrap:wrap;gap:6px}
+.prose .toc a{--cut:6px;font-size:14px;padding:4px 12px;background:var(--panel);color:var(--text-2);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line);
+  clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
+.prose .toc a:hover{color:var(--text);box-shadow:inset 0 0 0 1px var(--gold-dim)}
+.prose section{display:flex;flex-direction:column;gap:0;scroll-margin-top:16px}
+.prose h2{font-family:var(--display);font-weight:700;font-size:27px;line-height:1.2;margin:0 0 12px;text-wrap:balance;display:flex;align-items:center;gap:12px}
+.prose h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold-dim),transparent)}
+.prose h3{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.25;margin:22px 0 8px;color:var(--text)}
+.prose p,.prose li{max-width:74ch}
+.prose p{margin:0 0 12px}
+.prose ul,.prose ol{margin:0 0 14px;padding-left:22px}
+.prose li{margin:5px 0}
+.prose li::marker{color:var(--gold-dim)}
+.prose strong{font-weight:600;color:#f6efdf}
+.prose code{font-size:.92em;background:var(--raised);padding:1px 5px;border-radius:3px}
+.prose blockquote{margin:0 0 12px;padding:4px 14px;border-left:3px solid var(--gold);color:var(--text-2)}
+.prose .tbl{--cut:9px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);margin:4px 0 16px;overflow-x:auto}
+.prose table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+.prose th,.prose td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.prose th{font-weight:600;color:var(--text-2);background:var(--raised);font-size:13.5px}
+.prose tr:last-child td{border-bottom:0}
+.prose td img.ui{display:inline-block;width:20px;height:20px;border-radius:2px;vertical-align:-5px;margin-right:5px;box-shadow:0 0 0 1px var(--gold-dim)}
+.prose td img.um{box-shadow:0 0 0 1px var(--red)}
+.prose td img.wi{display:inline-block;width:26px;height:26px;border-radius:2px;vertical-align:-8px;margin-right:8px;box-shadow:0 0 0 1px var(--gold-dim)}
+.prose .eco{display:inline-flex;align-items:center;gap:4px;margin-right:8px;white-space:nowrap}
+.prose .eco img{width:18px;height:18px;border-radius:2px}
+.prose .db{display:block;height:5px;margin-top:5px;background:rgba(255,255,255,.06);border-radius:0 3px 3px 0;min-width:40px;max-width:180px}
+.prose .db i{display:block;height:100%;border-radius:0 3px 3px 0}
+.prose .verdict{display:inline-block;font-size:13px;padding:1px 8px;border-radius:3px}
+.prose .nw{white-space:nowrap}
+.prose img.ei{display:inline-block;width:16px;height:16px;border-radius:2px;vertical-align:-3px;margin:0 2px}
+.prose .v-yes{background:rgba(79,181,117,.18);color:#bfe6cc}
+.prose .v-no{background:rgba(224,89,77,.18);color:#f3b9b2}
+.prose .v-mid{background:rgba(215,171,85,.16);color:#ecd29b}
+.prose details.raw{margin:-6px 0 16px}
+.prose details.raw summary{cursor:pointer;color:var(--text-2);font-size:14px;width:max-content}
+.prose details.raw[open] summary{margin-bottom:8px}
+.prose img{max-width:100%;height:auto}
+/* charts */
+.prose .pc{--cut:9px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);padding:16px 18px 14px;margin:4px 0 14px;display:flex;flex-direction:column;gap:10px}
+.prose .pc h4{margin:0;font-size:14px;font-weight:600;color:var(--text-2)}
+.prose .pc .key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--text-2)}
+.prose .pc .key span{display:inline-flex;align-items:center;gap:6px}
+.prose .pc .key i{display:inline-block;width:12px;height:12px;border-radius:2px}
+.prose .pc .key i.tick{width:3px;height:14px;border-radius:1px}
+.prose .pc .note{font-size:13px;color:var(--text-2);margin:0}
+.pc .hb{display:grid;grid-template-columns:minmax(120px,170px) 1fr 70px;gap:10px;align-items:center}
+.pc .hb .t{height:20px;background:rgba(255,255,255,.05);border-radius:0 4px 4px 0;position:relative}
+.pc .hb .t i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0}
+.pc .hb b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.pc .hb small{color:var(--text-2);font-weight:400}
+.pc .hb.thin{opacity:.6}
+.pc .hb.w{grid-template-columns:64px 1fr 70px}
+.pc .wl{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.pc .wl img{width:24px;height:24px;border-radius:2px;box-shadow:0 0 0 1px var(--gold-dim)}
+.pc .stack{display:flex;height:18px;gap:2px}
+.pc .stack i{display:block;height:100%}
+.pc .stack i:last-child{border-radius:0 4px 4px 0}
+.pc .iqr{position:absolute;top:50%;height:10px;margin-top:-5px;background:linear-gradient(var(--text),var(--text)) center/100% 2px no-repeat;border-left:2px solid var(--text);border-right:2px solid var(--text);box-sizing:border-box}
+.pc .tk{position:absolute;top:-3px;bottom:-3px;width:3px;border-radius:1px}
+.pc .cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(26px,1fr);gap:6px;align-items:end;overflow-x:auto;padding-bottom:2px}
+.pc .col{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:26px}
+.pc .col .bx{height:130px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}
+.pc .col .bx i{display:block;width:min(14px,40%);border-radius:3px 3px 0 0}
+.pc .col .bw{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;width:100%}
+.pc .col .bw i{width:14px;flex:none}
+.pc .col .bx i.na{background:repeating-linear-gradient(135deg,var(--line) 0 3px,transparent 3px 6px);height:100%;opacity:.55}
+.pc .col b{font-size:11.5px;font-weight:600;color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pc .col img{width:24px;height:24px;border-radius:2px;box-shadow:0 0 0 1px var(--gold-dim)}
+.pc .col span{font-size:12px;color:var(--text-2)}
+@media (max-width:700px){
+  .pc .hb{grid-template-columns:96px 1fr 58px;gap:8px}
+  .prose th,.prose td{padding:7px 9px}
+  .prose h2{font-size:23px}
+}
+.prose .intro h2{margin-bottom:8px}
+.prose .intro p{color:var(--text-2);max-width:66ch}
+.who .big.arena-ic{align-self:start;aspect-ratio:1/1;height:auto}
 </style>
 </head>
 <body>
 <main>
 <nav class="sitenav" aria-label="Разделы гайда"><a href="../cheatsheet/" aria-current="page">Шпаргалка</a><a href="../guide/">Гайд</a><a href="../builds/">Билды по волнам</a><a href="../">Статистика юнитов</a><a href="../tournament/">Турнирные факты</a><a href="../research/">Подробный разбор</a></nav>
 
-<article>
-<h1 id="legion-td-x20-oz-шпаргалка">Legion TD x20 OZ: шпаргалка</h1>
+<header class="hero">
+  <h1>Двадцать волн: что ставить, сколько копить и где ждать засыл</h1>
+  <p class="lead">Шпаргалка по Legion TD x20 OZ, режим Prophet, 4 на 4. Под каждой волной видно, как часто на ней пускают сильные игроки. Карточка волны открывается по нажатию на неё.</p>
+</header>
+
+<section aria-label="Волны">
+  <div class="rail-wrap"><div class="rail" id="rail" role="group" aria-label="Волны с 1 по 20"></div></div>
+  <div class="legend">
+    <span><span class="bar"></span>доля игроков, пустивших на турнирах</span>
+    <span><span class="bar hatch"></span>по табло не видно: 1-я волна служит для сверки, 20-я финальная</span>
+    <span><svg viewBox="0 0 16 16" width="16" height="16" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M2 12h12l1-8-4 3-3-5-3 5-4-3z" fill="#d7ab55"/></svg>чемпа берут больше половины сильных</span>
+    <span><svg viewBox="0 0 16 16" width="16" height="16" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M3 1v14M3 2h9l-2 3 2 3H3" fill="none" stroke="#e0594d" stroke-width="2" stroke-linejoin="round"/></svg>волна, на которую засылает каждая третья команда и чаще</span>
+    <span><svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:-5px;margin-right:6px" aria-hidden="true"><circle cx="12" cy="12" r="11.3" fill="#1c2a44" stroke="#d7ab55" stroke-width="1.1"/><g transform="translate(12 12) scale(.82) translate(-12 -12)"><path d="M4 4l2.6.5 9 9-2.1 2.1-9-9z" fill="#ece4d2"/><path d="M20 4l-2.6.5-9 9 2.1 2.1 9-9z" fill="#ece4d2"/><path d="M11.6 17.4l5.8-5.8M6.6 11.6l5.8 5.8" stroke="#d7ab55" stroke-width="2" stroke-linecap="round"/><path d="M15.6 15.6l3 3M8.4 15.6l-3 3" stroke="#d7ab55" stroke-width="2.4" stroke-linecap="round"/><circle cx="19.4" cy="19.4" r="1.5" fill="#d7ab55"/><circle cx="4.6" cy="19.4" r="1.5" fill="#d7ab55"/></g></svg>арена, бой команда на команду после 10-й волны</span>
+  </div>
+</section>
+
+<section class="card chamfer" id="card" aria-live="polite"></section>
+
+<section>
+  <h2>Старт на 750 золота под чемпа</h2>
+  <p class="sub">Составы на 1-ю волну из 96 хай игр и сколько игроков с каждым взяли чемпа. Цифра на иконке показывает, сколько таких юнитов стоит. Если основы мало, к ней добавляют юнит до нужного вала, а остаток золота уходит в виспов (50) и ап ламбера (60). Бледные строки: с этим составом чемпа берут заметно реже.</p>
+  <div class="starts" id="openers" style="margin-top:14px"></div>
+  <h3 class="rare">С этими стартами чемпа почти не берут</h3>
+  <div class="starts" id="openers-rare" style="margin-top:10px"></div>
+</section>
+
+<section>
+  <h2>Под засылом решает вал</h2>
+  <p class="sub">Сколько игроков пустили на волнах 4 до 9, когда соперник заслал от 1 500 ламбера, в зависимости от вала относительно рекомендованного игрой. 94 хай игры.</p>
+  <div class="chart" id="under" style="margin-top:16px"></div>
+</section>
+
+<div class="prose">
+<div class="intro"><h2 id="legion-td-x20-oz-шпаргалка">Legion TD x20 OZ: шпаргалка</h2>
 <p>Режим Prophet, 4 на 4, по 94 хай играм. Откуда цифры и все подробности: <a href="../guide/">справочник</a>.</p>
-<h2 id="старт-на-750-золота">Старт на 750 золота</h2>
-<p>На первой секунде покупают 2 виспа, один раз делают рерол, ставят юнитов примерно на 590 и берут 1 ап ламбера.</p>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Выпало</th>
-<th>Как ставить</th>
-<th>Течёт к 5-й волне</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Вода</td>
-<td>4 штуки, 3 апнуть</td>
-<td>редко</td>
-</tr>
-<tr>
-<td>Допли</td>
-<td>1 или 2, одного апнуть</td>
-<td>редко</td>
-</tr>
-<tr>
-<td>Komodo</td>
-<td>1 и сразу ап в Trident</td>
-<td>редко</td>
-</tr>
-<tr>
-<td>Осы</td>
-<td>3 штуки, 2 или 3 апнуть</td>
-<td>редко</td>
-</tr>
-<tr>
-<td>Клетка</td>
-<td>2 штуки, обе в маврика</td>
-<td>редко, слабое место 3-я волна</td>
-</tr>
-<tr>
-<td>Снайперы</td>
-<td>3 штуки, все в пириков</td>
-<td>иногда</td>
-</tr>
-<tr>
-<td>Каты, крузики</td>
-<td>3 штуки</td>
-<td>часто: хороши на 1-й, к 5-й проседают</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="волны-2-до-9">Волны 2 до 9</h2>
+</div>
+
+<section aria-labelledby="старт-на-750-золота-коротко"><h2 id="старт-на-750-золота-коротко">Старт на 750 золота: коротко</h2>
+<p>На первой секунде покупают 2 виспа, один раз делают рерол, ставят юнитов примерно на 590 и берут 1 ап ламбера. Все составы, с которыми берут чемпа, и сколько игроков с каждым его взяли, собраны в <a href="https://softorture.github.io/legion-td-x20-guide/cheatsheet/">каталоге на странице шпаргалки</a>.</p>
+<div class="tbl chamfer"><table><thead><tr><th>Выпало</th><th>Как ставить</th><th>Течёт к 5-й волне</th></tr></thead><tbody><tr><td><span class="nw"><img class="ui" src="../icons/BTNSummonWaterElemental.png" alt="" width="20" height="20">Вода</span></td><td>4 до 6 штук, 2 или 3 апнуть</td><td>редко</td></tr><tr><td><span class="nw"><img class="ui" src="../icons/BTNFacelessOne.png" alt="" width="20" height="20">Допли</span></td><td>2 штуки, одну апнуть</td><td>редко</td></tr><tr><td><span class="nw"><img class="ui" src="../icons/BTNSnapDragon.png" alt="" width="20" height="20">Komodo</span></td><td>1 с апом в <span class="nw"><img class="ui" src="../icons/BTNNagaMyrmidon.png" alt="" width="20" height="20">Trident</span> и юнит примерно на 200 вала; без добивки его не ставят</td><td>редко</td></tr><tr><td><span class="nw"><img class="ui" src="../icons/custom_h11H.png" alt="" width="20" height="20">Осы</span></td><td>3 штуки, 2 или 3 апнуть; с двумя чемпа берут реже</td><td>редко</td></tr><tr><td><span class="nw"><img class="ui" src="../icons/BTNCagedIllidan.png" alt="" width="20" height="20">Клетка</span></td><td>2 штуки, обе в маврика</td><td>редко, слабое место 3-я волна</td></tr><tr><td><span class="nw"><img class="ui" src="../icons/BTNRifleman.png" alt="" width="20" height="20">Снайперы</span></td><td>3 штуки, все в <span class="nw"><img class="ui" src="../icons/BTNChaosSpaceOrc.png" alt="" width="20" height="20">пириков</span></td><td>иногда</td></tr><tr><td><span class="nw"><img class="ui" src="../icons/BTNMeatWagon.png" alt="" width="20" height="20">Каты</span>, <span class="nw"><img class="ui" src="../icons/BTNBloodElfPeasant.png" alt="" width="20" height="20">крузики</span></td><td><span class="nw"><img class="ui" src="../icons/BTNMeatWagon.png" alt="" width="20" height="20">каты</span>: 3 штуки, 1 или 2 апнуть; <span class="nw"><img class="ui" src="../icons/BTNBloodElfPeasant.png" alt="" width="20" height="20">крузики</span>: 4 с апом</td><td>часто: хороши на 1-й, к 5-й проседают</td></tr></tbody></table></div>
+</section><section aria-labelledby="волны-2-до-9"><h2 id="волны-2-до-9">Волны 2 до 9</h2>
 <p>Каждую волну сначала виспы и ламбер, остальное в вал. Ориентир к началу волны (ап ламбера считается с момента заказа, на табло он появится, когда доучится):</p>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Волна</th>
-<th>Виспы и апы на табло</th>
-<th>Вал</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>3/1</td>
-<td>600</td>
-</tr>
-<tr>
-<td>2</td>
-<td>6/1</td>
-<td>935</td>
-</tr>
-<tr>
-<td>3</td>
-<td>8/1</td>
-<td>1 305</td>
-</tr>
-<tr>
-<td>4</td>
-<td>10/2</td>
-<td>1 785</td>
-</tr>
-<tr>
-<td>5</td>
-<td>10/5</td>
-<td>2 270</td>
-</tr>
-<tr>
-<td>6</td>
-<td>10/6</td>
-<td>2 890</td>
-</tr>
-<tr>
-<td>7</td>
-<td>10/7</td>
-<td>3 740</td>
-</tr>
-<tr>
-<td>8</td>
-<td>10/8</td>
-<td>4 675</td>
-</tr>
-<tr>
-<td>9</td>
-<td>10/9</td>
-<td>5 575</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="чемп-герой-засыл">Чемп, герой, засыл</h2>
+<div class="tbl chamfer"><table><thead><tr><th>Волна</th><th>Виспы и апы на табло</th><th>Вал</th></tr></thead><tbody><tr><td><span class="nw"><img class="wi" src="../new/i/wave01.png" alt="" width="26" height="26">1</span></td><td><span class="eco"><img src="../new/i/wisp.png" alt="виспы">3</span><span class="eco"><img src="../new/i/lumberup.png" alt="апы ламбера">1</span></td><td>600</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave02.png" alt="" width="26" height="26">2</span></td><td><span class="eco"><img src="../new/i/wisp.png" alt="виспы">6</span><span class="eco"><img src="../new/i/lumberup.png" alt="апы ламбера">1</span></td><td>935</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave03.png" alt="" width="26" height="26">3</span></td><td><span class="eco"><img src="../new/i/wisp.png" alt="виспы">8</span><span class="eco"><img src="../new/i/lumberup.png" alt="апы ламбера">1</span></td><td>1 305</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave04.png" alt="" width="26" height="26">4</span></td><td><span class="eco"><img src="../new/i/wisp.png" alt="виспы">10</span><span class="eco"><img src="../new/i/lumberup.png" alt="апы ламбера">2</span></td><td>1 785</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave05.png" alt="" width="26" height="26">5</span></td><td><span class="eco"><img src="../new/i/wisp.png" alt="виспы">10</span><span class="eco"><img src="../new/i/lumberup.png" alt="апы ламбера">5</span></td><td>2 270</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave06.png" alt="" width="26" height="26">6</span></td><td><span class="eco"><img src="../new/i/wisp.png" alt="виспы">10</span><span class="eco"><img src="../new/i/lumberup.png" alt="апы ламбера">6</span></td><td>2 890</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave07.png" alt="" width="26" height="26">7</span></td><td><span class="eco"><img src="../new/i/wisp.png" alt="виспы">10</span><span class="eco"><img src="../new/i/lumberup.png" alt="апы ламбера">7</span></td><td>3 740</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave08.png" alt="" width="26" height="26">8</span></td><td><span class="eco"><img src="../new/i/wisp.png" alt="виспы">10</span><span class="eco"><img src="../new/i/lumberup.png" alt="апы ламбера">8</span></td><td>4 675</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave09.png" alt="" width="26" height="26">9</span></td><td><span class="eco"><img src="../new/i/wisp.png" alt="виспы">10</span><span class="eco"><img src="../new/i/lumberup.png" alt="апы ламбера">9</span></td><td>5 575</td></tr></tbody></table></div>
+</section><section aria-labelledby="чемп-герой-засыл"><h2 id="чемп-герой-засыл">Чемп, герой, засыл</h2>
 <ul>
-<li><strong>Чемп.</strong> Его стоит брать на волнах 1, 2 и 3: с ним там почти никто не течёт. На 7-й, 10-й и 13-й сильные его чаще пропускают.</li>
+<li><strong>Чемп.</strong> На волнах 1, 2 и 3 его берут примерно три четверти сильных игроков. На 7-й, 10-й и 13-й сильные его чаще пропускают.</li>
 <li><strong>Герой.</strong> Medusa к 3-й до 5-й волне. Без героя текут в полтора раза чаще.</li>
 <li><strong>Засыл.</strong> Ламбер нужно копить и сливать пачками: в начале 6-й волны (каты), под 10-ю и арену, на 16-й и 17-й.</li>
-<li><strong>Ранний засыл.</strong> На 2-ю и 3-ю волну засылают 14% и 19% команд в хай играх, в пабах 17% и 29%. Шлют почти всегда орков, лучников и Hermit, около 1 000 ламбера на команду. На 2-й волне засыл от 400 ламбера на линию поднимает долю протёкших с 9% до 32%. Подробно в <a href="../guide/#волны-2-и-3-ранний-засыл-орками">гайде</a>.</li>
-<li><strong>Под засылом.</strong> На волнах 4 до 9 решает вал: при полном рекомендованном текут 8%, ниже 80% текут 38%. На 16-й и 17-й решает размер засыла: от 25 000 ламбера погибает примерно каждая вторая команда. Подробно в <a href="../guide/#как-держать-волны-под-засылом">гайде</a>.</li>
+<li><strong>Ранний засыл.</strong> На 2-ю и 3-ю волну засылают 14% и 19% команд в хай играх, в пабах 17% и 29%. Шлют почти всегда орков, лучников и Hermit, около 1 000 ламбера на команду. На 2-й волне засыл от 400 ламбера на линию поднимает долю протёкших с 9% до 32%. Подробно в <a href="../guide/#волны-2-и-3-ранний-засыл-орками">гайде</a>.</li>
+<li><strong>Под засылом.</strong> На волнах 4 до 9 решает вал: при полном рекомендованном текут 8%, ниже 80% текут 38%. На 16-й и 17-й решает размер засыла: от 25 000 ламбера погибает примерно каждая вторая команда. Подробно в <a href="../guide/#как-держать-волны-под-засылом">гайде</a>.</li>
 <li><strong>Где тяжело.</strong> На 6-й, 8-й и 14-й волнах течёт примерно каждый третий. Игры чаще всего кончаются на 16-й и 17-й.</li>
 </ul>
-<p>Есть предложения, как улучшить гайд? Пишите в Telegram: <a href="https://t.me/rarealmatysnowflake">@rarealmatysnowflake</a>.</p>
-<p>Иконки юнитов взяты из Warcraft III и принадлежат Blizzard Entertainment.</p>
-</article>
+</section>
+</div>
+
+<footer>
+  <p style="margin:0">Есть предложения, как улучшить гайд? Пишите в Telegram: <a href="https://t.me/rarealmatysnowflake">@rarealmatysnowflake</a></p>
+  <p style="margin:0">Иконки взяты из Warcraft III и принадлежат Blizzard Entertainment.</p>
+</footer>
 </main>
+<script id="data" type="application/json">{"waves": [{"w": 1, "creep": "Crab", "icon": "wave01.png", "count": 90, "atk": "колющая", "arm": "без брони", "gold": 461, "lane": 450, "champ_gold": 15, "val": 600, "eco": "3/1", "champ": 0.75, "note": "Чемпа берут три четверти сильных игроков. Какие старты для этого ставят, показано ниже в разделе про старт.", "tleak": null, "tn": 72, "end": 0, "send_share": null, "mix": null}, {"w": 2, "creep": "Murloc", "icon": "wave02.png", "count": 90, "atk": "обычная", "arm": "без брони", "gold": 462, "lane": 450, "champ_gold": 30, "val": 940, "eco": "6/1", "champ": 0.75, "note": "Ранний засыл орками: обычно около 1 000 ламбера на команду. От 400 ламбера на линию доля протёкших растёт с 9% до 32%.", "tleak": 0.08, "tn": 72, "end": 0, "send_share": 0.135, "mix": [{"n": "орки", "p": 60, "s": 0.624, "i": "merc_warrior.png"}, {"n": "лучники", "p": 40, "s": 0.171, "i": "merc_bowman.png"}, {"n": "Hermit", "p": 100, "s": 0.161, "i": "merc_hermit.png"}]}, {"w": 3, "creep": "Scorpion", "icon": "wave03.png", "count": 100, "atk": "обычная", "arm": "средняя", "gold": 613, "lane": 600, "champ_gold": 45, "val": 1300, "eco": "8/1", "champ": 0.7, "note": "Первая волна, на которой заметно текут. Засыл орками здесь около 1 600 ламбера на команду, но на лики почти не влияет: 17% без засыла, 19% под засылом.", "tleak": 0.14, "tn": 72, "end": 0, "send_share": 0.19, "mix": [{"n": "орки", "p": 60, "s": 0.505, "i": "merc_warrior.png"}, {"n": "лучники", "p": 40, "s": 0.168, "i": "merc_bowman.png"}, {"n": "Hermit", "p": 100, "s": 0.166, "i": "merc_hermit.png"}, {"n": "дракончики", "p": 100, "s": 0.057, "i": "merc_whelp.png"}]}, {"w": 4, "creep": "Quilbeast", "icon": "wave04.png", "count": 140, "atk": "колющая", "arm": "тяжёлая", "gold": 714, "lane": 700, "champ_gold": 60, "val": 1780, "eco": "10/2", "champ": 0.63, "note": "Первая волна с дальней атакой. Засыл колесницами пробивает слабую стенку.", "tleak": 0.34, "tn": 64, "end": 0, "holds": [["осы", 11], ["клетка", 11], ["Spawn of Dragon", 12]], "send_leak": 26, "nosend_leak": 16, "send_share": 0.202, "mix": [{"n": "колесницы", "p": 200, "s": 0.722, "i": "merc_chariot.png"}, {"n": "Commander", "p": 120, "s": 0.132, "i": "merc_commander.png"}, {"n": "дракончики", "p": 100, "s": 0.055, "i": "merc_whelp.png"}]}, {"w": 5, "creep": "Hawk", "icon": "wave05.png", "count": 108, "atk": "магическая", "arm": "лёгкая", "gold": 682, "lane": 648, "champ_gold": 75, "val": 2270, "eco": "10/5", "champ": 0.61, "note": "Первая летающая волна. С медузой текут 14%, без неё 22%.", "tleak": 0.36, "tn": 64, "end": 0, "holds": [["Komodo", 11], ["фиолетки", 13], ["вода", 23]], "send_leak": 32, "nosend_leak": 13, "send_share": 0.218, "mix": [{"n": "дракончики", "p": 100, "s": 0.317, "i": "merc_whelp.png"}, {"n": "виверны", "p": 180, "s": 0.3, "i": "merc_wyvern.png"}, {"n": "Furbolg", "p": 140, "s": 0.081, "i": "merc_furbolg.png"}, {"n": "Commander", "p": 120, "s": 0.079, "i": "merc_commander.png"}, {"n": "колесницы", "p": 200, "s": 0.073, "i": "merc_chariot.png"}, {"n": "орки", "p": 60, "s": 0.051, "i": "merc_warrior.png"}]}, {"w": 6, "creep": "Rock Golem", "icon": "wave06.png", "count": 126, "atk": "осадная", "arm": "укреплённая", "gold": 793, "lane": 756, "champ_gold": 90, "val": 2890, "eco": "10/6", "champ": 0.42, "note": "В начале волны открывается вторая таверна, и сразу шлют катапульты. Кони держат лучше всех.", "tleak": 0.28, "tn": 72, "end": 0, "holds": [["кони", 6], ["клетка", 10], ["допли", 11]], "send_leak": 20, "nosend_leak": 5, "send_share": 0.34, "mix": [{"n": "колесницы", "p": 200, "s": 0.412, "i": "merc_chariot.png"}, {"n": "варлоки", "p": 300, "s": 0.214, "i": "merc_warlock.png"}, {"n": "катапульты", "p": 340, "s": 0.133, "i": "merc_ballista.png"}, {"n": "Furbolg", "p": 140, "s": 0.061, "i": "merc_furbolg.png"}, {"n": "Commander", "p": 120, "s": 0.06, "i": "merc_commander.png"}]}, {"w": 7, "creep": "Satyr", "icon": "wave07.png", "count": 112, "atk": "колющая", "arm": "лёгкая", "gold": 935, "lane": 896, "champ_gold": 105, "val": 3740, "eco": "10/7", "champ": 0.15, "note": "Быстрые крипы сбегаются в кучу и бьют разом. Чемпа берут только 15%.", "tleak": 0.28, "tn": 72, "end": 0, "holds": [["ап катов", 7], ["клетка", 8], ["фиолетки", 15]], "send_leak": 23, "nosend_leak": 8, "send_share": 0.388, "mix": [{"n": "катапульты", "p": 340, "s": 0.576, "i": "merc_ballista.png"}, {"n": "варлоки", "p": 300, "s": 0.194, "i": "merc_warlock.png"}, {"n": "корабли", "p": 340, "s": 0.054, "i": "merc_orcishdestroyership.png"}]}, {"w": 8, "creep": "Acolyte", "icon": "wave08.png", "count": 170, "atk": "магическая", "arm": "средняя", "gold": 722, "lane": 680, "champ_gold": 120, "val": 4680, "eco": "10/8", "champ": 0.57, "note": "На турнирах здесь пускают чаще, чем на любой другой ранней волне.", "tleak": 0.42, "tn": 72, "end": 0, "holds": [["осы", 6], ["кони", 10], ["снайперы", 13]], "send_leak": 11, "nosend_leak": 18, "send_share": 0.215, "mix": [{"n": "катапульты", "p": 340, "s": 0.386, "i": "merc_ballista.png"}, {"n": "бегемоты", "p": 500, "s": 0.328, "i": "merc_behemoth.png"}, {"n": "Commander", "p": 120, "s": 0.141, "i": "merc_commander.png"}, {"n": "варлоки", "p": 300, "s": 0.052, "i": "merc_warlock.png"}]}, {"w": 9, "creep": "Zombie", "icon": "wave09.png", "count": 120, "atk": "обычная", "arm": "тяжёлая", "gold": 1005, "lane": 960, "champ_gold": 135, "val": 5580, "eco": "10/9", "champ": 0.53, "note": "Последняя волна перед ареной: ламбер копят под 10-ю.", "tleak": 0.14, "tn": 72, "end": 0, "holds": [["кони", 6], ["осы", 16], ["Orc Warrior", 17]], "send_leak": 21, "nosend_leak": 12, "send_share": 0.242, "mix": [{"n": "катапульты", "p": 340, "s": 0.574, "i": "merc_ballista.png"}, {"n": "варлоки", "p": 300, "s": 0.17, "i": "merc_warlock.png"}, {"n": "корабли", "p": 340, "s": 0.086, "i": "merc_orcishdestroyership.png"}]}, {"w": 10, "creep": "Draenei Chieftain", "icon": "wave10.png", "count": 17, "atk": "хаос", "arm": "лёгкая", "gold": 660, "lane": 510, "champ_gold": 150, "val": 6880, "eco": "10/9", "champ": 0.21, "note": "После волны арена: каждый игрок победившей команды получает 500 золота.", "tleak": 0.04, "tn": 72, "end": 0.0, "send_share": 0.054, "mix": [{"n": "демон", "p": 1500, "s": 0.234, "i": "merc_demon.png"}, {"n": "бегемоты", "p": 500, "s": 0.204, "i": "merc_behemoth.png"}, {"n": "кракены", "p": 600, "s": 0.148, "i": "merc_kraken.png"}, {"n": "катапульты", "p": 340, "s": 0.123, "i": "merc_ballista.png"}, {"n": "чёрные драконы", "p": 440, "s": 0.066, "i": "merc_blackdragon.png"}]}, {"w": 11, "creep": "Clockwerk Goblin", "icon": "wave11.png", "count": 100, "atk": "осадная", "arm": "укреплённая", "gold": 655, "lane": 600, "champ_gold": 165, "val": 8120.0, "eco": "10/9", "champ": 0.86, "note": "Возможен тайный засыл сразу после арены: команда, которая не воевала за арену, сохраняет ламбер. Из 22 команд, почти ничего не заславших на арену, 4 ударили на 11-ю засылом от 9 700 до 17 400. Если соперник на арену не слал, такой удар стоит ждать.", "tleak": 0.15, "tn": 72, "end": 0.07, "send_share": 0.163, "mix": [{"n": "катапульты", "p": 340, "s": 0.237, "i": "merc_ballista.png"}, {"n": "демон", "p": 1500, "s": 0.224, "i": "merc_demon.png"}, {"n": "бегемоты", "p": 500, "s": 0.171, "i": "merc_behemoth.png"}, {"n": "кракены", "p": 600, "s": 0.143, "i": "merc_kraken.png"}, {"n": "варлоки", "p": 300, "s": 0.063, "i": "merc_warlock.png"}, {"n": "чёрные драконы", "p": 440, "s": 0.058, "i": "merc_blackdragon.png"}]}, {"w": 12, "creep": "Siren", "icon": "wave12.png", "count": 120, "atk": "колющая", "arm": "средняя", "gold": 778, "lane": 720, "champ_gold": 180, "val": 9400.0, "eco": "10/9", "champ": 0.77, "note": "Опасная волна, но засылают на неё редко: ламбер ушёл на арену.", "tleak": 0.15, "tn": 72, "end": 0.01, "send_share": 0.212, "mix": [{"n": "катапульты", "p": 340, "s": 0.344, "i": "merc_ballista.png"}, {"n": "бегемоты", "p": 500, "s": 0.231, "i": "merc_behemoth.png"}, {"n": "кракены", "p": 600, "s": 0.135, "i": "merc_kraken.png"}, {"n": "Commander", "p": 120, "s": 0.075, "i": "merc_commander.png"}, {"n": "демон", "p": 1500, "s": 0.075, "i": "merc_demon.png"}, {"n": "чёрные драконы", "p": 440, "s": 0.055, "i": "merc_blackdragon.png"}]}, {"w": 13, "creep": "Couatl", "icon": "wave13.png", "count": 100, "atk": "магическая", "arm": "лёгкая", "gold": 964, "lane": 900, "champ_gold": 195, "val": 10880, "eco": "10/9", "champ": 0.34, "note": "Чемп здесь рискованный: с ним текут 30%, без него 18%.", "tleak": 0.26, "tn": 72, "end": 0.05, "send_share": 0.31, "mix": [{"n": "демон", "p": 1500, "s": 0.361, "i": "merc_demon.png"}, {"n": "катапульты", "p": 340, "s": 0.178, "i": "merc_ballista.png"}, {"n": "кракены", "p": 600, "s": 0.131, "i": "merc_kraken.png"}, {"n": "бегемоты", "p": 500, "s": 0.118, "i": "merc_behemoth.png"}, {"n": "варлоки", "p": 300, "s": 0.076, "i": "merc_warlock.png"}]}, {"w": 14, "creep": "Tuskar Warrior", "icon": "wave14.png", "count": 125, "atk": "обычная", "arm": "средняя", "gold": 1195, "lane": 1125, "champ_gold": 210, "val": 12620, "eco": "10/9", "champ": 0.62, "note": "Засыл на 14-ю выбивает хилы кинга, но кинга почти не убивает.", "tleak": 0.1, "tn": 72, "end": 0.04, "send_share": 0.194, "mix": [{"n": "демон", "p": 1500, "s": 0.295, "i": "merc_demon.png"}, {"n": "катапульты", "p": 340, "s": 0.28, "i": "merc_ballista.png"}, {"n": "кракены", "p": 600, "s": 0.116, "i": "merc_kraken.png"}, {"n": "бегемоты", "p": 500, "s": 0.085, "i": "merc_behemoth.png"}, {"n": "варлоки", "p": 300, "s": 0.072, "i": "merc_warlock.png"}]}, {"w": 15, "creep": "Centaur", "icon": "wave15.png", "count": 100, "atk": "обычная", "arm": "тяжёлая", "gold": 776, "lane": 700, "champ_gold": 225, "val": 14660.0, "eco": "10/9", "champ": 0.4, "note": "Засыл от 25 000 убивает каждую четвёртую команду.", "tleak": 0.19, "tn": 72, "end": 0.09, "send_share": 0.253, "mix": [{"n": "демон", "p": 1500, "s": 0.3, "i": "merc_demon.png"}, {"n": "катапульты", "p": 340, "s": 0.249, "i": "merc_ballista.png"}, {"n": "кракены", "p": 600, "s": 0.112, "i": "merc_kraken.png"}, {"n": "бегемоты", "p": 500, "s": 0.092, "i": "merc_behemoth.png"}, {"n": "варлоки", "p": 300, "s": 0.065, "i": "merc_warlock.png"}, {"n": "чёрные драконы", "p": 440, "s": 0.06, "i": "merc_blackdragon.png"}]}, {"w": 16, "creep": "Salamander", "icon": "wave16.png", "count": 160, "atk": "магическая", "arm": "лёгкая", "gold": 884, "lane": 800, "champ_gold": 240, "val": 16500.0, "eco": "10/9", "champ": 0.14, "note": "Самая сильная дальнобойная волна. Засыл от 25 000 убивает больше половины команд.", "tleak": 0.46, "tn": 72, "end": 0.26, "send_share": 0.471, "mix": [{"n": "бегемоты", "p": 500, "s": 0.279, "i": "merc_behemoth.png"}, {"n": "чёрные драконы", "p": 440, "s": 0.188, "i": "merc_blackdragon.png"}, {"n": "кракены", "p": 600, "s": 0.175, "i": "merc_kraken.png"}, {"n": "виверны", "p": 180, "s": 0.095, "i": "merc_wyvern.png"}, {"n": "Commander", "p": 120, "s": 0.091, "i": "merc_commander.png"}, {"n": "дракончики", "p": 100, "s": 0.071, "i": "merc_whelp.png"}]}, {"w": 17, "creep": "Flesh Golem", "icon": "wave17.png", "count": 70, "atk": "осадная", "arm": "укреплённая", "gold": 926, "lane": 840, "champ_gold": 255, "val": 18420, "eco": "10/9", "champ": 0.01, "note": "Главная волна игры: на ней кончается каждая третья хай игра.", "tleak": 0.4, "tn": 48, "end": 0.51, "send_share": 0.676, "mix": [{"n": "демон", "p": 1500, "s": 0.362, "i": "merc_demon.png"}, {"n": "катапульты", "p": 340, "s": 0.131, "i": "merc_ballista.png"}, {"n": "кракены", "p": 600, "s": 0.128, "i": "merc_kraken.png"}, {"n": "бегемоты", "p": 500, "s": 0.12, "i": "merc_behemoth.png"}, {"n": "шаманы", "p": 400, "s": 0.076, "i": "merc_shaman.png"}, {"n": "варлоки", "p": 300, "s": 0.057, "i": "merc_warlock.png"}, {"n": "чёрные драконы", "p": 440, "s": 0.05, "i": "merc_blackdragon.png"}]}, {"w": 18, "creep": "Sludge Flinger", "icon": "wave18.png", "count": 99, "atk": "магическая", "arm": "средняя", "gold": 1091, "lane": 990, "champ_gold": 270, "val": 20340, "eco": "10/9", "champ": 0.02, "note": "Легче 17-й: из дошедших погибает 29%.", "tleak": 0.25, "tn": 32, "end": 0.27, "send_share": null, "mix": [{"n": "демон", "p": 1500, "s": 0.377, "i": "merc_demon.png"}, {"n": "катапульты", "p": 340, "s": 0.129, "i": "merc_ballista.png"}, {"n": "кракены", "p": 600, "s": 0.121, "i": "merc_kraken.png"}, {"n": "бегемоты", "p": 500, "s": 0.107, "i": "merc_behemoth.png"}, {"n": "варлоки", "p": 300, "s": 0.082, "i": "merc_warlock.png"}, {"n": "шаманы", "p": 400, "s": 0.072, "i": "merc_shaman.png"}]}, {"w": 19, "creep": "Giant Spider", "icon": "wave19.png", "count": 99, "atk": "колющая", "arm": "лёгкая", "gold": 1300, "lane": 1188, "champ_gold": 285, "val": 22360.0, "eco": "10/9", "champ": 0.04, "note": "Тяжелее 18-й: из дошедших погибает 80%.", "tleak": 0.5, "tn": 8, "end": 0.79, "send_share": null, "mix": [{"n": "демон", "p": 1500, "s": 0.401, "i": "merc_demon.png"}, {"n": "кракены", "p": 600, "s": 0.138, "i": "merc_kraken.png"}, {"n": "катапульты", "p": 340, "s": 0.103, "i": "merc_ballista.png"}, {"n": "бегемоты", "p": 500, "s": 0.1, "i": "merc_behemoth.png"}, {"n": "шаманы", "p": 400, "s": 0.092, "i": "merc_shaman.png"}, {"n": "варлоки", "p": 300, "s": 0.074, "i": "merc_warlock.png"}]}, {"w": 20, "creep": "Dragon Turtle", "icon": "wave20.png", "count": 18, "atk": "хаос", "arm": "тяжёлая", "gold": 1190, "lane": 900, "champ_gold": 0, "val": 0, "eco": "10/9", "champ": null, "note": "Финальная волна с боссом. Чемпа вызвать нельзя.", "end": 1.0, "send_share": null, "mix": [{"n": "колесницы", "p": 200, "s": 0.338, "i": "merc_chariot.png"}, {"n": "Commander", "p": 120, "s": 0.132, "i": "merc_commander.png"}, {"n": "демон", "p": 1500, "s": 0.127, "i": "merc_demon.png"}, {"n": "виверны", "p": 180, "s": 0.11, "i": "merc_wyvern.png"}, {"n": "Furbolg", "p": 140, "s": 0.078, "i": "merc_furbolg.png"}]}], "openers": {"good": [{"name": "Комодо", "rows": [{"units": [{"i": "BTNNagaMyrmidon.png", "k": 1}], "d": "1 шт. с апом", "add": 200, "top": ["Крузики", "Вода", "Дубы"], "val": 590, "wisp": 2.0, "lum": 1.0, "c": 54, "n": 58}, {"units": [{"i": "BTNSnapDragon.png", "k": 1}, {"i": "BTNNagaMyrmidon.png", "k": 1}], "d": "2 шт., из них 1 с апом", "add": 20, "top": [], "val": 590, "wisp": 2.0, "lum": 1.0, "c": 8, "n": 8}], "takers": 62}, {"name": "Хадес", "rows": [{"units": [{"i": "BTNEredarWarlockPurple.png", "k": 1}], "d": "1 шт. без апа", "add": 250, "top": ["Осы", "Вода", "Orc Warrior"], "val": 570, "wisp": 2, "lum": 1, "c": 51, "n": 57}], "takers": 51}, {"name": "Каты", "rows": [{"units": [{"i": "BTNMeatWagon.png", "k": 1}, {"i": "BTNInfernalCannon.png", "k": 2}], "d": "3 шт., из них 2 с апом", "add": 10, "top": [], "val": 500, "wisp": 3.5, "lum": 1.0, "c": 16, "n": 16}, {"units": [{"i": "BTNMeatWagon.png", "k": 2}, {"i": "BTNInfernalCannon.png", "k": 1}], "d": "3 шт., из них 1 с апом", "add": 190, "top": ["Скелетики", "Клетка", "Peasant"], "val": 540, "wisp": 3.0, "lum": 1.0, "c": 12, "n": 12}, {"units": [{"i": "BTNInfernalCannon.png", "k": 2}], "d": "2 шт., все с апом", "add": 140, "top": ["Troll Fighter", "Осы"], "val": 560, "wisp": 3, "lum": 1, "c": 9, "n": 11}, {"units": [{"i": "BTNMeatWagon.png", "k": 1}, {"i": "BTNInfernalCannon.png", "k": 1}], "d": "2 шт., из них 1 с апом", "add": 280, "top": ["Крузики", "Мишка", "Вода"], "val": 560, "wisp": 3, "lum": 1, "c": 8, "n": 9}, {"units": [{"i": "BTNInfernalCannon.png", "k": 1}], "d": "1 шт. с апом", "add": 340, "top": ["Скелетики"], "val": 540, "wisp": 2.5, "lum": 1.0, "c": 3, "n": 4}], "takers": 48}, {"name": "Клетка", "rows": [{"units": [{"i": "BTNDragonHawk.png", "k": 2}], "d": "2 шт., все с апом", "add": 20, "top": [], "val": 640, "wisp": 2.0, "lum": 0.5, "c": 26, "n": 28}, {"units": [{"i": "BTNCagedIllidan.png", "k": 1}, {"i": "BTNDragonHawk.png", "k": 1}], "d": "2 шт., из них 1 с апом", "add": 180, "top": ["Orc Warrior", "Мишка", "Кони"], "val": 620, "wisp": 2.0, "lum": 0.5, "c": 11, "n": 14}, {"units": [{"i": "BTNDragonHawk.png", "k": 1}], "d": "1 шт. с апом", "add": 280, "top": ["Вода", "Кони", "Хил аура"], "val": 580, "wisp": 2.0, "lum": 1.0, "c": 10, "n": 20}], "takers": 47}, {"name": "Допли", "rows": [{"units": [{"i": "BTNFacelessOne.png", "k": 1}, {"i": "BTNDoppelganger.png", "k": 1}], "d": "2 шт., из них 1 с апом", "add": 0, "top": [], "val": 600, "wisp": 3, "lum": 0, "c": 21, "n": 21}, {"units": [{"i": "BTNDoppelganger.png", "k": 1}], "d": "1 шт. с апом", "add": 200, "top": ["Снайперы", "Клетка", "Крузики"], "val": 600, "wisp": 2.0, "lum": 1.0, "c": 20, "n": 30}, {"units": [{"i": "BTNFacelessOne.png", "k": 2}], "d": "2 шт. без апа", "add": 0, "top": [], "val": 400, "wisp": 3.0, "lum": 0.5, "c": 2, "n": 4}], "takers": 43}, {"name": "Осы", "rows": [{"units": [{"i": "custom_h11H.png", "k": 1}, {"i": "BTNSilithidWaspBoss.png", "k": 2}], "d": "3 шт., из них 2 с апом", "add": 100, "top": [], "val": 570, "wisp": 2.0, "lum": 1.0, "c": 11, "n": 12}, {"units": [{"i": "BTNSilithidWaspBoss.png", "k": 3}], "d": "3 шт., все с апом", "add": 0, "top": [], "val": 620, "wisp": 2, "lum": 1, "c": 11, "n": 11}, {"units": [{"i": "BTNSilithidWaspBoss.png", "k": 2}], "d": "2 шт., все с апом", "add": 130, "top": ["Тандыр"], "val": 540, "wisp": 2, "lum": 1, "c": 6, "n": 9}], "takers": 28}, {"name": "Spawn of Dragon", "rows": [{"units": [{"i": "BTNBlueDragonSpawn.png", "k": 2}], "d": "2 шт. без апа", "add": 20, "top": [], "val": 540, "wisp": 3, "lum": 1, "c": 10, "n": 13}, {"units": [{"i": "BTNRedDragon.png", "k": 1}], "d": "1 шт. с апом", "add": 0, "top": [], "val": 580, "wisp": 2.0, "lum": 1.0, "c": 9, "n": 10}, {"units": [{"i": "BTNBlueDragonSpawn.png", "k": 1}], "d": "1 шт. без апа", "add": 300, "top": ["Вода", "Крузики", "Кони"], "val": 560, "wisp": 2.0, "lum": 0.0, "c": 7, "n": 10}], "takers": 26}, {"name": "Вода", "rows": [{"units": [{"i": "BTNSummonWaterElemental.png", "k": 1}, {"i": "BTNSeaElemental.png", "k": 3}], "d": "4 шт., из них 3 с апом", "add": 130, "top": ["Мишка", "Дубы"], "val": 630, "wisp": 2, "lum": 1, "c": 6, "n": 7}, {"units": [{"i": "BTNSummonWaterElemental.png", "k": 4}, {"i": "BTNSeaElemental.png", "k": 2}], "d": "6 шт., из них 2 с апом", "add": 130, "top": ["Мишка"], "val": 630, "wisp": 2.0, "lum": 0.5, "c": 6, "n": 6}, {"units": [{"i": "BTNSummonWaterElemental.png", "k": 3}, {"i": "BTNSeaElemental.png", "k": 3}], "d": "6 шт., из них 3 с апом", "add": 0, "top": [], "val": 600, "wisp": 3, "lum": 0, "c": 4, "n": 5}, {"units": [{"i": "BTNSummonWaterElemental.png", "k": 2}, {"i": "BTNSeaElemental.png", "k": 2}], "d": "4 шт., из них 2 с апом", "add": 160, "top": ["Orc Warrior"], "val": 560, "wisp": 3, "lum": 0, "c": 4, "n": 5}, {"units": [{"i": "BTNSummonWaterElemental.png", "k": 1}, {"i": "BTNSeaElemental.png", "k": 2}], "d": "3 шт., из них 2 с апом", "add": 220, "top": [], "val": 580, "wisp": 2.0, "lum": 1.0, "c": 2, "n": 4}, {"units": [{"i": "BTNSeaElemental.png", "k": 3}], "d": "3 шт., все с апом", "add": 80, "top": [], "val": 530, "wisp": 2.0, "lum": 1.0, "c": 2, "n": 4}], "takers": 24}, {"name": "Совы", "rows": [{"units": [{"i": "BTNRavenForm.png", "k": 3}], "d": "3 шт., все с апом", "add": 0, "top": [], "val": 600, "wisp": 3, "lum": 0, "c": 11, "n": 11}, {"units": [{"i": "BTNRavenForm.png", "k": 2}], "d": "2 шт., все с апом", "add": 200, "top": ["Кони", "Хил аура", "Geomancer"], "val": 600, "wisp": 2, "lum": 1, "c": 8, "n": 9}, {"units": [{"i": "BTNScout.png", "k": 1}, {"i": "BTNRavenForm.png", "k": 2}], "d": "3 шт., из них 2 с апом", "add": 60, "top": ["Дубы"], "val": 540, "wisp": 2, "lum": 1, "c": 4, "n": 5}], "takers": 23}, {"name": "Снайперы", "rows": [{"units": [{"i": "BTNChaosSpaceOrc.png", "k": 3}], "d": "3 шт., все с апом", "add": 20, "top": [], "val": 560, "wisp": 3.0, "lum": 1.0, "c": 14, "n": 14}, {"units": [{"i": "BTNChaosSpaceOrc.png", "k": 2}], "d": "2 шт., все с апом", "add": 240, "top": ["Скелетики", "Дубы"], "val": 600, "wisp": 2.0, "lum": 1.0, "c": 8, "n": 10}], "takers": 22}, {"name": "Крузики", "rows": [{"units": [{"i": "BTNstromgardefootman.png", "k": 3}], "d": "3 шт., все с апом", "add": 130, "top": ["Хил аура", "Мишка"], "val": 580, "wisp": 2.0, "lum": 1.0, "c": 6, "n": 8}, {"units": [{"i": "BTNstromgardefootman.png", "k": 2}], "d": "2 шт., все с апом", "add": 280, "top": [], "val": 580, "wisp": 2, "lum": 1, "c": 5, "n": 5}, {"units": [{"i": "BTNstromgardefootman.png", "k": 4}], "d": "4 шт., все с апом", "add": 40, "top": [], "val": 640, "wisp": 2, "lum": 0, "c": 5, "n": 5}, {"units": [{"i": "BTNBloodElfPeasant.png", "k": 2}, {"i": "BTNstromgardefootman.png", "k": 3}], "d": "5 шт., из них 3 с апом", "add": 80, "top": ["Хил аура", "Мишка"], "val": 580, "wisp": 2, "lum": 1, "c": 5, "n": 5}], "takers": 21}, {"name": "Тандыр", "rows": [{"units": [{"i": "BTNChimaera.png", "k": 2}], "d": "2 шт., все с апом", "add": 160, "top": ["Вода"], "val": 580, "wisp": 2, "lum": 0, "c": 5, "n": 5}, {"units": [{"i": "BTNFaerieDragon.png", "k": 1}, {"i": "BTNChimaera.png", "k": 2}], "d": "3 шт., из них 2 с апом", "add": 140, "top": [], "val": 640, "wisp": 1.0, "lum": 0.5, "c": 3, "n": 4}], "takers": 8}, {"name": "Gateguard", "rows": [{"units": [{"i": "BTNFelGuardBlue.png", "k": 2}], "d": "2 шт., все с апом", "add": 240, "top": [], "val": 640, "wisp": 2, "lum": 1, "c": 4, "n": 5}, {"units": [{"i": "BTNFelGuardBlue.png", "k": 3}], "d": "3 шт., все с апом", "add": 0, "top": [], "val": 600, "wisp": 3, "lum": 0, "c": 4, "n": 5}], "takers": 8}, {"name": "Guardian of Death", "rows": [{"units": [{"i": "BTNFrostWyrm.png", "k": 1}], "d": "1 шт. с апом", "add": 20, "top": [], "val": 620, "wisp": 1.0, "lum": 1.0, "c": 4, "n": 4}], "takers": 4}, {"name": "Orc Warrior", "rows": [{"units": [{"i": "BTNChaosPeon.png", "k": 5}], "d": "5 шт., все с апом", "add": 120, "top": [], "val": 460, "wisp": 2.5, "lum": 1.0, "c": 4, "n": 4}], "takers": 4}], "rare": [{"name": "Кони", "rows": [{"units": [{"i": "BTNBanditLord.png", "k": 1}], "d": "1 шт. с апом", "add": 180, "top": ["Вертолёт", "Крузики", "Скелетики"], "val": 580, "wisp": 2.0, "lum": 1.0, "c": 5, "n": 26}, {"units": [{"i": "BTNKnight.png", "k": 1}, {"i": "BTNBanditLord.png", "k": 1}], "d": "2 шт., из них 1 с апом", "add": 0, "top": [], "val": 600, "wisp": 3, "lum": 0, "c": 0, "n": 9}], "takers": 5}, {"name": "Orc Warchief", "rows": [{"units": [{"i": "BTNChaosWarlord.png", "k": 1}], "d": "1 шт. без апа", "add": 230, "top": ["Gateguard", "Осы", "Хил аура"], "val": 530, "wisp": 3.0, "lum": 1.0, "c": 15, "n": 28}], "takers": 15}, {"name": "Outcast", "rows": [{"units": [{"i": "BTNForsakenOne.png", "k": 1}], "d": "1 шт. с апом", "add": 140, "top": [], "val": 540, "wisp": 3, "lum": 0, "c": 5, "n": 11}], "takers": 5}, {"name": "Goblin Brawler", "rows": [{"units": [{"i": "BTNJunkGolem.png", "k": 1}], "d": "1 шт. с апом", "add": 190, "top": [], "val": 590, "wisp": 2.0, "lum": 1.0, "c": 1, "n": 6}], "takers": 1}, {"name": "Дирики", "rows": [{"units": [{"i": "BTNGoblinZeppelin.png", "k": 1}, {"i": "BTNUndeadAirBarge.png", "k": 1}], "d": "2 шт., из них 1 с апом", "add": 140, "top": [], "val": 620, "wisp": 2, "lum": 0, "c": 2, "n": 5}], "takers": 2}, {"name": "Grizzly", "rows": [{"units": [{"i": "BTNBearForm.png", "k": 1}], "d": "1 шт. с апом", "add": 180, "top": ["Дубы"], "val": 560, "wisp": 2, "lum": 1, "c": 1, "n": 5}], "takers": 1}], "games": 96}, "arena_send": 0.864, "under": [{"k": "ниже 80%", "a": 134, "n": 350}, {"k": "80 до 100%", "a": 109, "n": 640}, {"k": "100 до 120%", "a": 11, "n": 145}], "arena": {"high": {"games": 86, "dec": 77, "send": [156, 172], "med": 19190, "q25": 13160, "q75": 22920, "both": 32050, "bins": {"lo2": [6, 30], "lo1": [9, 18], "eq": [29, 58], "hi1": [9, 18], "hi2": [24, 30]}, "zero": [1, 14], "game": [48, 77]}, "pub": {"games": 101, "dec": 82, "send": [176, 202], "med": 13940, "q25": 8200, "q75": 18280, "both": 21240, "bins": {"lo2": [6, 36], "lo1": [5, 20], "eq": [26, 52], "hi1": [15, 20], "hi2": [30, 36]}, "zero": [3, 21], "game": [53, 82]}, "mix": [{"n": "бегемоты", "p": 500, "s": 0.275, "i": "merc_behemoth.png"}, {"n": "кракены", "p": 600, "s": 0.196, "i": "merc_kraken.png"}, {"n": "чёрные драконы", "p": 440, "s": 0.17, "i": "merc_blackdragon.png"}, {"n": "демон", "p": 1500, "s": 0.149, "i": "merc_demon.png"}, {"n": "катапульты", "p": 340, "s": 0.145, "i": "merc_ballista.png"}], "reward": 500, "draw": 150}}</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent);
+const W=D.waves, U='../icons/', I='../new/i/';
+const SWORDS='<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11.3" fill="#1c2a44" stroke="#d7ab55" stroke-width="1.1"/><g transform="translate(12 12) scale(.82) translate(-12 -12)"><path d="M4 4l2.6.5 9 9-2.1 2.1-9-9z" fill="#ece4d2"/><path d="M20 4l-2.6.5-9 9 2.1 2.1 9-9z" fill="#ece4d2"/><path d="M11.6 17.4l5.8-5.8M6.6 11.6l5.8 5.8" stroke="#d7ab55" stroke-width="2" stroke-linecap="round"/><path d="M15.6 15.6l3 3M8.4 15.6l-3 3" stroke="#d7ab55" stroke-width="2.4" stroke-linecap="round"/><circle cx="19.4" cy="19.4" r="1.5" fill="#d7ab55"/><circle cx="4.6" cy="19.4" r="1.5" fill="#d7ab55"/></g></svg>';
+const CROWN='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 12h12l1-8-4 3-3-5-3 5-4-3z" fill="#d7ab55"/></svg>', FLAG='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 1v14M3 2h9l-2 3 2 3H3" fill="none" stroke="#e0594d" stroke-width="2" stroke-linejoin="round"/></svg>';
+const MAXL=Math.max(...W.filter(e=>e.tleak!=null).map(e=>e.tleak));
+const sp=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const pct=x=>Math.round(x*100)+'%';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cur=1;
+function rail(){
+  let h='';
+  W.forEach((e,k)=>{
+    if(e.w===11) h+='<button class="gate wv" data-w="a" aria-pressed="'+(cur==='a')+'" aria-label="Арена после 10-й волны: сколько ламбера шлют и кто её забирает">'+SWORDS+'<span></span><b class="num">арена</b></button>';
+    const has=e.tleak!=null;
+    const marks=(e.champ>=0.5?'<span title="чемпа берут '+pct(e.champ)+'">'+CROWN+'</span>':'')+((e.send_share||0)>=0.3?'<span title="засылают '+pct(e.send_share)+' команд">'+FLAG+'</span>':'');
+    h+='<button class="wv" data-w="'+e.w+'" aria-pressed="'+(e.w===cur)+'" aria-label="Волна '+e.w+(has?', пускают '+pct(e.tleak):'')+'">'
+      +'<span class="meter">'+(has?'<i style="--h:'+Math.max(4,e.tleak/MAXL*78)+'%;--k:'+k+'"></i><b>'+pct(e.tleak)+'</b>':'<i class="none"></i>')+'</span>'
+      +'<span class="ic"><img src="'+I+e.icon+'" alt="" width="46" height="46"></span><span class="num">'+e.w+'</span><span class="marks">'+marks+'</span></button>';
+  });
+  const r=document.getElementById('rail'); r.innerHTML=h;
+}
+function mixh(m){return '<div class="merc">'+m.map(x=>'<span title="'+esc(x.n)+', '+x.p+' ламбера, '+pct(x.s)+' ламбера засыла"><img src="'+I+x.i+'" alt="">'+esc(x.n)+' <small>'+x.p+'</small><em>'+pct(x.s)+'</em></span>').join('')+'</div><p class="small" style="margin:6px 0 0">рядом с именем цена в ламбере, справа доля от всего ламбера засыла на эту волну</p>';}
+function arenaCard(){
+  const A=D.arena, H=A.high, P=A.pub;
+  const lab={lo2:'отстаёт на 8 000 и больше',lo1:'отстаёт на 3 000 до 8 000',eq:'почти поровну, разница до 3 000',hi1:'опережает на 3 000 до 8 000',hi2:'опережает на 8 000 и больше'};
+  const bars=['lo2','lo1','eq','hi1','hi2'].map(k=>{const [a,n]=H.bins[k];return '<div class="hbar win" title="'+a+' из '+n+'"><span>'+lab[k]+'</span><span class="t"><i style="width:'+(a/n*100)+'%"></i></span><b>'+pct(a/n)+'</b></div>';}).join('');
+  let h='<div class="wave">'
+   +'<div class="who"><div class="big arena-ic">'+SWORDS+'</div><div><h3>Арена</h3><p>после 10-й волны армии команд дерутся друг с другом, засыл идёт в этот бой</p>'
+   +'<div class="chips"><span class="chip">победа: +'+A.reward+' золота каждому</span><span class="chip">ничья: +'+A.draw+'</span><span class="chip">на арену засылают '+pct(H.send[0]/H.send[1])+' команд</span></div></div></div>'
+   +'<div class="block"><h4>Сколько ламбера шлёт команда</h4><div class="bignum"><img src="'+I+'lumber.png" alt="">'+sp(H.med)+'</div><p class="small" style="margin:8px 0 0">обычно от '+sp(H.q25)+' до '+sp(H.q75)+', обе команды вместе около '+sp(H.both)+'. В пабах команда шлёт около '+sp(P.med)+'.</p></div>'
+   +'<div class="block"><h4>Чем засылают</h4>'+mixh(A.mix)+'</div>';
+  h+='<div class="row"><div class="block"><h4>Кто забирает арену, по разнице в засыле</h4><div class="chart">'+bars+'</div>'
+   +'<p class="small" style="margin:8px 0 0">доля выигранных арен, '+H.dec+' хай игр. Из '+H.zero[1]+' команд, не заславших на арену ничего, её выиграла '+H.zero[0]+'.</p></div>'
+   +'<div class="block"><h4>Стоит ли за неё драться</h4><ul class="plain">'
+   +'<li>Разница меньше 8 000 ламбера даёт примерно равные шансы. Отставание на 8 000 и больше проигрывается в 4 случаях из 5.</li>'
+   +'<li>Ламбер на арене не пропадает: каждый наёмник даёт инком, как и на любой волне. Теряется только возможность послать его на 13 до 17 волны.</li>'
+   +'<li>Награда 2 000 золота на команду. Взявшие арену выигрывают игру в '+pct(H.game[0]/H.game[1])+' случаев ('+H.game[0]+' из '+H.game[1]+'), но сильная команда обычно сильнее и на арене, и в игре.</li>'
+   +'<li>В пабах картина та же: при перевесе от 8 000 арену берут '+P.bins.hi2[0]+' из '+P.bins.hi2[1]+'.</li></ul></div></div>'
+   +'<p class="note">Победитель арены определён по 500 золота у команды после 10-й волны; в '+(H.games-H.dec)+' играх из '+H.games+' это не видно, они не учтены.</p></div>';
+  return h;
+}
+function slots(n,max,icon,label){let h='<div class="slots" role="img" aria-label="'+label+'">';for(let i=1;i<=max;i++)h+='<img src="'+I+icon+'" alt="" class="'+(i<=n?'':'off')+'">';return h+'</div>';}
+function card(){
+  if(cur==='a'){document.getElementById('card').innerHTML=arenaCard(); syncRail(); return;}
+  const e=W[cur-1]; const [wi,lu]=e.eco.split('/').map(Number);
+  let h='<div class="wave">'
+   +'<div class="who"><div class="big"><img src="'+I+e.icon+'" alt=""></div><div><h3>Волна '+e.w+'</h3><p>'+esc(e.creep)+', '+e.count+' крипов на линию</p>'
+   +'<div class="chips">'+(e.atk?'<span class="chip">атака: '+e.atk+'</span>':'')+(e.arm?'<span class="chip">броня: '+e.arm+'</span>':'')+'<span class="chip">линия даёт '+sp(e.lane)+' золота</span>'+(e.champ_gold?'<span class="chip">чемп +'+e.champ_gold+'</span>':'')+'</div></div></div>'
+   +'<div class="block"><h4>Вал к началу волны</h4><div class="bignum"><img src="'+I+'gold.png" alt="">'+(e.val?sp(e.val):'нет данных')+'</div><p class="small" style="margin:8px 0 0">столько держат сильные игроки, которые до 9-й волны не текли</p></div>'
+   +'<div class="block"><h4>Экономика, как на табло: '+e.eco+'</h4>'+slots(wi,10,'wisp.png','виспов '+wi+' из 10')+slots(lu,9,'lumberup.png','апов ламбера '+lu+' из 9')
+   +'<p class="small" style="margin:6px 0 0">виспы вместе со стартовым и апы ламбера</p></div>';
+  h+='<div class="row"><div class="block danger"><h4>Как часто здесь ломаются</h4>'
+   +(e.tleak!=null?'<div class="dbar"><span>пускают на турнирах</span><b>'+pct(e.tleak)+'</b><span class="track"><i style="width:'+e.tleak*100+'%"></i></span></div>':'')
+   +(e.w>=10?'<div class="dbar"><span>игр кончается на этой волне</span><b>'+pct(e.end)+'</b><span class="track"><i class="dark" style="width:'+e.end*100+'%"></i></span></div>':'')
+   +(e.champ!=null?'<div class="dbar"><span>чемпа берут</span><b>'+pct(e.champ)+'</b><span class="track"><i style="width:'+e.champ*100+'%;background:var(--gold)"></i></span></div>':'')
+   +'</div>';
+  if(e.mix){
+    h+='<div class="block"><h4>Что засылают'+(e.send_share!=null?', засылают '+pct(e.send_share)+' команд':'')+'</h4>'+mixh(e.mix)
+     +(e.holds&&e.holds.length?'<h4 style="margin-top:14px">Под засылом чаще держат</h4><div class="holds">'+e.holds.filter(x=>x[1]<e.send_leak).map(x=>'<span>'+esc(x[0])+', текут '+x[1]+'%</span>').join('')+'</div><p class="small" style="margin:6px 0 0">в среднем под засылом текут '+e.send_leak+'%, без засыла '+e.nosend_leak+'%</p>':'')+'</div>';
+  } else h+='<div class="block"><h4>Засыл</h4><p class="small" style="margin:0">'+(e.w<=3?'На первые волны засылают редко.':(e.w===10?'Под 10-ю шлют мало: ламбер копят на арену, на неё засылают 86% команд.':'Крупные засылы на эту волну редки.'))+'</p></div>';
+  h+='</div>'+(e.note?'<p class="note">'+esc(e.note)+'</p>':'')+'</div>';
+  document.getElementById('card').innerHTML=h; syncRail();
+}
+function syncRail(){
+  document.querySelectorAll('.wv').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===String(cur)));
+  const sel=document.querySelector('.wv[data-w="'+cur+'"]'), wrap=document.querySelector('.rail-wrap');
+  if(sel&&wrap.scrollWidth>wrap.clientWidth) wrap.scrollTo({left:Math.max(0,sel.offsetLeft-wrap.clientWidth/2+sel.offsetWidth/2),behavior:'smooth'});
+  try{history.replaceState(null,'','#w='+cur)}catch(_){}
+}
+function openers(){
+  const pl=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:(m>=2&&m<=4&&(h<12||h>14)?b:c)};
+  const half=(x,f)=>x%1?(Math.floor(x)+' или '+Math.ceil(x)+' '+f(Math.ceil(x))):x+' '+f(x);
+  const wisp=x=>x===0?'без виспов':half(x,n=>pl(n,'висп','виспа','виспов'));
+  const lum=x=>x===0?'без апа ламбера':(x===0.5?'ап ламбера у половины':(x===1?'ап ламбера':x+' апа ламбера'));
+  const u=(i,k)=>'<span class="u"><img src="'+U+i+'" alt="" loading="lazy">'+(k>1?'<em>'+k+'</em>':'')+'</span>';
+  const row=(r,dim)=>{
+    const good=r.c/r.n>=0.75;
+    return '<div class="st'+(good?'':' dim')+'"><div class="strip">'+r.units.map(x=>u(x.i,x.k)).join('')+'</div>'
+     +'<div class="txt"><b>'+esc(r.d)+'</b>'
+     +(r.add>=60?'<span>плюс юнит примерно на '+sp(r.add)+' вала'+(r.top.length?': '+esc(r.top.join(', ')):'')+'</span>':'')
+     +'<span class="eco">всего около '+sp(r.val)+' вала, остальное: '+wisp(r.wisp)+', '+lum(r.lum)+'</span>'
+     +(!good&&!dim?'<span class="tag">чемпа берут реже</span>':'')+'</div>'
+     +'<div class="ch"><b>'+r.c+'</b> из '+r.n+'<small>взяли чемпа</small></div></div>';
+  };
+  const blk=(b,dim)=>'<div class="fam chamfer"><h3>'+esc(b.name)+'</h3>'+b.rows.map(r=>row(r,dim)).join('')+'</div>';
+  document.getElementById('openers').innerHTML=D.openers.good.map(b=>blk(b,false)).join('');
+  document.getElementById('openers-rare').innerHTML=D.openers.rare.map(b=>blk(b,true)).join('');
+}
+function under(){
+  const mx=Math.max(...D.under.map(x=>x.a/x.n));
+  document.getElementById('under').innerHTML=D.under.map(x=>'<div class="hbar" title="'+x.a+' из '+x.n+'"><span>вал '+x.k+'</span><span class="t"><i style="width:'+(x.a/x.n/mx*100)+'%"></i></span><b>'+pct(x.a/x.n)+'</b></div>').join('')
+   +'<p class="small" style="margin:0">Без засыла на тех же волнах текут 5 до 18%.</p>';
+}
+rail(); openers(); under();
+try{const m=location.hash.match(/w=(\d+|a)/); if(m) cur=m[1]==='a'?'a':Math.min(20,Math.max(1,+m[1]));}catch(_){}
+card();
+document.getElementById('rail').addEventListener('click',ev=>{const b=ev.target.closest('.wv'); if(b){cur=b.dataset.w==='a'?'a':+b.dataset.w; card();}});
+const SEQ=[1,2,3,4,5,6,7,8,9,10,'a',11,12,13,14,15,16,17,18,19,20];
+document.getElementById('rail').addEventListener('keydown',ev=>{ if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){const i=SEQ.indexOf(cur); cur=SEQ[Math.min(SEQ.length-1,Math.max(0,i+(ev.key==='ArrowRight'?1:-1)))]; card(); document.querySelector('.wv[data-w="'+cur+'"]').focus(); ev.preventDefault();}});
+</script>
 </body>
 </html>

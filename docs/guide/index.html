@@ -5,54 +5,129 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Legion TD x20 OZ: справочник</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* layout: reading page. navigation row, then the guide text in one column of comfortable width */
-:root{--bg:#f4f3ef;--surface:#fff;--ink:#1b1d1f;--ink-2:#5f6468;--line:#dedcd5;--accent:#257de0;--accent-soft:#dbe9fa;
-  --font-display:"Unbounded","Golos Text",system-ui,sans-serif;--font-body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif}
-@media (prefers-color-scheme: dark){:root{color-scheme:dark;--bg:#15171a;--surface:#1e2125;--ink:#eceae4;--ink-2:#a0a4a8;--line:#33373c;--accent:#338ced;--accent-soft:#1d3552}}
+/* Night map, reading pages: nav pills, a quiet hero, sections under gold rules; tables and charts sit on chamfered panels. */
+:root{
+  --night:#152036; --panel:#1c2a44; --raised:#23365a; --line:#33476b;
+  --gold:#d7ab55; --gold-dim:#8c7342; --text:#ece4d2; --text-2:#a7b1c3;
+  --red:#e0594d; --green:#4fb575; --ice:#8fbbe3;
+  --display:"Philosopher","Golos Text",serif; --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --cut:10px;
+}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6}
-main{max-width:860px;margin:0 auto;padding:28px 16px 64px;display:flex;flex-direction:column;gap:24px}
-article{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px 28px}
-article h1{font-family:var(--font-display);font-weight:600;font-size:26px;line-height:1.25;margin:0 0 12px;text-wrap:balance}
-article h2{font-family:var(--font-display);font-weight:500;font-size:19px;line-height:1.3;margin:32px 0 10px;text-wrap:balance}
-article h3{font-size:16px;font-weight:600;margin:22px 0 8px}
-article p,article li{max-width:72ch}
-article p{margin:0 0 12px}
-article ul,article ol{margin:0 0 12px;padding-left:22px}
-article li{margin:4px 0}
-article a{color:var(--accent)}
-article strong{font-weight:600}
-article code{font-size:.92em;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
-article img{max-width:100%;height:auto;background:#fff;border-radius:8px;border:1px solid var(--line)}
-article blockquote{margin:0 0 12px;padding:4px 14px;border-left:3px solid var(--accent);color:var(--ink-2)}
-.tbl{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:8px}
-table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600;background:var(--bg)}
-tr:last-child td{border-bottom:0}
-.toc{font-size:14px;color:var(--ink-2)}
-.toc a{color:inherit}
+body{background:var(--night);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;
+  background-image:linear-gradient(rgba(143,187,227,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(143,187,227,.045) 1px,transparent 1px);
+  background-size:32px 32px}
+main{max-width:1080px;margin:0 auto;padding:22px 18px 64px;display:flex;flex-direction:column;gap:30px}
+a{color:var(--gold)}
+.chamfer{clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
 .sitenav{display:flex;flex-wrap:wrap;gap:8px}
-.sitenav a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:500}
-.sitenav a:hover{border-color:var(--accent)}
-.sitenav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.sitenav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.sitenav a{--cut:7px;display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;background:var(--panel);color:var(--text);text-decoration:none;font-weight:500;
+  clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut));
+  box-shadow:inset 0 0 0 1px var(--gold-dim)}
+.sitenav a:hover{box-shadow:inset 0 0 0 1px var(--gold)}
+.sitenav a[aria-current="page"]{background:var(--gold);color:#1a1408;box-shadow:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+footer{color:var(--text-2);font-size:14px;display:flex;flex-direction:column;gap:6px}
+footer p{margin:0}
+@media (max-width:820px){
+  .sitenav{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none}
+  .sitenav a{flex:none}
+}
+.prose{display:flex;flex-direction:column;gap:34px}
+.prose .hero{display:flex;flex-direction:column;gap:10px}
+.prose h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0;max-width:30ch;text-wrap:balance}
+.prose .hero p{color:var(--text-2);font-size:17px;max-width:66ch;margin:0}
+.prose .toc{display:flex;flex-wrap:wrap;gap:6px}
+.prose .toc a{--cut:6px;font-size:14px;padding:4px 12px;background:var(--panel);color:var(--text-2);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line);
+  clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
+.prose .toc a:hover{color:var(--text);box-shadow:inset 0 0 0 1px var(--gold-dim)}
+.prose section{display:flex;flex-direction:column;gap:0;scroll-margin-top:16px}
+.prose h2{font-family:var(--display);font-weight:700;font-size:27px;line-height:1.2;margin:0 0 12px;text-wrap:balance;display:flex;align-items:center;gap:12px}
+.prose h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold-dim),transparent)}
+.prose h3{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.25;margin:22px 0 8px;color:var(--text)}
+.prose p,.prose li{max-width:74ch}
+.prose p{margin:0 0 12px}
+.prose ul,.prose ol{margin:0 0 14px;padding-left:22px}
+.prose li{margin:5px 0}
+.prose li::marker{color:var(--gold-dim)}
+.prose strong{font-weight:600;color:#f6efdf}
+.prose code{font-size:.92em;background:var(--raised);padding:1px 5px;border-radius:3px}
+.prose blockquote{margin:0 0 12px;padding:4px 14px;border-left:3px solid var(--gold);color:var(--text-2)}
+.prose .tbl{--cut:9px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);margin:4px 0 16px;overflow-x:auto}
+.prose table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+.prose th,.prose td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.prose th{font-weight:600;color:var(--text-2);background:var(--raised);font-size:13.5px}
+.prose tr:last-child td{border-bottom:0}
+.prose td img.ui{display:inline-block;width:20px;height:20px;border-radius:2px;vertical-align:-5px;margin-right:5px;box-shadow:0 0 0 1px var(--gold-dim)}
+.prose td img.um{box-shadow:0 0 0 1px var(--red)}
+.prose td img.wi{display:inline-block;width:26px;height:26px;border-radius:2px;vertical-align:-8px;margin-right:8px;box-shadow:0 0 0 1px var(--gold-dim)}
+.prose .eco{display:inline-flex;align-items:center;gap:4px;margin-right:8px;white-space:nowrap}
+.prose .eco img{width:18px;height:18px;border-radius:2px}
+.prose .db{display:block;height:5px;margin-top:5px;background:rgba(255,255,255,.06);border-radius:0 3px 3px 0;min-width:40px;max-width:180px}
+.prose .db i{display:block;height:100%;border-radius:0 3px 3px 0}
+.prose .verdict{display:inline-block;font-size:13px;padding:1px 8px;border-radius:3px}
+.prose .nw{white-space:nowrap}
+.prose img.ei{display:inline-block;width:16px;height:16px;border-radius:2px;vertical-align:-3px;margin:0 2px}
+.prose .v-yes{background:rgba(79,181,117,.18);color:#bfe6cc}
+.prose .v-no{background:rgba(224,89,77,.18);color:#f3b9b2}
+.prose .v-mid{background:rgba(215,171,85,.16);color:#ecd29b}
+.prose details.raw{margin:-6px 0 16px}
+.prose details.raw summary{cursor:pointer;color:var(--text-2);font-size:14px;width:max-content}
+.prose details.raw[open] summary{margin-bottom:8px}
+.prose img{max-width:100%;height:auto}
+/* charts */
+.prose .pc{--cut:9px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);padding:16px 18px 14px;margin:4px 0 14px;display:flex;flex-direction:column;gap:10px}
+.prose .pc h4{margin:0;font-size:14px;font-weight:600;color:var(--text-2)}
+.prose .pc .key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--text-2)}
+.prose .pc .key span{display:inline-flex;align-items:center;gap:6px}
+.prose .pc .key i{display:inline-block;width:12px;height:12px;border-radius:2px}
+.prose .pc .key i.tick{width:3px;height:14px;border-radius:1px}
+.prose .pc .note{font-size:13px;color:var(--text-2);margin:0}
+.pc .hb{display:grid;grid-template-columns:minmax(120px,170px) 1fr 70px;gap:10px;align-items:center}
+.pc .hb .t{height:20px;background:rgba(255,255,255,.05);border-radius:0 4px 4px 0;position:relative}
+.pc .hb .t i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0}
+.pc .hb b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.pc .hb small{color:var(--text-2);font-weight:400}
+.pc .hb.thin{opacity:.6}
+.pc .hb.w{grid-template-columns:64px 1fr 70px}
+.pc .wl{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.pc .wl img{width:24px;height:24px;border-radius:2px;box-shadow:0 0 0 1px var(--gold-dim)}
+.pc .stack{display:flex;height:18px;gap:2px}
+.pc .stack i{display:block;height:100%}
+.pc .stack i:last-child{border-radius:0 4px 4px 0}
+.pc .iqr{position:absolute;top:50%;height:10px;margin-top:-5px;background:linear-gradient(var(--text),var(--text)) center/100% 2px no-repeat;border-left:2px solid var(--text);border-right:2px solid var(--text);box-sizing:border-box}
+.pc .tk{position:absolute;top:-3px;bottom:-3px;width:3px;border-radius:1px}
+.pc .cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(26px,1fr);gap:6px;align-items:end;overflow-x:auto;padding-bottom:2px}
+.pc .col{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:26px}
+.pc .col .bx{height:130px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}
+.pc .col .bx i{display:block;width:min(14px,40%);border-radius:3px 3px 0 0}
+.pc .col .bw{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;width:100%}
+.pc .col .bw i{width:14px;flex:none}
+.pc .col .bx i.na{background:repeating-linear-gradient(135deg,var(--line) 0 3px,transparent 3px 6px);height:100%;opacity:.55}
+.pc .col b{font-size:11.5px;font-weight:600;color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pc .col img{width:24px;height:24px;border-radius:2px;box-shadow:0 0 0 1px var(--gold-dim)}
+.pc .col span{font-size:12px;color:var(--text-2)}
+@media (max-width:700px){
+  .pc .hb{grid-template-columns:96px 1fr 58px;gap:8px}
+  .prose th,.prose td{padding:7px 9px}
+  .prose h2{font-size:23px}
+}
 
-@media (max-width:600px){article{padding:18px 16px} article h1{font-size:21px}}
 </style>
 </head>
 <body>
 <main>
 <nav class="sitenav" aria-label="Разделы гайда"><a href="../cheatsheet/">Шпаргалка</a><a href="../guide/" aria-current="page">Гайд</a><a href="../builds/">Билды по волнам</a><a href="../">Статистика юнитов</a><a href="../tournament/">Турнирные факты</a><a href="../research/">Подробный разбор</a></nav>
-<p class="toc"><a href="#главное-за-минуту">Главное за минуту</a> · <a href="#первая-волна">Первая волна</a> · <a href="#маршрут-волны-1-до-9">Маршрут: волны 1 до 9</a> · <a href="#вал-по-волнам">Вал по волнам</a> · <a href="#чемпион">Чемпион</a> · <a href="#герой-виспы-и-ламбер">Герой, виспы и ламбер</a> · <a href="#засыл">Засыл</a> · <a href="#как-держать-волны-под-засылом">Как держать волны под засылом</a> · <a href="#волны-10-до-20">Волны 10 до 20</a> · <a href="#где-ломаются">Где ломаются</a> · <a href="#мифы-и-правда">Мифы и правда</a> · <a href="#что-брать-из-ролла">Что брать из ролла</a> · <a href="#сколько-золота-приходит">Сколько золота приходит</a></p>
-<article>
-<h1 id="legion-td-x20-oz-справочник">Legion TD x20 OZ: справочник</h1>
+<div class="prose">
+<header class="hero"><h1 id="legion-td-x20-oz-справочник">Legion TD x20 OZ: справочник</h1>
 <p>Обновлено 2 декабря 2026. Короткая версия на один экран: <a href="../cheatsheet/">шпаргалка</a>.</p>
 <p>Все цифры из 94 реплеев хай игр (режим Prophet, 4 на 4, карта 4.5 OZ x20). Проценты показывают, сколько сильных игроков так делает. Подробности и проверка лежат в <a href="../research/">большом гайде</a> и на <a href="../">странице статистики</a>.</p>
-<h2 id="главное-за-минуту">Главное за минуту</h2>
+</header>
+<nav class="toc" aria-label="Содержание"><a href="#главное-за-минуту">Главное за минуту</a><a href="#первая-волна">Первая волна</a><a href="#маршрут-волны-1-до-9">Маршрут: волны 1 до 9</a><a href="#вал-по-волнам">Вал по волнам</a><a href="#чемпион">Чемпион</a><a href="#герой-виспы-и-ламбер">Герой, виспы и ламбер</a><a href="#засыл">Засыл</a><a href="#как-держать-волны-под-засылом">Как держать волны под засылом</a><a href="#волны-10-до-20">Волны 10 до 20</a><a href="#где-ломаются">Где ломаются</a><a href="#мифы-и-правда">Мифы и правда</a><a href="#что-брать-из-ролла">Что брать из ролла</a><a href="#сколько-золота-приходит">Сколько золота приходит</a></nav>
+<section aria-labelledby="главное-за-минуту"><h2 id="главное-за-минуту">Главное за минуту</h2>
 <ol>
 <li>На первой секунде покупают двух виспов, один раз делают рерол и берут воду, клетку, крузиков или ос.</li>
 <li>Чемпа стоит брать на волнах 1, 2 и 3: так делают 70 до 75% сильных игроков. В общем потоке его берут в полтора до трёх раз реже.</li>
@@ -60,7 +135,7 @@ tr:last-child td{border-bottom:0}
 <li>Героя ставят рано: к 5 волне он стоит у 68% сильных. Без героя текут в полтора раза чаще, чем с героем.</li>
 <li>Ламбер нужно копить и сливать пачками: в начале 6 волны, на 10-й под арену и на 16 и 17 волнах.</li>
 </ol>
-<h2 id="первая-волна">Первая волна</h2>
+</section><section aria-labelledby="первая-волна"><h2 id="первая-волна">Первая волна</h2>
 <p>Бюджет 750 золота: 100 уходит на двух виспов на первой секунде, около 600 на юнитов.</p>
 <ul>
 <li>Рерол (Change Tower) есть один раз и только до первой волны. Его делают 98% сильных игроков, обычно между постройками, чтобы увидеть 12 юнитов вместо 6.</li>
@@ -68,146 +143,11 @@ tr:last-child td{border-bottom:0}
 <li>Вал к первой волне 600 (у половины игроков от 570 до 635), в запасе остаётся около 10 золота.</li>
 <li>Чемпа на первой волне берут 75%.</li>
 </ul>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Юнит</th>
-<th>Берут, когда выпал</th>
-<th>Недобор золота к 5-й волне с таким стартом</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Вода</td>
-<td>90%</td>
-<td>7%</td>
-</tr>
-<tr>
-<td>Клетка</td>
-<td>84%</td>
-<td>9% (но 34% на 3-й)</td>
-</tr>
-<tr>
-<td>Крузики</td>
-<td>82%</td>
-<td>31%</td>
-</tr>
-<tr>
-<td>Осы</td>
-<td>73%</td>
-<td>10%</td>
-</tr>
-<tr>
-<td>Komodo</td>
-<td>68%</td>
-<td>9% (но 25% на 4-й)</td>
-</tr>
-<tr>
-<td>Каты</td>
-<td>65%</td>
-<td>43%</td>
-</tr>
-<tr>
-<td>Допли</td>
-<td>62%</td>
-<td>5%</td>
-</tr>
-<tr>
-<td>Снайперы</td>
-<td>60%</td>
-<td>14%</td>
-</tr>
-</tbody>
-</table></div>
+<div class="tbl chamfer"><table><thead><tr><th>Юнит</th><th>Берут, когда выпал</th><th>Недобор золота к 5-й волне с таким стартом</th></tr></thead><tbody><tr><td><span class="nw"><img class="ui" src="../icons/BTNSummonWaterElemental.png" alt="" width="20" height="20">Вода</span></td><td>90%<span class="db" aria-hidden="true"><i style="width:90.0%;background:#bb8a30"></i></span></td><td>7%<span class="db" aria-hidden="true"><i style="width:7.0%;background:#e0594d"></i></span></td></tr><tr><td><span class="nw"><img class="ui" src="../icons/BTNCagedIllidan.png" alt="" width="20" height="20">Клетка</span></td><td>84%<span class="db" aria-hidden="true"><i style="width:84.0%;background:#bb8a30"></i></span></td><td>9% (но 34% на 3-й)<span class="db" aria-hidden="true"><i style="width:9.0%;background:#e0594d"></i></span></td></tr><tr><td><span class="nw"><img class="ui" src="../icons/BTNBloodElfPeasant.png" alt="" width="20" height="20">Крузики</span></td><td>82%<span class="db" aria-hidden="true"><i style="width:82.0%;background:#bb8a30"></i></span></td><td>31%<span class="db" aria-hidden="true"><i style="width:31.0%;background:#e0594d"></i></span></td></tr><tr><td><span class="nw"><img class="ui" src="../icons/custom_h11H.png" alt="" width="20" height="20">Осы</span></td><td>73%<span class="db" aria-hidden="true"><i style="width:73.0%;background:#bb8a30"></i></span></td><td>10%<span class="db" aria-hidden="true"><i style="width:10.0%;background:#e0594d"></i></span></td></tr><tr><td><span class="nw"><img class="ui" src="../icons/BTNSnapDragon.png" alt="" width="20" height="20">Komodo</span></td><td>68%<span class="db" aria-hidden="true"><i style="width:68.0%;background:#bb8a30"></i></span></td><td>9% (но 25% на 4-й)<span class="db" aria-hidden="true"><i style="width:9.0%;background:#e0594d"></i></span></td></tr><tr><td><span class="nw"><img class="ui" src="../icons/BTNMeatWagon.png" alt="" width="20" height="20">Каты</span></td><td>65%<span class="db" aria-hidden="true"><i style="width:65.0%;background:#bb8a30"></i></span></td><td>43%<span class="db" aria-hidden="true"><i style="width:43.0%;background:#e0594d"></i></span></td></tr><tr><td><span class="nw"><img class="ui" src="../icons/BTNFacelessOne.png" alt="" width="20" height="20">Допли</span></td><td>62%<span class="db" aria-hidden="true"><i style="width:62.0%;background:#bb8a30"></i></span></td><td>5%<span class="db" aria-hidden="true"><i style="width:5.0%;background:#e0594d"></i></span></td></tr><tr><td><span class="nw"><img class="ui" src="../icons/BTNRifleman.png" alt="" width="20" height="20">Снайперы</span></td><td>60%<span class="db" aria-hidden="true"><i style="width:60.0%;background:#bb8a30"></i></span></td><td>14%<span class="db" aria-hidden="true"><i style="width:14.0%;background:#e0594d"></i></span></td></tr></tbody></table></div>
 <p>Недобор золота значит, что игрок протёк сильнее союзников. В среднем на 5-й волне он у 17% игроков. Крузики и каты хороши на первой волне, но к 5-й на них одних не устоять.</p>
-<h2 id="маршрут-волны-1-до-9">Маршрут: волны 1 до 9</h2>
+</section><section aria-labelledby="маршрут-волны-1-до-9"><h2 id="маршрут-волны-1-до-9">Маршрут: волны 1 до 9</h2>
 <p>Схема простая: на старте юнит с апом или достройкой, дальше каждую волну сначала виспы и ламбер, остальное в вал. В таблице состояние к началу волны у игроков, которые до 9-й волны ни разу заметно не недобрали золото (285 из 752).</p>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>К началу волны</th>
-<th>Пришло золота</th>
-<th>Что купить</th>
-<th>Вал</th>
-<th>Виспы</th>
-<th>Апы ламбера</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>750 на старте</td>
-<td>Юниты примерно на 590, 2 виспа, 1 ап ламбера</td>
-<td>590 до 600</td>
-<td>2</td>
-<td>1</td>
-</tr>
-<tr>
-<td>2</td>
-<td>476</td>
-<td>3 виспа, остальное в вал</td>
-<td>935</td>
-<td>5</td>
-<td>1</td>
-</tr>
-<tr>
-<td>3</td>
-<td>492</td>
-<td>2 виспа, остальное в вал</td>
-<td>1 305</td>
-<td>7</td>
-<td>1</td>
-</tr>
-<tr>
-<td>4</td>
-<td>658 и инк 10</td>
-<td>2 виспа, 1 ап ламбера, остальное в вал</td>
-<td>1 785</td>
-<td>9</td>
-<td>2</td>
-</tr>
-<tr>
-<td>5</td>
-<td>774 и инк 20</td>
-<td>3 апа ламбера, герой, остальное в вал</td>
-<td>2 270</td>
-<td>9</td>
-<td>5</td>
-</tr>
-<tr>
-<td>6</td>
-<td>757 и инк 50</td>
-<td>1 ап ламбера, остальное в вал</td>
-<td>2 890</td>
-<td>9</td>
-<td>6</td>
-</tr>
-<tr>
-<td>7</td>
-<td>883 и инк 120</td>
-<td>1 ап ламбера, остальное в вал</td>
-<td>3 740</td>
-<td>9</td>
-<td>7</td>
-</tr>
-<tr>
-<td>8</td>
-<td>1 040 и инк 140</td>
-<td>1 ап ламбера, остальное в вал</td>
-<td>4 675</td>
-<td>9</td>
-<td>8</td>
-</tr>
-<tr>
-<td>9</td>
-<td>842 и инк 180</td>
-<td>последний ап ламбера, остальное в вал</td>
-<td>5 575</td>
-<td>9</td>
-<td>9</td>
-</tr>
-</tbody>
-</table></div>
+<div class="tbl chamfer"><table><thead><tr><th>К началу волны</th><th>Пришло золота</th><th>Что купить</th><th>Вал</th><th>Виспы</th><th>Апы ламбера</th></tr></thead><tbody><tr><td><span class="nw"><img class="wi" src="../new/i/wave01.png" alt="" width="26" height="26">1</span></td><td>750 на старте</td><td>Юниты примерно на 590, 2 виспа, 1 ап ламбера</td><td>590 до 600</td><td><span class="eco"><img src="../new/i/wisp.png" alt="виспы">2</span></td><td><span class="eco"><img src="../new/i/lumberup.png" alt="апы ламбера">1</span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave02.png" alt="" width="26" height="26">2</span></td><td>476</td><td>3 виспа, остальное в вал</td><td>935</td><td><span class="eco"><img src="../new/i/wisp.png" alt="виспы">5</span></td><td><span class="eco"><img src="../new/i/lumberup.png" alt="апы ламбера">1</span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave03.png" alt="" width="26" height="26">3</span></td><td>492</td><td>2 виспа, остальное в вал</td><td>1 305</td><td><span class="eco"><img src="../new/i/wisp.png" alt="виспы">7</span></td><td><span class="eco"><img src="../new/i/lumberup.png" alt="апы ламбера">1</span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave04.png" alt="" width="26" height="26">4</span></td><td>658 и инк 10</td><td>2 виспа, 1 ап ламбера, остальное в вал</td><td>1 785</td><td><span class="eco"><img src="../new/i/wisp.png" alt="виспы">9</span></td><td><span class="eco"><img src="../new/i/lumberup.png" alt="апы ламбера">2</span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave05.png" alt="" width="26" height="26">5</span></td><td>774 и инк 20</td><td>3 апа ламбера, герой, остальное в вал</td><td>2 270</td><td><span class="eco"><img src="../new/i/wisp.png" alt="виспы">9</span></td><td><span class="eco"><img src="../new/i/lumberup.png" alt="апы ламбера">5</span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave06.png" alt="" width="26" height="26">6</span></td><td>757 и инк 50</td><td>1 ап ламбера, остальное в вал</td><td>2 890</td><td><span class="eco"><img src="../new/i/wisp.png" alt="виспы">9</span></td><td><span class="eco"><img src="../new/i/lumberup.png" alt="апы ламбера">6</span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave07.png" alt="" width="26" height="26">7</span></td><td>883 и инк 120</td><td>1 ап ламбера, остальное в вал</td><td>3 740</td><td><span class="eco"><img src="../new/i/wisp.png" alt="виспы">9</span></td><td><span class="eco"><img src="../new/i/lumberup.png" alt="апы ламбера">7</span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave08.png" alt="" width="26" height="26">8</span></td><td>1 040 и инк 140</td><td>1 ап ламбера, остальное в вал</td><td>4 675</td><td><span class="eco"><img src="../new/i/wisp.png" alt="виспы">9</span></td><td><span class="eco"><img src="../new/i/lumberup.png" alt="апы ламбера">8</span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave09.png" alt="" width="26" height="26">9</span></td><td>842 и инк 180</td><td>последний ап ламбера, остальное в вал</td><td>5 575</td><td><span class="eco"><img src="../new/i/wisp.png" alt="виспы">9</span></td><td><span class="eco"><img src="../new/i/lumberup.png" alt="апы ламбера">9</span></td></tr></tbody></table></div>
 <ul>
 <li>«Пришло золота» это максимум за прошлую волну: все крипы убиты своими юнитами, чемп взят и убит. Если протёк или пропустил чемпа, будет меньше.</li>
 <li>Виспы закрывают к 4-й волне, все 9 апов ламбера к 9-й. Апы стоят 60, 80, 100, 120, 140, 160, 180, 200 и 250 золота.</li>
@@ -215,83 +155,24 @@ tr:last-child td{border-bottom:0}
 <li>Герой стоит у 40% таких игроков уже к 3-й волне и у 75% к 5-й.</li>
 <li>Те, кто не течёт, на 3-й и 4-й волнах держат на один ап ламбера меньше и на 40 до 65 вала больше, чем игроки в среднем.</li>
 </ul>
-<h2 id="вал-по-волнам">Вал по волнам</h2>
+</section><section aria-labelledby="вал-по-волнам"><h2 id="вал-по-волнам">Вал по волнам</h2>
 <p>При вале выше минимума из таблицы недобор золота у 5 до 13% игроков, при вале ниже 70% рекомендованного у 20 до 41%.</p>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Волна</th>
-<th>Вал сильных игроков</th>
-<th>Минимум, чтобы не течь</th>
-<th>Рекомендует игра</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>600</td>
-<td>на 1-й почти никто не течёт</td>
-<td>700</td>
-</tr>
-<tr>
-<td>2</td>
-<td>930</td>
-<td>920</td>
-<td>1 150</td>
-</tr>
-<tr>
-<td>3</td>
-<td>1 275</td>
-<td>1 260</td>
-<td>1 800</td>
-</tr>
-<tr>
-<td>4</td>
-<td>1 740</td>
-<td>1 720</td>
-<td>2 150</td>
-</tr>
-<tr>
-<td>5</td>
-<td>2 175</td>
-<td>2 240</td>
-<td>2 800</td>
-</tr>
-<tr>
-<td>6</td>
-<td>2 770</td>
-<td>2 720</td>
-<td>3 400</td>
-</tr>
-<tr>
-<td>7</td>
-<td>3 590</td>
-<td>3 600</td>
-<td>4 000</td>
-</tr>
-<tr>
-<td>8</td>
-<td>4 530</td>
-<td>4 650</td>
-<td>4 650</td>
-</tr>
-</tbody>
-</table></div>
+<div class="pc chamfer"><h4>Вал к волне</h4><div class="key"><span><i style="background:#bb8a30"></i>вал сильных игроков</span><span><i class="tick" style="background:#e0594d"></i>минимум, чтобы не течь</span><span><i class="tick" style="background:var(--text)"></i>рекомендует игра</span></div><div class="hb w" title="Волна 1: вал сильных 600  минимум нет  игра рекомендует 700"><span class="wl"><img src="../new/i/wave01.png" alt="">1</span><span class="t"><i style="width:12.41%;background:#bb8a30"></i><span class="tk" style="left:14.47%;background:var(--text)" title="рекомендует игра 700"></span></span><b>600</b></div><div class="hb w" title="Волна 2: вал сильных 930  минимум 920  игра рекомендует 1150"><span class="wl"><img src="../new/i/wave02.png" alt="">2</span><span class="t"><i style="width:19.23%;background:#bb8a30"></i><span class="tk" style="left:19.02%;background:#e0594d" title="минимум 920"></span><span class="tk" style="left:23.78%;background:var(--text)" title="рекомендует игра 1150"></span></span><b>930</b></div><div class="hb w" title="Волна 3: вал сильных 1275  минимум 1260  игра рекомендует 1800"><span class="wl"><img src="../new/i/wave03.png" alt="">3</span><span class="t"><i style="width:26.36%;background:#bb8a30"></i><span class="tk" style="left:26.05%;background:#e0594d" title="минимум 1260"></span><span class="tk" style="left:37.22%;background:var(--text)" title="рекомендует игра 1800"></span></span><b>1 275</b></div><div class="hb w" title="Волна 4: вал сильных 1740  минимум 1720  игра рекомендует 2150"><span class="wl"><img src="../new/i/wave04.png" alt="">4</span><span class="t"><i style="width:35.98%;background:#bb8a30"></i><span class="tk" style="left:35.57%;background:#e0594d" title="минимум 1720"></span><span class="tk" style="left:44.46%;background:var(--text)" title="рекомендует игра 2150"></span></span><b>1 740</b></div><div class="hb w" title="Волна 5: вал сильных 2175  минимум 2240  игра рекомендует 2800"><span class="wl"><img src="../new/i/wave05.png" alt="">5</span><span class="t"><i style="width:44.98%;background:#bb8a30"></i><span class="tk" style="left:46.32%;background:#e0594d" title="минимум 2240"></span><span class="tk" style="left:57.90%;background:var(--text)" title="рекомендует игра 2800"></span></span><b>2 175</b></div><div class="hb w" title="Волна 6: вал сильных 2770  минимум 2720  игра рекомендует 3400"><span class="wl"><img src="../new/i/wave06.png" alt="">6</span><span class="t"><i style="width:57.28%;background:#bb8a30"></i><span class="tk" style="left:56.24%;background:#e0594d" title="минимум 2720"></span><span class="tk" style="left:70.31%;background:var(--text)" title="рекомендует игра 3400"></span></span><b>2 770</b></div><div class="hb w" title="Волна 7: вал сильных 3590  минимум 3600  игра рекомендует 4000"><span class="wl"><img src="../new/i/wave07.png" alt="">7</span><span class="t"><i style="width:74.23%;background:#bb8a30"></i><span class="tk" style="left:74.44%;background:#e0594d" title="минимум 3600"></span><span class="tk" style="left:82.71%;background:var(--text)" title="рекомендует игра 4000"></span></span><b>3 590</b></div><div class="hb w" title="Волна 8: вал сильных 4530  минимум 4650  игра рекомендует 4650"><span class="wl"><img src="../new/i/wave08.png" alt="">8</span><span class="t"><i style="width:93.67%;background:#bb8a30"></i><span class="tk" style="left:96.15%;background:#e0594d" title="минимум 4650"></span><span class="tk" style="left:96.15%;background:var(--text)" title="рекомендует игра 4650"></span></span><b>4 530</b></div></div><details class="raw"><summary>Таблица</summary><div class="tbl chamfer"><table><thead><tr><th>Волна</th><th>Вал сильных игроков</th><th>Минимум, чтобы не течь</th><th>Рекомендует игра</th></tr></thead><tbody><tr><td><span class="nw"><img class="wi" src="../new/i/wave01.png" alt="" width="26" height="26">1</span></td><td>600</td><td>на 1-й почти никто не течёт</td><td>700</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave02.png" alt="" width="26" height="26">2</span></td><td>930</td><td>920</td><td>1 150</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave03.png" alt="" width="26" height="26">3</span></td><td>1 275</td><td>1 260</td><td>1 800</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave04.png" alt="" width="26" height="26">4</span></td><td>1 740</td><td>1 720</td><td>2 150</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave05.png" alt="" width="26" height="26">5</span></td><td>2 175</td><td>2 240</td><td>2 800</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave06.png" alt="" width="26" height="26">6</span></td><td>2 770</td><td>2 720</td><td>3 400</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave07.png" alt="" width="26" height="26">7</span></td><td>3 590</td><td>3 600</td><td>4 000</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave08.png" alt="" width="26" height="26">8</span></td><td>4 530</td><td>4 650</td><td>4 650</td></tr></tbody></table></div></details>
 <ul>
 <li>Минимум это 80% рекомендованного игрой до 6-й волны, 90% на 7-й и 100% на 8-й. На 3-й волне вал решает слабее состава, там минимум 70%.</li>
 <li>Дальше сильные держат 6 635 на 10-й волне, 9 185 на 12-й, 12 320 на 14-й и 16 095 на 16-й.</li>
 <li>До 8-й волны сильные держат вала немного меньше, чем общий поток, а разницу вкладывают в героя, виспов и ламбер. С 9-й вал у них уже выше.</li>
 <li>Продажа: 100% в той же фазе постройки, 50% позже, 90% за крабов. Накуренный мут (60 ламбера) продаётся за 100%.</li>
 </ul>
-<h2 id="чемпион">Чемпион</h2>
-<p><img alt="Доля сильных игроков, взявших чемпа, по волнам 1 до 14" src="../assets/champion.svg" /></p>
+</section><section aria-labelledby="чемпион"><h2 id="чемпион">Чемпион</h2>
+<figure class="pc chamfer" style="margin:4px 0 14px"><h4>Доля сильных игроков, взявших чемпа, по волнам 1 до 14</h4><div class="key"><span><i style="background:#bb8a30"></i>берут чемпа</span><span><i style="background:#4f95dc"></i>волны 7, 10 и 13, где чемпа чаще пропускают</span></div><div class="cols" role="img" aria-label="Доля сильных игроков, взявших чемпа, по волнам 1 до 14"><div class="col" title="Волна 1: чемпа берут 75%"><span class="bx" style="height:150px"><span class="bw" style="height:75%"><b>75%</b><i style="flex:1;background:#bb8a30"></i></span></span><img src="../new/i/wave01.png" alt=""><span>1</span></div><div class="col" title="Волна 2: чемпа берут 75%"><span class="bx" style="height:150px"><span class="bw" style="height:75%"><b>75%</b><i style="flex:1;background:#bb8a30"></i></span></span><img src="../new/i/wave02.png" alt=""><span>2</span></div><div class="col" title="Волна 3: чемпа берут 70%"><span class="bx" style="height:150px"><span class="bw" style="height:70%"><b>70%</b><i style="flex:1;background:#bb8a30"></i></span></span><img src="../new/i/wave03.png" alt=""><span>3</span></div><div class="col" title="Волна 4: чемпа берут 63%"><span class="bx" style="height:150px"><span class="bw" style="height:63%"><b>63%</b><i style="flex:1;background:#bb8a30"></i></span></span><img src="../new/i/wave04.png" alt=""><span>4</span></div><div class="col" title="Волна 5: чемпа берут 61%"><span class="bx" style="height:150px"><span class="bw" style="height:61%"><b>61%</b><i style="flex:1;background:#bb8a30"></i></span></span><img src="../new/i/wave05.png" alt=""><span>5</span></div><div class="col" title="Волна 6: чемпа берут 42%"><span class="bx" style="height:150px"><span class="bw" style="height:42%"><b>42%</b><i style="flex:1;background:#bb8a30"></i></span></span><img src="../new/i/wave06.png" alt=""><span>6</span></div><div class="col" title="Волна 7: чемпа берут 15%"><span class="bx" style="height:150px"><span class="bw" style="height:15%"><b>15%</b><i style="flex:1;background:#4f95dc"></i></span></span><img src="../new/i/wave07.png" alt=""><span>7</span></div><div class="col" title="Волна 8: чемпа берут 57%"><span class="bx" style="height:150px"><span class="bw" style="height:57%"><b>57%</b><i style="flex:1;background:#bb8a30"></i></span></span><img src="../new/i/wave08.png" alt=""><span>8</span></div><div class="col" title="Волна 9: чемпа берут 53%"><span class="bx" style="height:150px"><span class="bw" style="height:53%"><b>53%</b><i style="flex:1;background:#bb8a30"></i></span></span><img src="../new/i/wave09.png" alt=""><span>9</span></div><div class="col" title="Волна 10: чемпа берут 21%"><span class="bx" style="height:150px"><span class="bw" style="height:21%"><b>21%</b><i style="flex:1;background:#4f95dc"></i></span></span><img src="../new/i/wave10.png" alt=""><span>10</span></div><div class="col" title="Волна 11: чемпа берут 77%"><span class="bx" style="height:150px"><span class="bw" style="height:77%"><b>77%</b><i style="flex:1;background:#bb8a30"></i></span></span><img src="../new/i/wave11.png" alt=""><span>11</span></div><div class="col" title="Волна 12: чемпа берут 74%"><span class="bx" style="height:150px"><span class="bw" style="height:74%"><b>74%</b><i style="flex:1;background:#bb8a30"></i></span></span><img src="../new/i/wave12.png" alt=""><span>12</span></div><div class="col" title="Волна 13: чемпа берут 37%"><span class="bx" style="height:150px"><span class="bw" style="height:37%"><b>37%</b><i style="flex:1;background:#4f95dc"></i></span></span><img src="../new/i/wave13.png" alt=""><span>13</span></div><div class="col" title="Волна 14: чемпа берут 61%"><span class="bx" style="height:150px"><span class="bw" style="height:61%"><b>61%</b><i style="flex:1;background:#bb8a30"></i></span></span><img src="../new/i/wave14.png" alt=""><span>14</span></div></div><p class="note">94 реплея хай игр.</p></figure>
 <p>На ранних волнах чемпа берут трое из четырёх, а на 7, 10 и 13 волнах его чаще пропускают.</p>
 <ul>
 <li>Чемп это обычный юнит волны с короной. Награда за него: номер волны на 15 золота (120 на 8-й), вдвое меньше, если чемп прошёл.</li>
 <li>Риск: взявшие чемпа чаще недобирают золото на 3, 4, 7 и 10 волнах. На 10-й это 27% против 9% у пропустивших.</li>
 <li>В общем потоке чемпа берут заметно реже: на 3-й волне 40% вместо 70%, на 8-й 17% вместо 57%. При этом и там победившая команда берёт его чаще проигравшей.</li>
 </ul>
-<h2 id="герой-виспы-и-ламбер">Герой, виспы и ламбер</h2>
+</section><section aria-labelledby="герой-виспы-и-ламбер"><h2 id="герой-виспы-и-ламбер">Герой, виспы и ламбер</h2>
 <p>Герой даёт самый заметный эффект в данных: с ним недобор золота встречается в полтора раза реже, чем без него.</p>
 <ul>
 <li><strong>Когда.</strong> Герой стоит у 37% сильных на 3-й волне, у 68% на 5-й, у 83% на 7-й. В общем потоке к 5-й волне он есть только у 47%.</li>
@@ -300,100 +181,25 @@ tr:last-child td{border-bottom:0}
 <li><strong>Виспы.</strong> 50 золота за штуку. У сильных 2 к первой волне, 5 ко второй, 8 к третьей и все 9 к четвёртой.</li>
 <li><strong>Апы ламбера.</strong> Первый стоит 60 золота, каждый следующий на 20 дороже. У сильных 3 апа к 4-й волне, 5 к 5-й, 8 к 8-й.</li>
 </ul>
-<h2 id="засыл">Засыл</h2>
+</section><section aria-labelledby="засыл"><h2 id="засыл">Засыл</h2>
 <p>Сильные игроки копят ламбер и сливают его пачками в четыре окна.</p>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Окно</th>
-<th>Что шлют</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Начало 6-й волны</td>
-<td>Каты (340): до 6-й волны они недоступны, окно короткое</td>
-</tr>
-<tr>
-<td>10-я волна и арена</td>
-<td>Жир: каты, варлок (300), бегемот (500). Команда сильных сливает около 14 500 ламбера, общий поток 8 250</td>
-</tr>
-<tr>
-<td>16-я волна</td>
-<td>Жир, дракончики (100) и виверны (180)</td>
-</tr>
-<tr>
-<td>17-я волна</td>
-<td>Демон (1 500), кракен (600), бегемот, каты и варлок</td>
-</tr>
-</tbody>
-</table></div>
+<div class="tbl chamfer"><table><thead><tr><th>Окно</th><th>Что шлют</th></tr></thead><tbody><tr><td>Начало 6-й волны</td><td><span class="nw"><img class="ui um" src="../new/i/merc_ballista.png" alt="" width="20" height="20">Каты</span> (340): до 6-й волны они недоступны, окно короткое</td></tr><tr><td>10-я волна и арена</td><td>Жир: <span class="nw"><img class="ui um" src="../new/i/merc_ballista.png" alt="" width="20" height="20">каты</span>, <span class="nw"><img class="ui um" src="../new/i/merc_warlock.png" alt="" width="20" height="20">варлок</span> (300), <span class="nw"><img class="ui um" src="../new/i/merc_behemoth.png" alt="" width="20" height="20">бегемот</span> (500). Команда сильных сливает около 14 500 ламбера, общий поток 8 250</td></tr><tr><td>16-я волна</td><td>Жир, <span class="nw"><img class="ui um" src="../new/i/merc_whelp.png" alt="" width="20" height="20">дракончики</span> (100) и <span class="nw"><img class="ui um" src="../new/i/merc_wyvern.png" alt="" width="20" height="20">виверны</span> (180)</td></tr><tr><td>17-я волна</td><td><span class="nw"><img class="ui um" src="../new/i/merc_demon.png" alt="" width="20" height="20">Демон</span> (1 500), <span class="nw"><img class="ui um" src="../new/i/merc_kraken.png" alt="" width="20" height="20">кракен</span> (600), <span class="nw"><img class="ui um" src="../new/i/merc_behemoth.png" alt="" width="20" height="20">бегемот</span>, <span class="nw"><img class="ui um" src="../new/i/merc_ballista.png" alt="" width="20" height="20">каты</span> и <span class="nw"><img class="ui um" src="../new/i/merc_warlock.png" alt="" width="20" height="20">варлок</span></td></tr></tbody></table></div>
 <ul>
 <li>Инк от наёмника примерно равен его цене в ламбере, делённой на 20: каты +17, варлок +14, бегемот +25, демон +70.</li>
 <li>Столько же золота, но один раз, получает тот, кто наёмника убил.</li>
 <li>Засыл раскладывается по линиям соперника по кругу, выбрать линию нельзя.</li>
 <li>Победа на арене даёт каждому в команде 500 золота, ничья 150.</li>
 </ul>
-<h2 id="как-держать-волны-под-засылом">Как держать волны под засылом</h2>
+</section><section aria-labelledby="как-держать-волны-под-засылом"><h2 id="как-держать-волны-под-засылом">Как держать волны под засылом</h2>
 <p>Посчитано по 94 хай играм. Засылом на волнах 4 до 9 считается от 1 500 ламбера на волну, на поздних от 10 000. Протечка, как и везде в гайде, это недобор золота больше 15% линии.</p>
 <h3 id="главное-сколько-вала">Главное: сколько вала</h3>
 <p>На волнах 4 до 9 под засылом решает вал. Это самая сильная связь во всём разборе засылов.</p>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Вал от рекомендованного игрой</th>
-<th>Текут под засылом на волнах 4 до 9</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>ниже 80%</td>
-<td>38% (134 из 350)</td>
-</tr>
-<tr>
-<td>80 до 100%</td>
-<td>17% (109 из 640)</td>
-</tr>
-<tr>
-<td>100 до 120%</td>
-<td>8% (11 из 145)</td>
-</tr>
-<tr>
-<td>выше 120%</td>
-<td>1 из 9</td>
-</tr>
-</tbody>
-</table></div>
+<div class="pc chamfer"><h4>Текут под засылом на волнах 4 до 9</h4><div class="hb" title="38% (134 из 350)"><span>вал ниже 80%</span><span class="t"><i style="width:100.0%;background:#e0594d"></i></span><b>38%</b></div><div class="hb" title="17% (109 из 640)"><span>вал 80 до 100%</span><span class="t"><i style="width:44.7%;background:#e0594d"></i></span><b>17%</b></div><div class="hb" title="8% (11 из 145)"><span>вал 100 до 120%</span><span class="t"><i style="width:21.1%;background:#e0594d"></i></span><b>8%</b></div><div class="hb thin" title="1 из 9"><span>вал выше 120%</span><span class="t"><i style="width:29.2%;background:#e0594d"></i></span><b>11%</b></div><p class="note">Бледная строка: всего 9 игроков.</p></div><details class="raw"><summary>Таблица</summary><div class="tbl chamfer"><table><thead><tr><th>Вал от рекомендованного игрой</th><th>Текут под засылом на волнах 4 до 9</th></tr></thead><tbody><tr><td>ниже 80%</td><td>38% (134 из 350)<span class="db" aria-hidden="true"><i style="width:38.0%;background:#e0594d"></i></span></td></tr><tr><td>80 до 100%</td><td>17% (109 из 640)<span class="db" aria-hidden="true"><i style="width:17.0%;background:#e0594d"></i></span></td></tr><tr><td>100 до 120%</td><td>8% (11 из 145)<span class="db" aria-hidden="true"><i style="width:8.0%;background:#e0594d"></i></span></td></tr><tr><td>выше 120%</td><td>1 из 9<span class="db" aria-hidden="true"><i style="width:11.1%;background:#e0594d"></i></span></td></tr></tbody></table></div></details>
 <p>Без засыла на тех же волнах текут 5 до 18%. Если засыл ждут, вал стоит держать не ниже рекомендованного, а лишний ламбер пускать в вал, а не в апы.</p>
 <p>На поздних волнах вал помогает меньше. Команды с валом выше 120% рекомендованного погибали на волне с засылом от 10 000 в 26% случаев, со 100 до 120% в 35%. Там решают размер засыла, состав армии и кинг.</p>
 <h3 id="волны-2-и-3-ранний-засыл-орками">Волны 2 и 3: ранний засыл орками</h3>
 <p>Посчитано по 96 хай играм (вместе с двумя турнирными) и 123 паб играм. Засылом здесь считается любой засыл на волну.</p>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th></th>
-<th>Хай игры</th>
-<th>Пабы</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Засылают на 2-ю волну</td>
-<td>14% команд (26 из 192)</td>
-<td>17% (43 из 246)</td>
-</tr>
-<tr>
-<td>Засылают на 3-ю волну</td>
-<td>19% (36 из 192)</td>
-<td>29% (71 из 244)</td>
-</tr>
-<tr>
-<td>Обычный размер на команду</td>
-<td>2-я около 1 000 ламбера, 3-я около 1 600</td>
-<td>2-я около 900, 3-я около 1 400</td>
-</tr>
-</tbody>
-</table></div>
+<div class="tbl chamfer"><table><thead><tr><th></th><th>Хай игры</th><th>Пабы</th></tr></thead><tbody><tr><td>Засылают на 2-ю волну</td><td>14% команд (26 из 192)</td><td>17% (43 из 246)</td></tr><tr><td>Засылают на 3-ю волну</td><td>19% (36 из 192)</td><td>29% (71 из 244)</td></tr><tr><td>Обычный размер на команду</td><td>2-я около 1 000 ламбера, 3-я около 1 600</td><td>2-я около 900, 3-я около 1 400</td></tr></tbody></table></div>
 <ul>
 <li><strong>Состав почти всегда один:</strong> орки (Warrior, 60 ламбера), лучники (Bowman, 40) и Hermit (100). На 2-й волне в хай играх это в среднем 11 орков, 4 лучника и 2 Hermit на команду.</li>
 <li><strong>Инкома такой засыл даёт мало.</strong> Орк прибавляет 2 инкома за 60 ламбера, то есть 3,3 на каждые 100 ламбера. Большинство наёмников дают 5 на 100, Hermit 4, ап кинга 3,75. Ранний засыл орками меняет часть инкома на давление.</li>
@@ -403,102 +209,15 @@ tr:last-child td{border-bottom:0}
 <li><strong>На победу ранний засыл не влияет заметно.</strong> Команды, засылавшие на 2-ю или 3-ю волну от 300 ламбера, выиграли 12 из 26 и 15 из 34 хай игр, остальные около половины. В пабах засылавшие на 3-ю выиграли 36 из 65.</li>
 </ul>
 <h3 id="волны-4-до-9-что-шлют-и-что-держит">Волны 4 до 9: что шлют и что держит</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Волна</th>
-<th>Что обычно шлют</th>
-<th>Чаще держат под засылом</th>
-<th>Чаще текут под засылом</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>4</td>
-<td>колесницы (Chariot, 200), Commander, виверны</td>
-<td>осы 11%, клетка 11%, вода 14% (в среднем 26%)</td>
-<td>ап катов (War Machine) 32%, хадес 27%, допли 24%</td>
-</tr>
-<tr>
-<td>5</td>
-<td>виверны и драконы за 100 (летают), колесницы</td>
-<td>Komodo 11%, совы и фиолетки 13% (в среднем 32%)</td>
-<td>ап катов 54%, клетка 39%, осы 38%</td>
-</tr>
-<tr>
-<td>6</td>
-<td>колесницы, варлоки, катапульты</td>
-<td>кони 6%, клетка 10%, допли 11%, вода 12% (в среднем 20%)</td>
-<td>ап катов 42%, орки 29%, снайперы 25%</td>
-</tr>
-<tr>
-<td>7</td>
-<td>катапульты, варлоки, корабли, бегемоты</td>
-<td>ап катов 7%, клетка 8%, фиолетки 15% (в среднем 23%)</td>
-<td>грифоны 40%, хадес 39%, орки 36%, допли 35%</td>
-</tr>
-<tr>
-<td>8</td>
-<td>бегемоты, катапульты</td>
-<td>осы 6%, кони 10% (в среднем 11%)</td>
-<td></td>
-</tr>
-<tr>
-<td>9</td>
-<td>катапульты, варлоки, корабли</td>
-<td>кони 6% (в среднем 21%)</td>
-<td></td>
-</tr>
-</tbody>
-</table></div>
+<div class="tbl chamfer"><table><thead><tr><th>Волна</th><th>Что обычно шлют</th><th>Чаще держат под засылом</th><th>Чаще текут под засылом</th></tr></thead><tbody><tr><td><span class="nw"><img class="wi" src="../new/i/wave04.png" alt="" width="26" height="26">4</span></td><td><span class="nw"><img class="ui um" src="../new/i/merc_chariot.png" alt="" width="20" height="20">колесницы</span> (Chariot, 200), <span class="nw"><img class="ui um" src="../new/i/merc_commander.png" alt="" width="20" height="20">Commander</span>, <span class="nw"><img class="ui um" src="../new/i/merc_wyvern.png" alt="" width="20" height="20">виверны</span></td><td><span class="nw"><img class="ui" src="../icons/custom_h11H.png" alt="" width="20" height="20">осы</span> 11%, <span class="nw"><img class="ui" src="../icons/BTNCagedIllidan.png" alt="" width="20" height="20">клетка</span> 11%, <span class="nw"><img class="ui" src="../icons/BTNSummonWaterElemental.png" alt="" width="20" height="20">вода</span> 14% (в среднем 26%)</td><td><span class="nw"><img class="ui" src="../icons/BTNInfernalCannon.png" alt="" width="20" height="20">ап катов</span> (War Machine) 32%, <span class="nw"><img class="ui" src="../icons/BTNEredarWarlockPurple.png" alt="" width="20" height="20">хадес</span> 27%, <span class="nw"><img class="ui" src="../icons/BTNFacelessOne.png" alt="" width="20" height="20">допли</span> 24%</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave05.png" alt="" width="26" height="26">5</span></td><td><span class="nw"><img class="ui um" src="../new/i/merc_wyvern.png" alt="" width="20" height="20">виверны</span> и <span class="nw"><img class="ui um" src="../new/i/merc_whelp.png" alt="" width="20" height="20">драконы за 100</span> (летают), <span class="nw"><img class="ui um" src="../new/i/merc_chariot.png" alt="" width="20" height="20">колесницы</span></td><td><span class="nw"><img class="ui" src="../icons/BTNSnapDragon.png" alt="" width="20" height="20">Komodo</span> 11%, <span class="nw"><img class="ui" src="../icons/BTNScout.png" alt="" width="20" height="20">совы</span> и <span class="nw"><img class="ui" src="../icons/BTNRavenForm.png" alt="" width="20" height="20">фиолетки</span> 13% (в среднем 32%)</td><td><span class="nw"><img class="ui" src="../icons/BTNInfernalCannon.png" alt="" width="20" height="20">ап катов</span> 54%, <span class="nw"><img class="ui" src="../icons/BTNCagedIllidan.png" alt="" width="20" height="20">клетка</span> 39%, <span class="nw"><img class="ui" src="../icons/custom_h11H.png" alt="" width="20" height="20">осы</span> 38%</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave06.png" alt="" width="26" height="26">6</span></td><td><span class="nw"><img class="ui um" src="../new/i/merc_chariot.png" alt="" width="20" height="20">колесницы</span>, <span class="nw"><img class="ui um" src="../new/i/merc_warlock.png" alt="" width="20" height="20">варлоки</span>, <span class="nw"><img class="ui um" src="../new/i/merc_ballista.png" alt="" width="20" height="20">катапульты</span></td><td><span class="nw"><img class="ui" src="../icons/BTNKnight.png" alt="" width="20" height="20">кони</span> 6%, <span class="nw"><img class="ui" src="../icons/BTNCagedIllidan.png" alt="" width="20" height="20">клетка</span> 10%, <span class="nw"><img class="ui" src="../icons/BTNFacelessOne.png" alt="" width="20" height="20">допли</span> 11%, <span class="nw"><img class="ui" src="../icons/BTNSummonWaterElemental.png" alt="" width="20" height="20">вода</span> 12% (в среднем 20%)</td><td><span class="nw"><img class="ui" src="../icons/BTNInfernalCannon.png" alt="" width="20" height="20">ап катов</span> 42%, <span class="nw"><img class="ui" src="../icons/BTNGrunt.png" alt="" width="20" height="20">орки</span> 29%, <span class="nw"><img class="ui" src="../icons/BTNRifleman.png" alt="" width="20" height="20">снайперы</span> 25%</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave07.png" alt="" width="26" height="26">7</span></td><td><span class="nw"><img class="ui um" src="../new/i/merc_ballista.png" alt="" width="20" height="20">катапульты</span>, <span class="nw"><img class="ui um" src="../new/i/merc_warlock.png" alt="" width="20" height="20">варлоки</span>, <span class="nw"><img class="ui um" src="../new/i/merc_orcishdestroyership.png" alt="" width="20" height="20">корабли</span>, <span class="nw"><img class="ui um" src="../new/i/merc_behemoth.png" alt="" width="20" height="20">бегемоты</span></td><td><span class="nw"><img class="ui" src="../icons/BTNInfernalCannon.png" alt="" width="20" height="20">ап катов</span> 7%, <span class="nw"><img class="ui" src="../icons/BTNCagedIllidan.png" alt="" width="20" height="20">клетка</span> 8%, <span class="nw"><img class="ui" src="../icons/BTNRavenForm.png" alt="" width="20" height="20">фиолетки</span> 15% (в среднем 23%)</td><td>грифоны 40%, <span class="nw"><img class="ui" src="../icons/BTNEredarWarlockPurple.png" alt="" width="20" height="20">хадес</span> 39%, <span class="nw"><img class="ui" src="../icons/BTNGrunt.png" alt="" width="20" height="20">орки</span> 36%, <span class="nw"><img class="ui" src="../icons/BTNFacelessOne.png" alt="" width="20" height="20">допли</span> 35%</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave08.png" alt="" width="26" height="26">8</span></td><td><span class="nw"><img class="ui um" src="../new/i/merc_behemoth.png" alt="" width="20" height="20">бегемоты</span>, <span class="nw"><img class="ui um" src="../new/i/merc_ballista.png" alt="" width="20" height="20">катапульты</span></td><td><span class="nw"><img class="ui" src="../icons/custom_h11H.png" alt="" width="20" height="20">осы</span> 6%, <span class="nw"><img class="ui" src="../icons/BTNKnight.png" alt="" width="20" height="20">кони</span> 10% (в среднем 11%)</td><td></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave09.png" alt="" width="26" height="26">9</span></td><td><span class="nw"><img class="ui um" src="../new/i/merc_ballista.png" alt="" width="20" height="20">катапульты</span>, <span class="nw"><img class="ui um" src="../new/i/merc_warlock.png" alt="" width="20" height="20">варлоки</span>, <span class="nw"><img class="ui um" src="../new/i/merc_orcishdestroyership.png" alt="" width="20" height="20">корабли</span></td><td><span class="nw"><img class="ui" src="../icons/BTNKnight.png" alt="" width="20" height="20">кони</span> 6% (в среднем 21%)</td><td></td></tr></tbody></table></div>
 <ul>
 <li>В каждой клетке от 15 до 60 игроков, поэтому таблица это подсказка, а не закон. Юнитом на линии считается семья, на которую приходится от 15% вала игрока.</li>
 <li>На 5-й волне засыл летающий, и осы с клеткой, которые хорошо держат 4-ю, под ним текут чаще среднего.</li>
 <li>Ап катов плох под засылом на 4 до 6 волнах и лучше всех держит 7-ю.</li>
-<li>Комментаторы советуют перед ожидаемым засылом на 7-ю не разгонять ламбер дальше 10/6 или 10/7, а оставить золото на деф.</li>
+<li>Комментаторы советуют перед ожидаемым засылом на 7-ю не разгонять ламбер дальше <span class="nw" title="10 виспов, 6 апов ламбера"><img class="ei" src="../new/i/wisp.png" alt="">10/<img class="ei" src="../new/i/lumberup.png" alt="">6</span> или <span class="nw" title="10 виспов, 7 апов ламбера"><img class="ei" src="../new/i/wisp.png" alt="">10/<img class="ei" src="../new/i/lumberup.png" alt="">7</span>, а оставить золото на деф.</li>
 </ul>
 <h3 id="волны-13-до-19-решает-размер-засыла">Волны 13 до 19: решает размер засыла</h3>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Волна</th>
-<th>Без засыла</th>
-<th>Засыл до 10 000</th>
-<th>10 000 до 25 000</th>
-<th>от 25 000</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>13 до 15</td>
-<td>0 из 360</td>
-<td>0 из 28</td>
-<td>5 из 57</td>
-<td>9 из 37</td>
-</tr>
-<tr>
-<td>16</td>
-<td>0 из 74</td>
-<td>1 из 12</td>
-<td>3 из 28</td>
-<td>15 из 26</td>
-</tr>
-<tr>
-<td>17</td>
-<td>1 из 33</td>
-<td>2 из 19</td>
-<td>10 из 20</td>
-<td>14 из 30</td>
-</tr>
-<tr>
-<td>19</td>
-<td>0 из 5</td>
-<td>2 из 8</td>
-<td>6 из 16</td>
-<td>6 из 7</td>
-</tr>
-</tbody>
-</table></div>
+<div class="tbl chamfer"><table><thead><tr><th>Волна</th><th>Без засыла</th><th>Засыл до 10 000</th><th>10 000 до 25 000</th><th>от 25 000</th></tr></thead><tbody><tr><td><span class="nw"><img class="wi" src="../new/i/wave13.png" alt="" width="26" height="26">13 до 15</span></td><td>0 из 360<span class="db" aria-hidden="true"><i style="width:0.0%;background:#e0594d"></i></span></td><td>0 из 28<span class="db" aria-hidden="true"><i style="width:0.0%;background:#e0594d"></i></span></td><td>5 из 57<span class="db" aria-hidden="true"><i style="width:8.8%;background:#e0594d"></i></span></td><td>9 из 37<span class="db" aria-hidden="true"><i style="width:24.3%;background:#e0594d"></i></span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave16.png" alt="" width="26" height="26">16</span></td><td>0 из 74<span class="db" aria-hidden="true"><i style="width:0.0%;background:#e0594d"></i></span></td><td>1 из 12<span class="db" aria-hidden="true"><i style="width:8.3%;background:#e0594d"></i></span></td><td>3 из 28<span class="db" aria-hidden="true"><i style="width:10.7%;background:#e0594d"></i></span></td><td>15 из 26<span class="db" aria-hidden="true"><i style="width:57.7%;background:#e0594d"></i></span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave17.png" alt="" width="26" height="26">17</span></td><td>1 из 33<span class="db" aria-hidden="true"><i style="width:3.0%;background:#e0594d"></i></span></td><td>2 из 19<span class="db" aria-hidden="true"><i style="width:10.5%;background:#e0594d"></i></span></td><td>10 из 20<span class="db" aria-hidden="true"><i style="width:50.0%;background:#e0594d"></i></span></td><td>14 из 30<span class="db" aria-hidden="true"><i style="width:46.7%;background:#e0594d"></i></span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave19.png" alt="" width="26" height="26">19</span></td><td>0 из 5<span class="db" aria-hidden="true"><i style="width:0.0%;background:#e0594d"></i></span></td><td>2 из 8<span class="db" aria-hidden="true"><i style="width:25.0%;background:#e0594d"></i></span></td><td>6 из 16<span class="db" aria-hidden="true"><i style="width:37.5%;background:#e0594d"></i></span></td><td>6 из 7<span class="db" aria-hidden="true"><i style="width:85.7%;background:#e0594d"></i></span></td></tr></tbody></table></div>
 <p>В таблице показано, сколько команд погибло на этой волне. На 16-й погибает больше половины команд, принявших засыл от 25 000, на 17-й половина уже при засыле от 10 000.</p>
 <ul>
 <li><strong>Что шлют.</strong> На 13 до 15 демона (1 500), кракенов, катапульты и бегемотов. На 16-й бегемотов, кракенов, чёрных драконов и виверн, то есть много летающих. На 17-й демона, кракенов, бегемотов, катапульты и шаманов.</li>
@@ -530,577 +249,43 @@ tr:last-child td{border-bottom:0}
 <li><a href="../builds/#g=295&amp;w=16&amp;p=4">#295, Восток, 16-я волна, засыл 35 260</a></li>
 </ul>
 <p>По самой расстановке разница небольшая. Под засылом чаще текут линии, где почти весь вал стоит в первых восьми клетках от входа крипов: 18 из 55 таких линий против примерно 21% у остальных. Широкая расстановка на всю линию течёт чуть реже узкой.</p>
-<h2 id="волны-10-до-20">Волны 10 до 20</h2>
+</section><section aria-labelledby="волны-10-до-20"><h2 id="волны-10-до-20">Волны 10 до 20</h2>
 <p>К 10-й волне эко закрыто: все 9 виспов и 9 апов ламбера. Дальше золото идёт в вал, а ламбер в засыл и апы короля.</p>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Волны</th>
-<th>Вал к началу</th>
-<th>Инк за волну</th>
-<th>Что делают</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>10 и арена</td>
-<td>6 635</td>
-<td>около 200, после слива 360</td>
-<td>Сливают ламбер под 10-ю и арену. Чемпа берут только 21%. Победа на арене даёт каждому по 500 золота</td>
-</tr>
-<tr>
-<td>11 и 12</td>
-<td>7 900 и 9 185</td>
-<td>440 до 500</td>
-<td>Чемпа снова берут трое из четырёх. Ламбер копят</td>
-</tr>
-<tr>
-<td>13 до 15</td>
-<td>10 700, 12 320 и 14 350</td>
-<td>560 до 720</td>
-<td>Чемпа берут 37% на 13-й, 61% на 14-й и 41% на 15-й</td>
-</tr>
-<tr>
-<td>16 и 17</td>
-<td>16 095 и 18 100</td>
-<td>840 до 900</td>
-<td>Главный слив ламбера. Чемпа почти не берут (15% и 3%). На этих двух волнах заканчивается 52% игр</td>
-</tr>
-<tr>
-<td>18 до 20</td>
-<td>около 20 000 на 18-й</td>
-<td>около 1 000</td>
-<td>Мало данных: до 18-й волны дошла 21 игра из 94, до 20-й три</td>
-</tr>
-</tbody>
-</table></div>
+<div class="tbl chamfer"><table><thead><tr><th>Волны</th><th>Вал к началу</th><th>Инк за волну</th><th>Что делают</th></tr></thead><tbody><tr><td><span class="nw"><img class="wi" src="../new/i/wave10.png" alt="" width="26" height="26">10 и арена</span></td><td>6 635</td><td>около 200, после слива 360</td><td>Сливают ламбер под 10-ю и арену. Чемпа берут только 21%. Победа на арене даёт каждому по 500 золота</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave11.png" alt="" width="26" height="26">11 и 12</span></td><td>7 900 и 9 185</td><td>440 до 500</td><td>Чемпа снова берут трое из четырёх. Ламбер копят</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave13.png" alt="" width="26" height="26">13 до 15</span></td><td>10 700, 12 320 и 14 350</td><td>560 до 720</td><td>Чемпа берут 37% на 13-й, 61% на 14-й и 41% на 15-й</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave16.png" alt="" width="26" height="26">16 и 17</span></td><td>16 095 и 18 100</td><td>840 до 900</td><td>Главный слив ламбера. Чемпа почти не берут (15% и 3%). На этих двух волнах заканчивается 52% игр</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave18.png" alt="" width="26" height="26">18 до 20</span></td><td>около 20 000 на 18-й</td><td>около 1 000</td><td>Мало данных: до 18-й волны дошла 21 игра из 94, до 20-й три</td></tr></tbody></table></div>
 <ul>
 <li>Инк платят после каждой волны. Наёмник добавляет к инку около 5% своей цены в ламбере.</li>
 <li>Ап короля тоже даёт инк: 3 за ап ценой 80 ламбера, 15 за пачку из пяти апов ценой 400.</li>
 <li>Апы короля начинают на 5-й и 6-й волнах: к концу 6-й хотя бы один ап есть у 57% игроков, к концу 9-й у 81%.</li>
 <li>Цифры инка это оценка по приказам из реплеев с поправкой на неудачные клики, точность около 10%.</li>
 </ul>
-<h2 id="где-ломаются">Где ломаются</h2>
+</section><section aria-labelledby="где-ломаются"><h2 id="где-ломаются">Где ломаются</h2>
 <p>Чаще всего игры заканчиваются на 16-й и 17-й волнах, а заметно течь начинают с 3-й.</p>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Волна</th>
-<th>Недобор золота, хай игры</th>
-<th>Недобор золота, общий поток</th>
-<th>Игра кончается здесь, хай игры</th>
-<th>Игра кончается здесь, общий поток</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>2%</td>
-<td>8%</td>
-<td>0%</td>
-<td>0%</td>
-</tr>
-<tr>
-<td>2</td>
-<td>10%</td>
-<td>12%</td>
-<td>0%</td>
-<td>0%</td>
-</tr>
-<tr>
-<td>3</td>
-<td>18%</td>
-<td>21%</td>
-<td>0%</td>
-<td>1%</td>
-</tr>
-<tr>
-<td>4</td>
-<td>18%</td>
-<td>21%</td>
-<td>0%</td>
-<td>0%</td>
-</tr>
-<tr>
-<td>5</td>
-<td>17%</td>
-<td>19%</td>
-<td>0%</td>
-<td>0%</td>
-</tr>
-<tr>
-<td>6</td>
-<td>10%</td>
-<td>16%</td>
-<td>0%</td>
-<td>0%</td>
-</tr>
-<tr>
-<td>7</td>
-<td>14%</td>
-<td>26%</td>
-<td>1%</td>
-<td>0%</td>
-</tr>
-<tr>
-<td>8</td>
-<td>17%</td>
-<td>23%</td>
-<td>0%</td>
-<td>5%</td>
-</tr>
-<tr>
-<td>9</td>
-<td>14%</td>
-<td>27%</td>
-<td>1%</td>
-<td>4%</td>
-</tr>
-<tr>
-<td>10</td>
-<td>12%</td>
-<td>19%</td>
-<td>0%</td>
-<td>4%</td>
-</tr>
-<tr>
-<td>11</td>
-<td>не измерить</td>
-<td>не измерить</td>
-<td>9%</td>
-<td>5%</td>
-</tr>
-<tr>
-<td>12</td>
-<td>16%</td>
-<td>26%</td>
-<td>0%</td>
-<td>7%</td>
-</tr>
-<tr>
-<td>13</td>
-<td>22%</td>
-<td>34%</td>
-<td>4%</td>
-<td>5%</td>
-</tr>
-<tr>
-<td>14</td>
-<td>22%</td>
-<td>33%</td>
-<td>3%</td>
-<td>3%</td>
-</tr>
-<tr>
-<td>15</td>
-<td>17%</td>
-<td>37%</td>
-<td>7%</td>
-<td>18%</td>
-</tr>
-<tr>
-<td>16</td>
-<td>21%</td>
-<td>мало данных</td>
-<td>21%</td>
-<td>38%</td>
-</tr>
-<tr>
-<td>17</td>
-<td>29%</td>
-<td>мало данных</td>
-<td>31%</td>
-<td>9%</td>
-</tr>
-<tr>
-<td>18</td>
-<td>30%</td>
-<td>мало данных</td>
-<td>6%</td>
-<td>0%</td>
-</tr>
-<tr>
-<td>19</td>
-<td>мало данных</td>
-<td>мало данных</td>
-<td>13%</td>
-<td>0%</td>
-</tr>
-<tr>
-<td>20</td>
-<td>мало данных</td>
-<td>мало данных</td>
-<td>3%</td>
-<td>0%</td>
-</tr>
-</tbody>
-</table></div>
+<div class="pc chamfer"><div class="key"><span><i style="background:#bb8a30"></i>хай игры</span><span><i style="background:#4f95dc"></i>общий поток</span><span><i style="background:repeating-linear-gradient(135deg,#33476b 0 3px,transparent 3px 6px)"></i>не измерить или мало данных</span></div><h4>Недобор золота, самый высокий столбец 37%</h4><div class="cols" role="img" aria-label="Недобор золота по волнам"><div class="col" title="Волна 1: хай 2%, общий поток 8%"><span class="bx"><i style="height:5.4%;background:#bb8a30" title="хай игры: 2%"></i><i style="height:21.6%;background:#4f95dc" title="общий поток: 8%"></i></span><img src="../new/i/wave01.png" alt=""><span>1</span></div><div class="col" title="Волна 2: хай 10%, общий поток 12%"><span class="bx"><i style="height:27.0%;background:#bb8a30" title="хай игры: 10%"></i><i style="height:32.4%;background:#4f95dc" title="общий поток: 12%"></i></span><img src="../new/i/wave02.png" alt=""><span>2</span></div><div class="col" title="Волна 3: хай 18%, общий поток 21%"><span class="bx"><i style="height:48.6%;background:#bb8a30" title="хай игры: 18%"></i><i style="height:56.8%;background:#4f95dc" title="общий поток: 21%"></i></span><img src="../new/i/wave03.png" alt=""><span>3</span></div><div class="col" title="Волна 4: хай 18%, общий поток 21%"><span class="bx"><i style="height:48.6%;background:#bb8a30" title="хай игры: 18%"></i><i style="height:56.8%;background:#4f95dc" title="общий поток: 21%"></i></span><img src="../new/i/wave04.png" alt=""><span>4</span></div><div class="col" title="Волна 5: хай 17%, общий поток 19%"><span class="bx"><i style="height:45.9%;background:#bb8a30" title="хай игры: 17%"></i><i style="height:51.4%;background:#4f95dc" title="общий поток: 19%"></i></span><img src="../new/i/wave05.png" alt=""><span>5</span></div><div class="col" title="Волна 6: хай 10%, общий поток 16%"><span class="bx"><i style="height:27.0%;background:#bb8a30" title="хай игры: 10%"></i><i style="height:43.2%;background:#4f95dc" title="общий поток: 16%"></i></span><img src="../new/i/wave06.png" alt=""><span>6</span></div><div class="col" title="Волна 7: хай 14%, общий поток 26%"><span class="bx"><i style="height:37.8%;background:#bb8a30" title="хай игры: 14%"></i><i style="height:70.3%;background:#4f95dc" title="общий поток: 26%"></i></span><img src="../new/i/wave07.png" alt=""><span>7</span></div><div class="col" title="Волна 8: хай 17%, общий поток 23%"><span class="bx"><i style="height:45.9%;background:#bb8a30" title="хай игры: 17%"></i><i style="height:62.2%;background:#4f95dc" title="общий поток: 23%"></i></span><img src="../new/i/wave08.png" alt=""><span>8</span></div><div class="col" title="Волна 9: хай 14%, общий поток 27%"><span class="bx"><i style="height:37.8%;background:#bb8a30" title="хай игры: 14%"></i><i style="height:73.0%;background:#4f95dc" title="общий поток: 27%"></i></span><img src="../new/i/wave09.png" alt=""><span>9</span></div><div class="col" title="Волна 10: хай 12%, общий поток 19%"><span class="bx"><i style="height:32.4%;background:#bb8a30" title="хай игры: 12%"></i><i style="height:51.4%;background:#4f95dc" title="общий поток: 19%"></i></span><img src="../new/i/wave10.png" alt=""><span>10</span></div><div class="col" title="Волна 11: хай не измерить, общий поток не измерить"><span class="bx"><i class="na" title="хай игры: не измерить"></i><i class="na" title="общий поток: не измерить"></i></span><img src="../new/i/wave11.png" alt=""><span>11</span></div><div class="col" title="Волна 12: хай 16%, общий поток 26%"><span class="bx"><i style="height:43.2%;background:#bb8a30" title="хай игры: 16%"></i><i style="height:70.3%;background:#4f95dc" title="общий поток: 26%"></i></span><img src="../new/i/wave12.png" alt=""><span>12</span></div><div class="col" title="Волна 13: хай 22%, общий поток 34%"><span class="bx"><i style="height:59.5%;background:#bb8a30" title="хай игры: 22%"></i><i style="height:91.9%;background:#4f95dc" title="общий поток: 34%"></i></span><img src="../new/i/wave13.png" alt=""><span>13</span></div><div class="col" title="Волна 14: хай 22%, общий поток 33%"><span class="bx"><i style="height:59.5%;background:#bb8a30" title="хай игры: 22%"></i><i style="height:89.2%;background:#4f95dc" title="общий поток: 33%"></i></span><img src="../new/i/wave14.png" alt=""><span>14</span></div><div class="col" title="Волна 15: хай 17%, общий поток 37%"><span class="bx"><i style="height:45.9%;background:#bb8a30" title="хай игры: 17%"></i><i style="height:100.0%;background:#4f95dc" title="общий поток: 37%"></i></span><img src="../new/i/wave15.png" alt=""><span>15</span></div><div class="col" title="Волна 16: хай 21%, общий поток мало данных"><span class="bx"><i style="height:56.8%;background:#bb8a30" title="хай игры: 21%"></i><i class="na" title="общий поток: мало данных"></i></span><img src="../new/i/wave16.png" alt=""><span>16</span></div><div class="col" title="Волна 17: хай 29%, общий поток мало данных"><span class="bx"><i style="height:78.4%;background:#bb8a30" title="хай игры: 29%"></i><i class="na" title="общий поток: мало данных"></i></span><img src="../new/i/wave17.png" alt=""><span>17</span></div><div class="col" title="Волна 18: хай 30%, общий поток мало данных"><span class="bx"><i style="height:81.1%;background:#bb8a30" title="хай игры: 30%"></i><i class="na" title="общий поток: мало данных"></i></span><img src="../new/i/wave18.png" alt=""><span>18</span></div><div class="col" title="Волна 19: хай мало данных, общий поток мало данных"><span class="bx"><i class="na" title="хай игры: мало данных"></i><i class="na" title="общий поток: мало данных"></i></span><img src="../new/i/wave19.png" alt=""><span>19</span></div><div class="col" title="Волна 20: хай мало данных, общий поток мало данных"><span class="bx"><i class="na" title="хай игры: мало данных"></i><i class="na" title="общий поток: мало данных"></i></span><img src="../new/i/wave20.png" alt=""><span>20</span></div></div><h4>Игра кончается на этой волне, самый высокий столбец 38%</h4><div class="cols" role="img" aria-label="Игра кончается на этой волне по волнам"><div class="col" title="Волна 1: хай 0%, общий поток 0%"><span class="bx"><i style="height:2.0%;background:#bb8a30" title="хай игры: 0%"></i><i style="height:2.0%;background:#4f95dc" title="общий поток: 0%"></i></span><img src="../new/i/wave01.png" alt=""><span>1</span></div><div class="col" title="Волна 2: хай 0%, общий поток 0%"><span class="bx"><i style="height:2.0%;background:#bb8a30" title="хай игры: 0%"></i><i style="height:2.0%;background:#4f95dc" title="общий поток: 0%"></i></span><img src="../new/i/wave02.png" alt=""><span>2</span></div><div class="col" title="Волна 3: хай 0%, общий поток 1%"><span class="bx"><i style="height:2.0%;background:#bb8a30" title="хай игры: 0%"></i><i style="height:2.6%;background:#4f95dc" title="общий поток: 1%"></i></span><img src="../new/i/wave03.png" alt=""><span>3</span></div><div class="col" title="Волна 4: хай 0%, общий поток 0%"><span class="bx"><i style="height:2.0%;background:#bb8a30" title="хай игры: 0%"></i><i style="height:2.0%;background:#4f95dc" title="общий поток: 0%"></i></span><img src="../new/i/wave04.png" alt=""><span>4</span></div><div class="col" title="Волна 5: хай 0%, общий поток 0%"><span class="bx"><i style="height:2.0%;background:#bb8a30" title="хай игры: 0%"></i><i style="height:2.0%;background:#4f95dc" title="общий поток: 0%"></i></span><img src="../new/i/wave05.png" alt=""><span>5</span></div><div class="col" title="Волна 6: хай 0%, общий поток 0%"><span class="bx"><i style="height:2.0%;background:#bb8a30" title="хай игры: 0%"></i><i style="height:2.0%;background:#4f95dc" title="общий поток: 0%"></i></span><img src="../new/i/wave06.png" alt=""><span>6</span></div><div class="col" title="Волна 7: хай 1%, общий поток 0%"><span class="bx"><i style="height:2.6%;background:#bb8a30" title="хай игры: 1%"></i><i style="height:2.0%;background:#4f95dc" title="общий поток: 0%"></i></span><img src="../new/i/wave07.png" alt=""><span>7</span></div><div class="col" title="Волна 8: хай 0%, общий поток 5%"><span class="bx"><i style="height:2.0%;background:#bb8a30" title="хай игры: 0%"></i><i style="height:13.2%;background:#4f95dc" title="общий поток: 5%"></i></span><img src="../new/i/wave08.png" alt=""><span>8</span></div><div class="col" title="Волна 9: хай 1%, общий поток 4%"><span class="bx"><i style="height:2.6%;background:#bb8a30" title="хай игры: 1%"></i><i style="height:10.5%;background:#4f95dc" title="общий поток: 4%"></i></span><img src="../new/i/wave09.png" alt=""><span>9</span></div><div class="col" title="Волна 10: хай 0%, общий поток 4%"><span class="bx"><i style="height:2.0%;background:#bb8a30" title="хай игры: 0%"></i><i style="height:10.5%;background:#4f95dc" title="общий поток: 4%"></i></span><img src="../new/i/wave10.png" alt=""><span>10</span></div><div class="col" title="Волна 11: хай 9%, общий поток 5%"><span class="bx"><i style="height:23.7%;background:#bb8a30" title="хай игры: 9%"></i><i style="height:13.2%;background:#4f95dc" title="общий поток: 5%"></i></span><img src="../new/i/wave11.png" alt=""><span>11</span></div><div class="col" title="Волна 12: хай 0%, общий поток 7%"><span class="bx"><i style="height:2.0%;background:#bb8a30" title="хай игры: 0%"></i><i style="height:18.4%;background:#4f95dc" title="общий поток: 7%"></i></span><img src="../new/i/wave12.png" alt=""><span>12</span></div><div class="col" title="Волна 13: хай 4%, общий поток 5%"><span class="bx"><i style="height:10.5%;background:#bb8a30" title="хай игры: 4%"></i><i style="height:13.2%;background:#4f95dc" title="общий поток: 5%"></i></span><img src="../new/i/wave13.png" alt=""><span>13</span></div><div class="col" title="Волна 14: хай 3%, общий поток 3%"><span class="bx"><i style="height:7.9%;background:#bb8a30" title="хай игры: 3%"></i><i style="height:7.9%;background:#4f95dc" title="общий поток: 3%"></i></span><img src="../new/i/wave14.png" alt=""><span>14</span></div><div class="col" title="Волна 15: хай 7%, общий поток 18%"><span class="bx"><i style="height:18.4%;background:#bb8a30" title="хай игры: 7%"></i><i style="height:47.4%;background:#4f95dc" title="общий поток: 18%"></i></span><img src="../new/i/wave15.png" alt=""><span>15</span></div><div class="col" title="Волна 16: хай 21%, общий поток 38%"><span class="bx"><i style="height:55.3%;background:#bb8a30" title="хай игры: 21%"></i><i style="height:100.0%;background:#4f95dc" title="общий поток: 38%"></i></span><img src="../new/i/wave16.png" alt=""><span>16</span></div><div class="col" title="Волна 17: хай 31%, общий поток 9%"><span class="bx"><i style="height:81.6%;background:#bb8a30" title="хай игры: 31%"></i><i style="height:23.7%;background:#4f95dc" title="общий поток: 9%"></i></span><img src="../new/i/wave17.png" alt=""><span>17</span></div><div class="col" title="Волна 18: хай 6%, общий поток 0%"><span class="bx"><i style="height:15.8%;background:#bb8a30" title="хай игры: 6%"></i><i style="height:2.0%;background:#4f95dc" title="общий поток: 0%"></i></span><img src="../new/i/wave18.png" alt=""><span>18</span></div><div class="col" title="Волна 19: хай 13%, общий поток 0%"><span class="bx"><i style="height:34.2%;background:#bb8a30" title="хай игры: 13%"></i><i style="height:2.0%;background:#4f95dc" title="общий поток: 0%"></i></span><img src="../new/i/wave19.png" alt=""><span>19</span></div><div class="col" title="Волна 20: хай 3%, общий поток 0%"><span class="bx"><i style="height:7.9%;background:#bb8a30" title="хай игры: 3%"></i><i style="height:2.0%;background:#4f95dc" title="общий поток: 0%"></i></span><img src="../new/i/wave20.png" alt=""><span>20</span></div></div></div><details class="raw"><summary>Таблица</summary><div class="tbl chamfer"><table><thead><tr><th>Волна</th><th>Недобор золота, хай игры</th><th>Недобор золота, общий поток</th><th>Игра кончается здесь, хай игры</th><th>Игра кончается здесь, общий поток</th></tr></thead><tbody><tr><td><span class="nw"><img class="wi" src="../new/i/wave01.png" alt="" width="26" height="26">1</span></td><td>2%<span class="db" aria-hidden="true"><i style="width:2.0%;background:#e0594d"></i></span></td><td>8%<span class="db" aria-hidden="true"><i style="width:8.0%;background:#4f95dc"></i></span></td><td>0%<span class="db" aria-hidden="true"><i style="width:0.0%;background:#e0594d"></i></span></td><td>0%<span class="db" aria-hidden="true"><i style="width:0.0%;background:#4f95dc"></i></span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave02.png" alt="" width="26" height="26">2</span></td><td>10%<span class="db" aria-hidden="true"><i style="width:10.0%;background:#e0594d"></i></span></td><td>12%<span class="db" aria-hidden="true"><i style="width:12.0%;background:#4f95dc"></i></span></td><td>0%<span class="db" aria-hidden="true"><i style="width:0.0%;background:#e0594d"></i></span></td><td>0%<span class="db" aria-hidden="true"><i style="width:0.0%;background:#4f95dc"></i></span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave03.png" alt="" width="26" height="26">3</span></td><td>18%<span class="db" aria-hidden="true"><i style="width:18.0%;background:#e0594d"></i></span></td><td>21%<span class="db" aria-hidden="true"><i style="width:21.0%;background:#4f95dc"></i></span></td><td>0%<span class="db" aria-hidden="true"><i style="width:0.0%;background:#e0594d"></i></span></td><td>1%<span class="db" aria-hidden="true"><i style="width:1.0%;background:#4f95dc"></i></span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave04.png" alt="" width="26" height="26">4</span></td><td>18%<span class="db" aria-hidden="true"><i style="width:18.0%;background:#e0594d"></i></span></td><td>21%<span class="db" aria-hidden="true"><i style="width:21.0%;background:#4f95dc"></i></span></td><td>0%<span class="db" aria-hidden="true"><i style="width:0.0%;background:#e0594d"></i></span></td><td>0%<span class="db" aria-hidden="true"><i style="width:0.0%;background:#4f95dc"></i></span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave05.png" alt="" width="26" height="26">5</span></td><td>17%<span class="db" aria-hidden="true"><i style="width:17.0%;background:#e0594d"></i></span></td><td>19%<span class="db" aria-hidden="true"><i style="width:19.0%;background:#4f95dc"></i></span></td><td>0%<span class="db" aria-hidden="true"><i style="width:0.0%;background:#e0594d"></i></span></td><td>0%<span class="db" aria-hidden="true"><i style="width:0.0%;background:#4f95dc"></i></span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave06.png" alt="" width="26" height="26">6</span></td><td>10%<span class="db" aria-hidden="true"><i style="width:10.0%;background:#e0594d"></i></span></td><td>16%<span class="db" aria-hidden="true"><i style="width:16.0%;background:#4f95dc"></i></span></td><td>0%<span class="db" aria-hidden="true"><i style="width:0.0%;background:#e0594d"></i></span></td><td>0%<span class="db" aria-hidden="true"><i style="width:0.0%;background:#4f95dc"></i></span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave07.png" alt="" width="26" height="26">7</span></td><td>14%<span class="db" aria-hidden="true"><i style="width:14.0%;background:#e0594d"></i></span></td><td>26%<span class="db" aria-hidden="true"><i style="width:26.0%;background:#4f95dc"></i></span></td><td>1%<span class="db" aria-hidden="true"><i style="width:1.0%;background:#e0594d"></i></span></td><td>0%<span class="db" aria-hidden="true"><i style="width:0.0%;background:#4f95dc"></i></span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave08.png" alt="" width="26" height="26">8</span></td><td>17%<span class="db" aria-hidden="true"><i style="width:17.0%;background:#e0594d"></i></span></td><td>23%<span class="db" aria-hidden="true"><i style="width:23.0%;background:#4f95dc"></i></span></td><td>0%<span class="db" aria-hidden="true"><i style="width:0.0%;background:#e0594d"></i></span></td><td>5%<span class="db" aria-hidden="true"><i style="width:5.0%;background:#4f95dc"></i></span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave09.png" alt="" width="26" height="26">9</span></td><td>14%<span class="db" aria-hidden="true"><i style="width:14.0%;background:#e0594d"></i></span></td><td>27%<span class="db" aria-hidden="true"><i style="width:27.0%;background:#4f95dc"></i></span></td><td>1%<span class="db" aria-hidden="true"><i style="width:1.0%;background:#e0594d"></i></span></td><td>4%<span class="db" aria-hidden="true"><i style="width:4.0%;background:#4f95dc"></i></span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave10.png" alt="" width="26" height="26">10</span></td><td>12%<span class="db" aria-hidden="true"><i style="width:12.0%;background:#e0594d"></i></span></td><td>19%<span class="db" aria-hidden="true"><i style="width:19.0%;background:#4f95dc"></i></span></td><td>0%<span class="db" aria-hidden="true"><i style="width:0.0%;background:#e0594d"></i></span></td><td>4%<span class="db" aria-hidden="true"><i style="width:4.0%;background:#4f95dc"></i></span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave11.png" alt="" width="26" height="26">11</span></td><td>не измерить</td><td>не измерить</td><td>9%<span class="db" aria-hidden="true"><i style="width:9.0%;background:#e0594d"></i></span></td><td>5%<span class="db" aria-hidden="true"><i style="width:5.0%;background:#4f95dc"></i></span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave12.png" alt="" width="26" height="26">12</span></td><td>16%<span class="db" aria-hidden="true"><i style="width:16.0%;background:#e0594d"></i></span></td><td>26%<span class="db" aria-hidden="true"><i style="width:26.0%;background:#4f95dc"></i></span></td><td>0%<span class="db" aria-hidden="true"><i style="width:0.0%;background:#e0594d"></i></span></td><td>7%<span class="db" aria-hidden="true"><i style="width:7.0%;background:#4f95dc"></i></span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave13.png" alt="" width="26" height="26">13</span></td><td>22%<span class="db" aria-hidden="true"><i style="width:22.0%;background:#e0594d"></i></span></td><td>34%<span class="db" aria-hidden="true"><i style="width:34.0%;background:#4f95dc"></i></span></td><td>4%<span class="db" aria-hidden="true"><i style="width:4.0%;background:#e0594d"></i></span></td><td>5%<span class="db" aria-hidden="true"><i style="width:5.0%;background:#4f95dc"></i></span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave14.png" alt="" width="26" height="26">14</span></td><td>22%<span class="db" aria-hidden="true"><i style="width:22.0%;background:#e0594d"></i></span></td><td>33%<span class="db" aria-hidden="true"><i style="width:33.0%;background:#4f95dc"></i></span></td><td>3%<span class="db" aria-hidden="true"><i style="width:3.0%;background:#e0594d"></i></span></td><td>3%<span class="db" aria-hidden="true"><i style="width:3.0%;background:#4f95dc"></i></span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave15.png" alt="" width="26" height="26">15</span></td><td>17%<span class="db" aria-hidden="true"><i style="width:17.0%;background:#e0594d"></i></span></td><td>37%<span class="db" aria-hidden="true"><i style="width:37.0%;background:#4f95dc"></i></span></td><td>7%<span class="db" aria-hidden="true"><i style="width:7.0%;background:#e0594d"></i></span></td><td>18%<span class="db" aria-hidden="true"><i style="width:18.0%;background:#4f95dc"></i></span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave16.png" alt="" width="26" height="26">16</span></td><td>21%<span class="db" aria-hidden="true"><i style="width:21.0%;background:#e0594d"></i></span></td><td>мало данных</td><td>21%<span class="db" aria-hidden="true"><i style="width:21.0%;background:#e0594d"></i></span></td><td>38%<span class="db" aria-hidden="true"><i style="width:38.0%;background:#4f95dc"></i></span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave17.png" alt="" width="26" height="26">17</span></td><td>29%<span class="db" aria-hidden="true"><i style="width:29.0%;background:#e0594d"></i></span></td><td>мало данных</td><td>31%<span class="db" aria-hidden="true"><i style="width:31.0%;background:#e0594d"></i></span></td><td>9%<span class="db" aria-hidden="true"><i style="width:9.0%;background:#4f95dc"></i></span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave18.png" alt="" width="26" height="26">18</span></td><td>30%<span class="db" aria-hidden="true"><i style="width:30.0%;background:#e0594d"></i></span></td><td>мало данных</td><td>6%<span class="db" aria-hidden="true"><i style="width:6.0%;background:#e0594d"></i></span></td><td>0%<span class="db" aria-hidden="true"><i style="width:0.0%;background:#4f95dc"></i></span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave19.png" alt="" width="26" height="26">19</span></td><td>мало данных</td><td>мало данных</td><td>13%<span class="db" aria-hidden="true"><i style="width:13.0%;background:#e0594d"></i></span></td><td>0%<span class="db" aria-hidden="true"><i style="width:0.0%;background:#4f95dc"></i></span></td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave20.png" alt="" width="26" height="26">20</span></td><td>мало данных</td><td>мало данных</td><td>3%<span class="db" aria-hidden="true"><i style="width:3.0%;background:#e0594d"></i></span></td><td>0%<span class="db" aria-hidden="true"><i style="width:0.0%;background:#4f95dc"></i></span></td></tr></tbody></table></div></details>
 <ul>
 <li>У сильных самые тяжёлые волны в начале это 3, 4, 5 и 8, в конце 13, 14, 16, 17 и 18. Общий поток сильнее всего проседает на 7-й, 9-й и с 13-й по 15-ю.</li>
 <li>В хай играх 52% партий заканчиваются на 16-й и 17-й волнах, в общем потоке 56% на 15-й и 16-й.</li>
 <li>Недобор золота значит, что игрок получил с линии заметно меньше золота, чем мог. Метод ловит примерно половину протечек, поэтому настоящие доли выше.</li>
 <li>На 11-й волне недобор не измерить: мешает награда за арену. Проверка на двух играх с точным числом протёкших крипов: до 9-й волны метод находит половину протечек и почти все крупные, после 10-й только четверть, так что поздним волнам в этой колонке доверять нельзя.</li>
 </ul>
-<h2 id="мифы-и-правда">Мифы и правда</h2>
+</section><section aria-labelledby="мифы-и-правда"><h2 id="мифы-и-правда">Мифы и правда</h2>
 <p>Утверждения взяты из речи комментаторов и игроков на шести записях турнирных игр с YouTube (около 30 часов, 398 высказываний) и проверены на 94 хай играх. Протечкой здесь считается недобор золота больше 15% линии. На волнах 1 до 9 этот признак верен примерно в 4 случаях из 5, после 11-й волны заметно слабее, поэтому поздние выводы осторожнее.</p>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Что говорят</th>
-<th>Что в данных</th>
-<th>Итог</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Медуза слишком сильна, с ней легко дойти до 5-й волны</td>
-<td>На 4-й и 5-й волнах с медузой текут 14%, без неё 20 и 22%</td>
-<td>Правда</td>
-</tr>
-<tr>
-<td>Кони отлично держат 6-ю волну</td>
-<td>С конями на 6-й текут 5%, без них 11%</td>
-<td>Правда</td>
-</tr>
-<tr>
-<td>Кони с танком впереди часто пускают на 2-й волне</td>
-<td>С конями на 2-й текут 8%, без них 11%</td>
-<td>Не подтверждается</td>
-</tr>
-<tr>
-<td>Осы слабы на 6-й волне</td>
-<td>С осами текут 12%, без них 9%</td>
-<td>Похоже на правду, разница небольшая</td>
-</tr>
-<tr>
-<td>Допли (войды) очень слабы против 4-й волны</td>
-<td>С доплями и без них течёт одинаково, по 18%</td>
-<td>Не подтверждается</td>
-</tr>
-<tr>
-<td>Мирана (потма) рвёт 8-ю волну</td>
-<td>С потмой на 8-й текут 19%, без неё 16%</td>
-<td>Не подтверждается</td>
-</tr>
-<tr>
-<td>Фиолетки и крогаты на 17-й волне бесполезны</td>
-<td>К 17-й волне фиолеток не держит никто, крогатов один игрок из 168</td>
-<td>Похоже на правду: сильные их к этому времени убирают</td>
-</tr>
-<tr>
-<td>Без мутов поздние волны не удержать</td>
-<td>На 17-й с мутами текли 17% (18 игроков), без них 30%</td>
-<td>Похоже на правду, но игроков с мутами мало</td>
-</tr>
-<tr>
-<td>18-ю волну отстоять легче, чем 17-ю, а 19-я тяжелее 18-й</td>
-<td>Из команд, дошедших до волны, проигрывают на 17-й 58%, на 18-й 29%, на 19-й 80%</td>
-<td>Правда</td>
-</tr>
-<tr>
-<td>Ключевые волны 15-я и 17-я</td>
-<td>На 15-й проигрывают 9% дошедших, на 16-й 29%, на 17-й 58%</td>
-<td>Наполовину: ключевые 16-я и 17-я</td>
-</tr>
-<tr>
-<td>Чемп на 13-й волне это ошибка</td>
-<td>С чемпом на 13-й текут 30%, без него 18%</td>
-<td>Правда</td>
-</tr>
-<tr>
-<td>Засыл нельзя делить между 16-й и 17-й, нужен целиком в одну</td>
-<td>Из 111 команд с крупным засылом на эти волны поделили 6, выиграла одна. Засыл целиком на 16-ю выигрывал 25 игр из 44, целиком на 17-ю 26 из 53</td>
-<td>Похоже на правду, делят редко</td>
-</tr>
-<tr>
-<td>Если пару раз кинуть ранний засыл и не пробить, соперник уходит в ламбер, а кидавший остаётся без инка</td>
-<td>Без засылов на волнах 2 до 5 команды выигрывают 57%, с засылом до 2 000 ламбера 37%, от 2 000 до 5 000 41%, от 5 000 54%</td>
-<td>Похоже на правду: хуже всех выступают мелкие ранние засылы</td>
-</tr>
-</tbody>
-</table></div>
+<div class="tbl chamfer"><table><thead><tr><th>Что говорят</th><th>Что в данных</th><th>Итог</th></tr></thead><tbody><tr><td>Медуза слишком сильна, с ней легко дойти до 5-й волны</td><td>На 4-й и 5-й волнах с медузой текут 14%, без неё 20 и 22%</td><td><span class="verdict v-yes">Правда</span></td></tr><tr><td><span class="nw"><img class="ui" src="../icons/BTNKnight.png" alt="" width="20" height="20">Кони</span> отлично держат 6-ю волну</td><td>С <span class="nw"><img class="ui" src="../icons/BTNKnight.png" alt="" width="20" height="20">конями</span> на 6-й текут 5%, без них 11%</td><td><span class="verdict v-yes">Правда</span></td></tr><tr><td><span class="nw"><img class="ui" src="../icons/BTNKnight.png" alt="" width="20" height="20">Кони</span> с танком впереди часто пускают на 2-й волне</td><td>С <span class="nw"><img class="ui" src="../icons/BTNKnight.png" alt="" width="20" height="20">конями</span> на 2-й текут 8%, без них 11%</td><td><span class="verdict v-no">Не подтверждается</span></td></tr><tr><td><span class="nw"><img class="ui" src="../icons/custom_h11H.png" alt="" width="20" height="20">Осы</span> слабы на 6-й волне</td><td>С <span class="nw"><img class="ui" src="../icons/custom_h11H.png" alt="" width="20" height="20">осами</span> текут 12%, без них 9%</td><td><span class="verdict v-mid">Похоже на правду, разница небольшая</span></td></tr><tr><td><span class="nw"><img class="ui" src="../icons/BTNFacelessOne.png" alt="" width="20" height="20">Допли</span> (войды) очень слабы против 4-й волны</td><td>С <span class="nw"><img class="ui" src="../icons/BTNFacelessOne.png" alt="" width="20" height="20">доплями</span> и без них течёт одинаково, по 18%</td><td><span class="verdict v-no">Не подтверждается</span></td></tr><tr><td>Мирана (потма) рвёт 8-ю волну</td><td>С потмой на 8-й текут 19%, без неё 16%</td><td><span class="verdict v-no">Не подтверждается</span></td></tr><tr><td><span class="nw"><img class="ui" src="../icons/BTNRavenForm.png" alt="" width="20" height="20">Фиолетки</span> и крогаты на 17-й волне бесполезны</td><td>К 17-й волне <span class="nw"><img class="ui" src="../icons/BTNRavenForm.png" alt="" width="20" height="20">фиолеток</span> не держит никто, крогатов один игрок из 168</td><td><span class="verdict v-mid">Похоже на правду: сильные их к этому времени убирают</span></td></tr><tr><td>Без <span class="nw"><img class="ui" src="../icons/BTNGoblinSapper.png" alt="" width="20" height="20">мутов</span> поздние волны не удержать</td><td>На 17-й с <span class="nw"><img class="ui" src="../icons/BTNGoblinSapper.png" alt="" width="20" height="20">мутами</span> текли 17% (18 игроков), без них 30%</td><td><span class="verdict v-mid">Похоже на правду, но игроков с мутами мало</span></td></tr><tr><td>18-ю волну отстоять легче, чем 17-ю, а 19-я тяжелее 18-й</td><td>Из команд, дошедших до волны, проигрывают на 17-й 58%, на 18-й 29%, на 19-й 80%</td><td><span class="verdict v-yes">Правда</span></td></tr><tr><td>Ключевые волны 15-я и 17-я</td><td>На 15-й проигрывают 9% дошедших, на 16-й 29%, на 17-й 58%</td><td><span class="verdict v-mid">Наполовину: ключевые 16-я и 17-я</span></td></tr><tr><td>Чемп на 13-й волне это ошибка</td><td>С чемпом на 13-й текут 30%, без него 18%</td><td><span class="verdict v-yes">Правда</span></td></tr><tr><td>Засыл нельзя делить между 16-й и 17-й, нужен целиком в одну</td><td>Из 111 команд с крупным засылом на эти волны поделили 6, выиграла одна. Засыл целиком на 16-ю выигрывал 25 игр из 44, целиком на 17-ю 26 из 53</td><td><span class="verdict v-mid">Похоже на правду, делят редко</span></td></tr><tr><td>Если пару раз кинуть ранний засыл и не пробить, соперник уходит в ламбер, а кидавший остаётся без инка</td><td>Без засылов на волнах 2 до 5 команды выигрывают 57%, с засылом до 2 000 ламбера 37%, от 2 000 до 5 000 41%, от 5 000 54%</td><td><span class="verdict v-mid">Похоже на правду: хуже всех выступают мелкие ранние засылы</span></td></tr></tbody></table></div>
 <ul>
 <li>Сравнение «с юнитом и без» не доказывает, что юнит сам держит волну: его могут ставить игроки, которые и так играют лучше.</li>
 <li>Юнитом на линии считается семья, на которую приходится от 15% вала игрока (конь вместе с кавалером, осы вместе с апом).</li>
 </ul>
-<h2 id="что-брать-из-ролла">Что брать из ролла</h2>
+</section><section aria-labelledby="что-брать-из-ролла"><h2 id="что-брать-из-ролла">Что брать из ролла</h2>
 <p>Процент показывает, как часто сильные берут юнита, когда он выпал, в его лучшей фазе игры.</p>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Роль</th>
-<th>Брать почти всегда (от 80%)</th>
-<th>Брать часто (65 до 80%)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Стенка</td>
-<td>Крузики 82% (1-я волна)</td>
-<td>Конь 71% (волны 6-10), Komodo 68% (1-я), Стимы 65% (после 10-й)</td>
-</tr>
-<tr>
-<td>Настрел</td>
-<td>Вода 90% и Клетка 84% (1-я волна), Ranger 84% и Осы 83% (волны 6-10)</td>
-<td>Machine Turret 77% и Луны 76% (волны 6-10), Муты 69% (после 10-й), Каты 65% (1-я)</td>
-</tr>
-<tr>
-<td>Аура и поддержка</td>
-<td>Medicine Man 96% (волны 6-10)</td>
-<td>Хил аура 78% и Скелетик 73% (волны 2-5), Вертолёт 70%, Troll Fighter 67%, Disciple 67%, Captain 66% (волны 6-10)</td>
-</tr>
-<tr>
-<td>Дебафер</td>
-<td>ни одного</td>
-<td>ни одного, лучший Мишка 60% (1-я волна)</td>
-</tr>
-</tbody>
-</table></div>
+<div class="tbl chamfer"><table><thead><tr><th>Роль</th><th>Брать почти всегда (от 80%)</th><th>Брать часто (65 до 80%)</th></tr></thead><tbody><tr><td>Стенка</td><td><span class="nw"><img class="ui" src="../icons/BTNBloodElfPeasant.png" alt="" width="20" height="20">Крузики</span> 82% (1-я волна)</td><td><span class="nw"><img class="ui" src="../icons/BTNKnight.png" alt="" width="20" height="20">Конь</span> 71% (волны 6-10), <span class="nw"><img class="ui" src="../icons/BTNSnapDragon.png" alt="" width="20" height="20">Komodo</span> 68% (1-я), <span class="nw"><img class="ui" src="../icons/BTNGoblinSteamroller.png" alt="" width="20" height="20">Стимы</span> 65% (после 10-й)</td></tr><tr><td>Настрел</td><td><span class="nw"><img class="ui" src="../icons/BTNSummonWaterElemental.png" alt="" width="20" height="20">Вода</span> 90% и <span class="nw"><img class="ui" src="../icons/BTNCagedIllidan.png" alt="" width="20" height="20">Клетка</span> 84% (1-я волна), <span class="nw"><img class="ui" src="../icons/BTNArcher.png" alt="" width="20" height="20">Ranger</span> 84% и <span class="nw"><img class="ui" src="../icons/custom_h11H.png" alt="" width="20" height="20">Осы</span> 83% (волны 6-10)</td><td><span class="nw"><img class="ui" src="../icons/BTNTurret.png" alt="" width="20" height="20">Machine Turret</span> 77% и <span class="nw"><img class="ui" src="../icons/BTNHuntress.png" alt="" width="20" height="20">Луны</span> 76% (волны 6-10), <span class="nw"><img class="ui" src="../icons/BTNGoblinSapper.png" alt="" width="20" height="20">Муты</span> 69% (после 10-й), <span class="nw"><img class="ui" src="../icons/BTNMeatWagon.png" alt="" width="20" height="20">Каты</span> 65% (1-я)</td></tr><tr><td>Аура и поддержка</td><td><span class="nw"><img class="ui" src="../icons/BTNWitchDoctor.png" alt="" width="20" height="20">Medicine Man</span> 96% (волны 6-10)</td><td><span class="nw"><img class="ui" src="../icons/BTNOrcWarlockRed.png" alt="" width="20" height="20">Хил аура</span> 78% и <span class="nw"><img class="ui" src="../icons/BTNSkeletonWarrior.png" alt="" width="20" height="20">Скелетик</span> 73% (волны 2-5), <span class="nw"><img class="ui" src="../icons/BTNFlyingMachine.png" alt="" width="20" height="20">Вертолёт</span> 70%, <span class="nw"><img class="ui" src="../icons/BTNForestTroll.png" alt="" width="20" height="20">Troll Fighter</span> 67%, <span class="nw"><img class="ui" src="../icons/BTNBanditMage.png" alt="" width="20" height="20">Disciple</span> 67%, Captain 66% (волны 6-10)</td></tr><tr><td>Дебафер</td><td>ни одного</td><td>ни одного, лучший <span class="nw"><img class="ui" src="../icons/BTNFrostBear.png" alt="" width="20" height="20">Мишка</span> 60% (1-я волна)</td></tr></tbody></table></div>
 <ul>
 <li><strong>Самые стабильные старты</strong> по золоту на волнах 1 до 5: совы и осы. С совами в армии недобор встречается на четверть реже ожидаемого, с клеткой на 16% реже.</li>
 <li><strong>Чего избегать.</strong> Общий поток перебирает Мишку (70% против 44% у сильных на волнах 2 до 5), Китайское медло и Хадеса после первой волны. С Orc Warrior в армии недобор на 19% чаще ожидаемого.</li>
 <li><strong>Чего недобирает общий поток.</strong> Коня (21% против 67%), Medicine Man, Ranger, Луны, Мутов и Стимов.</li>
 <li>Полный тир-лист всех 86 юнитов с иконками и фильтрами по роли и фазе лежит на <a href="../">странице статистики</a>.</li>
 </ul>
-<h2 id="сколько-золота-приходит">Сколько золота приходит</h2>
+</section><section aria-labelledby="сколько-золота-приходит"><h2 id="сколько-золота-приходит">Сколько золота приходит</h2>
 <p>Если убивать всех крипов своей линии, брать и убивать чемпа, за 20 волн приходит 19 656 золота, вместе со стартовыми 750 выходит 20 406. Инк и арена идут сверх этого.</p>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Волна</th>
-<th>Крипов</th>
-<th>За крипа</th>
-<th>С линии</th>
-<th>Бонус за волну</th>
-<th>Чемп</th>
-<th>Итого за волну</th>
-<th>Накоплено со стартом</th>
-<th>Типичный инк за волну</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>90</td>
-<td>5</td>
-<td>450</td>
-<td>11</td>
-<td>15</td>
-<td>476</td>
-<td>1 226</td>
-<td>0</td>
-</tr>
-<tr>
-<td>2</td>
-<td>90</td>
-<td>5</td>
-<td>450</td>
-<td>12</td>
-<td>30</td>
-<td>492</td>
-<td>1 718</td>
-<td>0</td>
-</tr>
-<tr>
-<td>3</td>
-<td>100</td>
-<td>6</td>
-<td>600</td>
-<td>13</td>
-<td>45</td>
-<td>658</td>
-<td>2 376</td>
-<td>10</td>
-</tr>
-<tr>
-<td>4</td>
-<td>140</td>
-<td>5</td>
-<td>700</td>
-<td>14</td>
-<td>60</td>
-<td>774</td>
-<td>3 150</td>
-<td>20</td>
-</tr>
-<tr>
-<td>5</td>
-<td>108</td>
-<td>6</td>
-<td>648</td>
-<td>34</td>
-<td>75</td>
-<td>757</td>
-<td>3 907</td>
-<td>50</td>
-</tr>
-<tr>
-<td>6</td>
-<td>126</td>
-<td>6</td>
-<td>756</td>
-<td>37</td>
-<td>90</td>
-<td>883</td>
-<td>4 790</td>
-<td>120</td>
-</tr>
-<tr>
-<td>7</td>
-<td>112</td>
-<td>8</td>
-<td>896</td>
-<td>39</td>
-<td>105</td>
-<td>1 040</td>
-<td>5 830</td>
-<td>140</td>
-</tr>
-<tr>
-<td>8</td>
-<td>170</td>
-<td>4</td>
-<td>680</td>
-<td>42</td>
-<td>120</td>
-<td>842</td>
-<td>6 672</td>
-<td>180</td>
-</tr>
-<tr>
-<td>9</td>
-<td>120</td>
-<td>8</td>
-<td>960</td>
-<td>45</td>
-<td>135</td>
-<td>1 140</td>
-<td>7 812</td>
-<td>200</td>
-</tr>
-<tr>
-<td>10</td>
-<td>17</td>
-<td>30</td>
-<td>510</td>
-<td>150</td>
-<td>150</td>
-<td>810</td>
-<td>8 622</td>
-<td>360</td>
-</tr>
-<tr>
-<td>11</td>
-<td>100</td>
-<td>6</td>
-<td>600</td>
-<td>55</td>
-<td>165</td>
-<td>820</td>
-<td>9 442</td>
-<td>440</td>
-</tr>
-<tr>
-<td>12</td>
-<td>120</td>
-<td>6</td>
-<td>720</td>
-<td>58</td>
-<td>180</td>
-<td>958</td>
-<td>10 400</td>
-<td>500</td>
-</tr>
-<tr>
-<td>13</td>
-<td>100</td>
-<td>9</td>
-<td>900</td>
-<td>64</td>
-<td>195</td>
-<td>1 159</td>
-<td>11 559</td>
-<td>560</td>
-</tr>
-<tr>
-<td>14</td>
-<td>125</td>
-<td>9</td>
-<td>1 125</td>
-<td>70</td>
-<td>210</td>
-<td>1 405</td>
-<td>12 964</td>
-<td>600</td>
-</tr>
-<tr>
-<td>15</td>
-<td>100</td>
-<td>7</td>
-<td>700</td>
-<td>76</td>
-<td>225</td>
-<td>1 001</td>
-<td>13 965</td>
-<td>720</td>
-</tr>
-<tr>
-<td>16</td>
-<td>160</td>
-<td>5</td>
-<td>800</td>
-<td>84</td>
-<td>240</td>
-<td>1 124</td>
-<td>15 089</td>
-<td>840</td>
-</tr>
-<tr>
-<td>17</td>
-<td>70</td>
-<td>12</td>
-<td>840</td>
-<td>86</td>
-<td>255</td>
-<td>1 181</td>
-<td>16 270</td>
-<td>900</td>
-</tr>
-<tr>
-<td>18</td>
-<td>99</td>
-<td>10</td>
-<td>990</td>
-<td>101</td>
-<td>270</td>
-<td>1 361</td>
-<td>17 631</td>
-<td>1 000</td>
-</tr>
-<tr>
-<td>19</td>
-<td>99</td>
-<td>12</td>
-<td>1 188</td>
-<td>112</td>
-<td>285</td>
-<td>1 585</td>
-<td>19 216</td>
-<td>мало данных</td>
-</tr>
-<tr>
-<td>20</td>
-<td>18</td>
-<td>50</td>
-<td>900</td>
-<td>290</td>
-<td>нельзя взять</td>
-<td>1 190</td>
-<td>20 406</td>
-<td>мало данных</td>
-</tr>
-</tbody>
-</table></div>
+<div class="pc chamfer"><h4>Итого за волну, золото</h4><div class="key"><span><i style="background:#bb8a30"></i>с линии</span><span><i style="background:#4f95dc"></i>бонус за волну</span><span><i style="background:#3fa86a"></i>чемп</span></div><div class="hb w" title="Волна 1: с линии 450  бонус 11  чемп 15  итого 476"><span class="wl"><img src="../new/i/wave01.png" alt="">1</span><span class="stack"><i style="width:28.39%;background:#bb8a30" title="с линии: 450"></i><i style="width:0.69%;background:#4f95dc" title="бонус за волну: 11"></i><i style="width:0.95%;background:#3fa86a" title="чемп: 15"></i></span><b>476</b></div><div class="hb w" title="Волна 2: с линии 450  бонус 12  чемп 30  итого 492"><span class="wl"><img src="../new/i/wave02.png" alt="">2</span><span class="stack"><i style="width:28.39%;background:#bb8a30" title="с линии: 450"></i><i style="width:0.76%;background:#4f95dc" title="бонус за волну: 12"></i><i style="width:1.89%;background:#3fa86a" title="чемп: 30"></i></span><b>492</b></div><div class="hb w" title="Волна 3: с линии 600  бонус 13  чемп 45  итого 658"><span class="wl"><img src="../new/i/wave03.png" alt="">3</span><span class="stack"><i style="width:37.85%;background:#bb8a30" title="с линии: 600"></i><i style="width:0.82%;background:#4f95dc" title="бонус за волну: 13"></i><i style="width:2.84%;background:#3fa86a" title="чемп: 45"></i></span><b>658</b></div><div class="hb w" title="Волна 4: с линии 700  бонус 14  чемп 60  итого 774"><span class="wl"><img src="../new/i/wave04.png" alt="">4</span><span class="stack"><i style="width:44.16%;background:#bb8a30" title="с линии: 700"></i><i style="width:0.88%;background:#4f95dc" title="бонус за волну: 14"></i><i style="width:3.79%;background:#3fa86a" title="чемп: 60"></i></span><b>774</b></div><div class="hb w" title="Волна 5: с линии 648  бонус 34  чемп 75  итого 757"><span class="wl"><img src="../new/i/wave05.png" alt="">5</span><span class="stack"><i style="width:40.88%;background:#bb8a30" title="с линии: 648"></i><i style="width:2.15%;background:#4f95dc" title="бонус за волну: 34"></i><i style="width:4.73%;background:#3fa86a" title="чемп: 75"></i></span><b>757</b></div><div class="hb w" title="Волна 6: с линии 756  бонус 37  чемп 90  итого 883"><span class="wl"><img src="../new/i/wave06.png" alt="">6</span><span class="stack"><i style="width:47.70%;background:#bb8a30" title="с линии: 756"></i><i style="width:2.33%;background:#4f95dc" title="бонус за волну: 37"></i><i style="width:5.68%;background:#3fa86a" title="чемп: 90"></i></span><b>883</b></div><div class="hb w" title="Волна 7: с линии 896  бонус 39  чемп 105  итого 1040"><span class="wl"><img src="../new/i/wave07.png" alt="">7</span><span class="stack"><i style="width:56.53%;background:#bb8a30" title="с линии: 896"></i><i style="width:2.46%;background:#4f95dc" title="бонус за волну: 39"></i><i style="width:6.62%;background:#3fa86a" title="чемп: 105"></i></span><b>1 040</b></div><div class="hb w" title="Волна 8: с линии 680  бонус 42  чемп 120  итого 842"><span class="wl"><img src="../new/i/wave08.png" alt="">8</span><span class="stack"><i style="width:42.90%;background:#bb8a30" title="с линии: 680"></i><i style="width:2.65%;background:#4f95dc" title="бонус за волну: 42"></i><i style="width:7.57%;background:#3fa86a" title="чемп: 120"></i></span><b>842</b></div><div class="hb w" title="Волна 9: с линии 960  бонус 45  чемп 135  итого 1140"><span class="wl"><img src="../new/i/wave09.png" alt="">9</span><span class="stack"><i style="width:60.57%;background:#bb8a30" title="с линии: 960"></i><i style="width:2.84%;background:#4f95dc" title="бонус за волну: 45"></i><i style="width:8.52%;background:#3fa86a" title="чемп: 135"></i></span><b>1 140</b></div><div class="hb w" title="Волна 10: с линии 510  бонус 150  чемп 150  итого 810"><span class="wl"><img src="../new/i/wave10.png" alt="">10</span><span class="stack"><i style="width:32.18%;background:#bb8a30" title="с линии: 510"></i><i style="width:9.46%;background:#4f95dc" title="бонус за волну: 150"></i><i style="width:9.46%;background:#3fa86a" title="чемп: 150"></i></span><b>810</b></div><div class="hb w" title="Волна 11: с линии 600  бонус 55  чемп 165  итого 820"><span class="wl"><img src="../new/i/wave11.png" alt="">11</span><span class="stack"><i style="width:37.85%;background:#bb8a30" title="с линии: 600"></i><i style="width:3.47%;background:#4f95dc" title="бонус за волну: 55"></i><i style="width:10.41%;background:#3fa86a" title="чемп: 165"></i></span><b>820</b></div><div class="hb w" title="Волна 12: с линии 720  бонус 58  чемп 180  итого 958"><span class="wl"><img src="../new/i/wave12.png" alt="">12</span><span class="stack"><i style="width:45.43%;background:#bb8a30" title="с линии: 720"></i><i style="width:3.66%;background:#4f95dc" title="бонус за волну: 58"></i><i style="width:11.36%;background:#3fa86a" title="чемп: 180"></i></span><b>958</b></div><div class="hb w" title="Волна 13: с линии 900  бонус 64  чемп 195  итого 1159"><span class="wl"><img src="../new/i/wave13.png" alt="">13</span><span class="stack"><i style="width:56.78%;background:#bb8a30" title="с линии: 900"></i><i style="width:4.04%;background:#4f95dc" title="бонус за волну: 64"></i><i style="width:12.30%;background:#3fa86a" title="чемп: 195"></i></span><b>1 159</b></div><div class="hb w" title="Волна 14: с линии 1125  бонус 70  чемп 210  итого 1405"><span class="wl"><img src="../new/i/wave14.png" alt="">14</span><span class="stack"><i style="width:70.98%;background:#bb8a30" title="с линии: 1125"></i><i style="width:4.42%;background:#4f95dc" title="бонус за волну: 70"></i><i style="width:13.25%;background:#3fa86a" title="чемп: 210"></i></span><b>1 405</b></div><div class="hb w" title="Волна 15: с линии 700  бонус 76  чемп 225  итого 1001"><span class="wl"><img src="../new/i/wave15.png" alt="">15</span><span class="stack"><i style="width:44.16%;background:#bb8a30" title="с линии: 700"></i><i style="width:4.79%;background:#4f95dc" title="бонус за волну: 76"></i><i style="width:14.20%;background:#3fa86a" title="чемп: 225"></i></span><b>1 001</b></div><div class="hb w" title="Волна 16: с линии 800  бонус 84  чемп 240  итого 1124"><span class="wl"><img src="../new/i/wave16.png" alt="">16</span><span class="stack"><i style="width:50.47%;background:#bb8a30" title="с линии: 800"></i><i style="width:5.30%;background:#4f95dc" title="бонус за волну: 84"></i><i style="width:15.14%;background:#3fa86a" title="чемп: 240"></i></span><b>1 124</b></div><div class="hb w" title="Волна 17: с линии 840  бонус 86  чемп 255  итого 1181"><span class="wl"><img src="../new/i/wave17.png" alt="">17</span><span class="stack"><i style="width:53.00%;background:#bb8a30" title="с линии: 840"></i><i style="width:5.43%;background:#4f95dc" title="бонус за волну: 86"></i><i style="width:16.09%;background:#3fa86a" title="чемп: 255"></i></span><b>1 181</b></div><div class="hb w" title="Волна 18: с линии 990  бонус 101  чемп 270  итого 1361"><span class="wl"><img src="../new/i/wave18.png" alt="">18</span><span class="stack"><i style="width:62.46%;background:#bb8a30" title="с линии: 990"></i><i style="width:6.37%;background:#4f95dc" title="бонус за волну: 101"></i><i style="width:17.03%;background:#3fa86a" title="чемп: 270"></i></span><b>1 361</b></div><div class="hb w" title="Волна 19: с линии 1188  бонус 112  чемп 285  итого 1585"><span class="wl"><img src="../new/i/wave19.png" alt="">19</span><span class="stack"><i style="width:74.95%;background:#bb8a30" title="с линии: 1188"></i><i style="width:7.07%;background:#4f95dc" title="бонус за волну: 112"></i><i style="width:17.98%;background:#3fa86a" title="чемп: 285"></i></span><b>1 585</b></div><div class="hb w" title="Волна 20: с линии 900  бонус 290  чемп 0  итого 1190"><span class="wl"><img src="../new/i/wave20.png" alt="">20</span><span class="stack"><i style="width:56.78%;background:#bb8a30" title="с линии: 900"></i><i style="width:18.30%;background:#4f95dc" title="бонус за волну: 290"></i></span><b>1 190</b></div><p class="note">На 20-й волне чемпа взять нельзя.</p></div><details class="raw"><summary>Таблица</summary><div class="tbl chamfer"><table><thead><tr><th>Волна</th><th>Крипов</th><th>За крипа</th><th>С линии</th><th>Бонус за волну</th><th>Чемп</th><th>Итого за волну</th><th>Накоплено со стартом</th><th>Типичный инк за волну</th></tr></thead><tbody><tr><td><span class="nw"><img class="wi" src="../new/i/wave01.png" alt="" width="26" height="26">1</span></td><td>90</td><td>5</td><td>450</td><td>11</td><td>15</td><td><span class="verdict v-mid">476</span></td><td>1 226</td><td>0</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave02.png" alt="" width="26" height="26">2</span></td><td>90</td><td>5</td><td>450</td><td>12</td><td>30</td><td><span class="verdict v-mid">492</span></td><td>1 718</td><td>0</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave03.png" alt="" width="26" height="26">3</span></td><td>100</td><td>6</td><td>600</td><td>13</td><td>45</td><td><span class="verdict v-mid">658</span></td><td>2 376</td><td>10</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave04.png" alt="" width="26" height="26">4</span></td><td>140</td><td>5</td><td>700</td><td>14</td><td>60</td><td><span class="verdict v-mid">774</span></td><td>3 150</td><td>20</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave05.png" alt="" width="26" height="26">5</span></td><td>108</td><td>6</td><td>648</td><td>34</td><td>75</td><td><span class="verdict v-mid">757</span></td><td>3 907</td><td>50</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave06.png" alt="" width="26" height="26">6</span></td><td>126</td><td>6</td><td>756</td><td>37</td><td>90</td><td><span class="verdict v-mid">883</span></td><td>4 790</td><td>120</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave07.png" alt="" width="26" height="26">7</span></td><td>112</td><td>8</td><td>896</td><td>39</td><td>105</td><td><span class="verdict v-mid">1 040</span></td><td>5 830</td><td>140</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave08.png" alt="" width="26" height="26">8</span></td><td>170</td><td>4</td><td>680</td><td>42</td><td>120</td><td><span class="verdict v-mid">842</span></td><td>6 672</td><td>180</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave09.png" alt="" width="26" height="26">9</span></td><td>120</td><td>8</td><td>960</td><td>45</td><td>135</td><td><span class="verdict v-mid">1 140</span></td><td>7 812</td><td>200</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave10.png" alt="" width="26" height="26">10</span></td><td>17</td><td>30</td><td>510</td><td>150</td><td>150</td><td><span class="verdict v-mid">810</span></td><td>8 622</td><td>360</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave11.png" alt="" width="26" height="26">11</span></td><td>100</td><td>6</td><td>600</td><td>55</td><td>165</td><td><span class="verdict v-mid">820</span></td><td>9 442</td><td>440</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave12.png" alt="" width="26" height="26">12</span></td><td>120</td><td>6</td><td>720</td><td>58</td><td>180</td><td><span class="verdict v-mid">958</span></td><td>10 400</td><td>500</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave13.png" alt="" width="26" height="26">13</span></td><td>100</td><td>9</td><td>900</td><td>64</td><td>195</td><td><span class="verdict v-mid">1 159</span></td><td>11 559</td><td>560</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave14.png" alt="" width="26" height="26">14</span></td><td>125</td><td>9</td><td>1 125</td><td>70</td><td>210</td><td><span class="verdict v-mid">1 405</span></td><td>12 964</td><td>600</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave15.png" alt="" width="26" height="26">15</span></td><td>100</td><td>7</td><td>700</td><td>76</td><td>225</td><td><span class="verdict v-mid">1 001</span></td><td>13 965</td><td>720</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave16.png" alt="" width="26" height="26">16</span></td><td>160</td><td>5</td><td>800</td><td>84</td><td>240</td><td><span class="verdict v-mid">1 124</span></td><td>15 089</td><td>840</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave17.png" alt="" width="26" height="26">17</span></td><td>70</td><td>12</td><td>840</td><td>86</td><td>255</td><td><span class="verdict v-mid">1 181</span></td><td>16 270</td><td>900</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave18.png" alt="" width="26" height="26">18</span></td><td>99</td><td>10</td><td>990</td><td>101</td><td>270</td><td><span class="verdict v-mid">1 361</span></td><td>17 631</td><td>1 000</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave19.png" alt="" width="26" height="26">19</span></td><td>99</td><td>12</td><td>1 188</td><td>112</td><td>285</td><td><span class="verdict v-mid">1 585</span></td><td>19 216</td><td>мало данных</td></tr><tr><td><span class="nw"><img class="wi" src="../new/i/wave20.png" alt="" width="26" height="26">20</span></td><td>18</td><td>50</td><td>900</td><td>290</td><td>нельзя взять</td><td><span class="verdict v-mid">1 190</span></td><td>20 406</td><td>мало данных</td></tr></tbody></table></div></details>
 <ul>
 <li>Всего за 20 волн: с линии 15 413, бонусы за волны 1 393, чемпы 2 850.</li>
 <li>Золото за крипа получает тот, чей юнит его убил. Протёкших крипов добивают союзники или король, и золото уходит им. Золото за убитых королём делится поровну на команду.</li>
@@ -1109,9 +294,12 @@ tr:last-child td{border-bottom:0}
 <li>Арена после 10-й волны: победителям по 500 золота каждому, при ничьей по 150.</li>
 <li>Типичный инк это середина по сильным игрокам, оценка с точностью около 10%. Золото за убитых наёмников соперника в таблицу не входит.</li>
 </ul>
+</section>
+</div>
+<footer>
 <p>Есть предложения, как улучшить гайд? Пишите в Telegram: <a href="https://t.me/rarealmatysnowflake">@rarealmatysnowflake</a>.</p>
 <p>Иконки юнитов взяты из Warcraft III и принадлежат Blizzard Entertainment.</p>
-</article>
+</footer>
 </main>
 </body>
 </html>

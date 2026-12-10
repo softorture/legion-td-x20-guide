@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Render the markdown guides into site pages (docs/<page>/index.html) and keep one navigation row on every page.
-python tools/build_pages.py   (run from the repo root, needs: pip install markdown)"""
-import re, shutil, html
+"""Render the markdown guides into site pages (docs/<page>/index.html) in the night map design and keep one navigation row on every page.
+python tools/build_pages.py   (run from the repo root, needs: pip install markdown)
+
+The cheatsheet page takes the interactive part (wave rail, wave card, starts, chart under sends) from docs/new/index.html
+and puts README.md below it. Rebuild docs/new first when its data changes."""
+import re, shutil, html, sys
 from pathlib import Path
 import markdown, markdown.extensions.toc
 
@@ -18,6 +21,7 @@ PAGES = [  # key, title in the nav, folder under docs ('' = site root), markdown
 LINKS = {"README.md": "cheatsheet/", "reference.md": "guide/", "research.md": "research/", "tournament.md": "tournament/",
          "https://softorture.github.io/legion-td-x20-guide/builds/": "builds/",
          "https://softorture.github.io/legion-td-x20-guide/": "", "assets/": "assets/"}
+# kept for the stats page and the builds viewer, which carry their own light styles
 NAV_CSS = """.sitenav{display:flex;flex-wrap:wrap;gap:8px}
 .sitenav a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:500}
 .sitenav a:hover{border-color:var(--accent)}
@@ -25,15 +29,121 @@ NAV_CSS = """.sitenav{display:flex;flex-wrap:wrap;gap:8px}
 .sitenav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
 """
 
+# chart colours, checked with the dataviz validator against the panel #1c2a44 (dark mode): gold and blue are the two series
+# (high games, general stream), green the third stacked part; red is the leak colour
+C_GOLD, C_BLUE, C_GREEN, C_RED = "#bb8a30", "#4f95dc", "#3fa86a", "#e0594d"
 
-def nav(cur, depth):
-    up = "../" * depth
-    out = '<nav class="sitenav" aria-label="Разделы гайда">'
-    for key, title, folder, _ in PAGES:
-        href = up + (folder + "/" if folder else "") or "./"
-        out += f'<a href="{href}"' + (' aria-current="page"' if key == cur else "") + f">{title}</a>"
-    return out + "</nav>"
+NIGHT_CSS = """:root{
+  --night:#152036; --panel:#1c2a44; --raised:#23365a; --line:#33476b;
+  --gold:#d7ab55; --gold-dim:#8c7342; --text:#ece4d2; --text-2:#a7b1c3;
+  --red:#e0594d; --green:#4fb575; --ice:#8fbbe3;
+  --display:"Philosopher","Golos Text",serif; --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --cut:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--night);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;
+  background-image:linear-gradient(rgba(143,187,227,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(143,187,227,.045) 1px,transparent 1px);
+  background-size:32px 32px}
+main{max-width:1080px;margin:0 auto;padding:22px 18px 64px;display:flex;flex-direction:column;gap:30px}
+a{color:var(--gold)}
+.chamfer{clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
+.sitenav{display:flex;flex-wrap:wrap;gap:8px}
+.sitenav a{--cut:7px;display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;background:var(--panel);color:var(--text);text-decoration:none;font-weight:500;
+  clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut));
+  box-shadow:inset 0 0 0 1px var(--gold-dim)}
+.sitenav a:hover{box-shadow:inset 0 0 0 1px var(--gold)}
+.sitenav a[aria-current="page"]{background:var(--gold);color:#1a1408;box-shadow:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+footer{color:var(--text-2);font-size:14px;display:flex;flex-direction:column;gap:6px}
+footer p{margin:0}
+@media (max-width:820px){
+  .sitenav{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none}
+  .sitenav a{flex:none}
+}
+"""
 
+# everything inside the markdown part lives under .prose, so the cheatsheet can carry it next to the concept styles
+PROSE_CSS = """.prose{display:flex;flex-direction:column;gap:34px}
+.prose .hero{display:flex;flex-direction:column;gap:10px}
+.prose h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0;max-width:30ch;text-wrap:balance}
+.prose .hero p{color:var(--text-2);font-size:17px;max-width:66ch;margin:0}
+.prose .toc{display:flex;flex-wrap:wrap;gap:6px}
+.prose .toc a{--cut:6px;font-size:14px;padding:4px 12px;background:var(--panel);color:var(--text-2);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line);
+  clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
+.prose .toc a:hover{color:var(--text);box-shadow:inset 0 0 0 1px var(--gold-dim)}
+.prose section{display:flex;flex-direction:column;gap:0;scroll-margin-top:16px}
+.prose h2{font-family:var(--display);font-weight:700;font-size:27px;line-height:1.2;margin:0 0 12px;text-wrap:balance;display:flex;align-items:center;gap:12px}
+.prose h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold-dim),transparent)}
+.prose h3{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.25;margin:22px 0 8px;color:var(--text)}
+.prose p,.prose li{max-width:74ch}
+.prose p{margin:0 0 12px}
+.prose ul,.prose ol{margin:0 0 14px;padding-left:22px}
+.prose li{margin:5px 0}
+.prose li::marker{color:var(--gold-dim)}
+.prose strong{font-weight:600;color:#f6efdf}
+.prose code{font-size:.92em;background:var(--raised);padding:1px 5px;border-radius:3px}
+.prose blockquote{margin:0 0 12px;padding:4px 14px;border-left:3px solid var(--gold);color:var(--text-2)}
+.prose .tbl{--cut:9px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);margin:4px 0 16px;overflow-x:auto}
+.prose table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+.prose th,.prose td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.prose th{font-weight:600;color:var(--text-2);background:var(--raised);font-size:13.5px}
+.prose tr:last-child td{border-bottom:0}
+.prose td img.ui{display:inline-block;width:20px;height:20px;border-radius:2px;vertical-align:-5px;margin-right:5px;box-shadow:0 0 0 1px var(--gold-dim)}
+.prose td img.um{box-shadow:0 0 0 1px var(--red)}
+.prose td img.wi{display:inline-block;width:26px;height:26px;border-radius:2px;vertical-align:-8px;margin-right:8px;box-shadow:0 0 0 1px var(--gold-dim)}
+.prose .eco{display:inline-flex;align-items:center;gap:4px;margin-right:8px;white-space:nowrap}
+.prose .eco img{width:18px;height:18px;border-radius:2px}
+.prose .db{display:block;height:5px;margin-top:5px;background:rgba(255,255,255,.06);border-radius:0 3px 3px 0;min-width:40px;max-width:180px}
+.prose .db i{display:block;height:100%;border-radius:0 3px 3px 0}
+.prose .verdict{display:inline-block;font-size:13px;padding:1px 8px;border-radius:3px}
+.prose .nw{white-space:nowrap}
+.prose img.ei{display:inline-block;width:16px;height:16px;border-radius:2px;vertical-align:-3px;margin:0 2px}
+.prose .v-yes{background:rgba(79,181,117,.18);color:#bfe6cc}
+.prose .v-no{background:rgba(224,89,77,.18);color:#f3b9b2}
+.prose .v-mid{background:rgba(215,171,85,.16);color:#ecd29b}
+.prose details.raw{margin:-6px 0 16px}
+.prose details.raw summary{cursor:pointer;color:var(--text-2);font-size:14px;width:max-content}
+.prose details.raw[open] summary{margin-bottom:8px}
+.prose img{max-width:100%;height:auto}
+/* charts */
+.prose .pc{--cut:9px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);padding:16px 18px 14px;margin:4px 0 14px;display:flex;flex-direction:column;gap:10px}
+.prose .pc h4{margin:0;font-size:14px;font-weight:600;color:var(--text-2)}
+.prose .pc .key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--text-2)}
+.prose .pc .key span{display:inline-flex;align-items:center;gap:6px}
+.prose .pc .key i{display:inline-block;width:12px;height:12px;border-radius:2px}
+.prose .pc .key i.tick{width:3px;height:14px;border-radius:1px}
+.prose .pc .note{font-size:13px;color:var(--text-2);margin:0}
+.pc .hb{display:grid;grid-template-columns:minmax(120px,170px) 1fr 70px;gap:10px;align-items:center}
+.pc .hb .t{height:20px;background:rgba(255,255,255,.05);border-radius:0 4px 4px 0;position:relative}
+.pc .hb .t i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0}
+.pc .hb b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.pc .hb small{color:var(--text-2);font-weight:400}
+.pc .hb.thin{opacity:.6}
+.pc .hb.w{grid-template-columns:64px 1fr 70px}
+.pc .wl{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.pc .wl img{width:24px;height:24px;border-radius:2px;box-shadow:0 0 0 1px var(--gold-dim)}
+.pc .stack{display:flex;height:18px;gap:2px}
+.pc .stack i{display:block;height:100%}
+.pc .stack i:last-child{border-radius:0 4px 4px 0}
+.pc .iqr{position:absolute;top:50%;height:10px;margin-top:-5px;background:linear-gradient(var(--text),var(--text)) center/100% 2px no-repeat;border-left:2px solid var(--text);border-right:2px solid var(--text);box-sizing:border-box}
+.pc .tk{position:absolute;top:-3px;bottom:-3px;width:3px;border-radius:1px}
+.pc .cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(26px,1fr);gap:6px;align-items:end;overflow-x:auto;padding-bottom:2px}
+.pc .col{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:26px}
+.pc .col .bx{height:130px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}
+.pc .col .bx i{display:block;width:min(14px,40%);border-radius:3px 3px 0 0}
+.pc .col .bw{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;width:100%}
+.pc .col .bw i{width:14px;flex:none}
+.pc .col .bx i.na{background:repeating-linear-gradient(135deg,var(--line) 0 3px,transparent 3px 6px);height:100%;opacity:.55}
+.pc .col b{font-size:11.5px;font-weight:600;color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pc .col img{width:24px;height:24px;border-radius:2px;box-shadow:0 0 0 1px var(--gold-dim)}
+.pc .col span{font-size:12px;color:var(--text-2)}
+@media (max-width:700px){
+  .pc .hb{grid-template-columns:96px 1fr 58px;gap:8px}
+  .prose th,.prose td{padding:7px 9px}
+  .prose h2{font-size:23px}
+}
+"""
 
 PAGE = """<!DOCTYPE html>
 <html lang="ru">
@@ -42,51 +152,312 @@ PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* layout: reading page. navigation row, then the guide text in one column of comfortable width */
-:root{{--bg:#f4f3ef;--surface:#fff;--ink:#1b1d1f;--ink-2:#5f6468;--line:#dedcd5;--accent:#257de0;--accent-soft:#dbe9fa;
-  --font-display:"Unbounded","Golos Text",system-ui,sans-serif;--font-body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif}}
-@media (prefers-color-scheme: dark){{:root{{color-scheme:dark;--bg:#15171a;--surface:#1e2125;--ink:#eceae4;--ink-2:#a0a4a8;--line:#33373c;--accent:#338ced;--accent-soft:#1d3552}}}}
-*{{box-sizing:border-box}}
-html,body{{margin:0}}
-body{{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6}}
-main{{max-width:860px;margin:0 auto;padding:28px 16px 64px;display:flex;flex-direction:column;gap:24px}}
-article{{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px 28px}}
-article h1{{font-family:var(--font-display);font-weight:600;font-size:26px;line-height:1.25;margin:0 0 12px;text-wrap:balance}}
-article h2{{font-family:var(--font-display);font-weight:500;font-size:19px;line-height:1.3;margin:32px 0 10px;text-wrap:balance}}
-article h3{{font-size:16px;font-weight:600;margin:22px 0 8px}}
-article p,article li{{max-width:72ch}}
-article p{{margin:0 0 12px}}
-article ul,article ol{{margin:0 0 12px;padding-left:22px}}
-article li{{margin:4px 0}}
-article a{{color:var(--accent)}}
-article strong{{font-weight:600}}
-article code{{font-size:.92em;background:var(--accent-soft);padding:1px 5px;border-radius:4px}}
-article img{{max-width:100%;height:auto;background:#fff;border-radius:8px;border:1px solid var(--line)}}
-article blockquote{{margin:0 0 12px;padding:4px 14px;border-left:3px solid var(--accent);color:var(--ink-2)}}
-.tbl{{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:8px}}
-table{{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}}
-th,td{{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}}
-th{{font-weight:600;background:var(--bg)}}
-tr:last-child td{{border-bottom:0}}
-.toc{{font-size:14px;color:var(--ink-2)}}
-.toc a{{color:inherit}}
-{nav_css}
-@media (max-width:600px){{article{{padding:18px 16px}} article h1{{font-size:21px}}}}
+/* Night map, reading pages: nav pills, a quiet hero, sections under gold rules; tables and charts sit on chamfered panels. */
+{night_css}{prose_css}
 </style>
 </head>
 <body>
 <main>
 {nav}
-{toc}
-<article>
+<div class="prose">
 {body}
-</article>
+</div>
+<footer>
+{footer}
+</footer>
 </main>
 </body>
 </html>
 """
+
+TELEGRAM = 'Есть предложения, как улучшить гайд? Пишите в Telegram: <a href="https://t.me/rarealmatysnowflake">@rarealmatysnowflake</a>.'
+
+# ---------- icons ----------
+UNIT_ICON = {
+    "Aqua Spirit": "BTNSummonWaterElemental.png", "Oceanus": "BTNSeaElemental.png", "Prisoner": "BTNCagedIllidan.png", "Maverick": "BTNDragonHawk.png",
+    "Novice": "BTNBloodElfPeasant.png", "Crusader": "BTNstromgardefootman.png", "Mr_Dick": "custom_h11H.png", "Komodo": "BTNSnapDragon.png",
+    "Trident": "BTNNagaMyrmidon.png", "Meat Wagon": "BTNMeatWagon.png", "War Machine": "BTNInfernalCannon.png", "Nightmare": "BTNFacelessOne.png",
+    "Doppelganger": "BTNDoppelganger.png", "Infantry": "BTNRifleman.png", "Pyro": "BTNChaosSpaceOrc.png", "Lord of Death": "BTNEredarWarlockPurple.png",
+    "Watcher": "BTNScout.png", "Violet": "BTNRavenForm.png", "Knight": "BTNKnight.png", "Cavalier": "BTNBanditLord.png", "Orc Warrior": "BTNGrunt.png",
+    "Polar Bear": "BTNFrostBear.png", "Sentry": "BTNHuntress.png", "Machine Turret": "BTNTurret.png", "Goblin Scientist": "BTNGoblinSapper.png",
+    "Steamroller": "BTNGoblinSteamroller.png", "Tempest": "BTNGoblinZeppelin.png", "Leviathan": "BTNUndeadAirBarge.png", "Phantom": "BTNVoidWalker.png",
+    "Ent": "BTNEnt.png", "Archer": "BTNHighElvenArcher.png", "Tribesman": "BTNHeadhunter.png", "Flying Machine": "BTNFlyingMachine.png",
+    "Young Witch Doctor": "BTNOrcWarlockRed.png", "Overseer": "BTNObsidianStatue.png", "Tree of Travel": "BTNAncientOfLore.png",
+    "Bone Warrior": "BTNSkeletonWarrior.png", "Sprite": "BTNFaerieDragon.png", "Thunderbird": "BTNChimaera.png", "Cyborg": "BTNArmorGolem.png",
+    "Medicine Man": "BTNWitchDoctor.png", "Ranger": "BTNArcher.png", "Troll Fighter": "BTNForestTroll.png", "Disciple": "BTNBanditMage.png",
+    "Captain": "BTNSpellBreaker.png", "Dragon Hawk": "BTNGryphonAviary.png", "Bottom Feeder": "BTNLobstrokkRed.png", "Peasant": "BTNPeasant.png",
+    "Acolyte": "BTNAcolyte.png", "Gateguard": "BTNFelGuard.png", "Spawn of Dragon": "BTNBlueDragonSpawn.png", "Orc Warchief": "BTNChaosWarlord.png",
+}
+NICK = {  # spoken names, in the forms the guide uses, -> unit
+    "вода": "Aqua Spirit", "воду": "Aqua Spirit", "водой": "Aqua Spirit", "ап вода": "Oceanus",
+    "клетка": "Prisoner", "клетку": "Prisoner", "клеткой": "Prisoner", "клетки": "Prisoner", "маврик": "Maverick",
+    "крузики": "Novice", "крузиков": "Novice", "крузиками": "Novice", "ап крузики": "Crusader",
+    "осы": "Mr_Dick", "ос": "Mr_Dick", "осами": "Mr_Dick", "ап осы": "Mr_Dick",
+    "komodo": "Komodo", "селёдка": "Trident",
+    "каты": "Meat Wagon", "катов": "Meat Wagon", "ап каты": "War Machine", "ап катов": "War Machine",
+    "допли": "Nightmare", "доплями": "Nightmare", "доплей": "Nightmare",
+    "снайперы": "Infantry", "снайперов": "Infantry", "пирики": "Pyro", "пириков": "Pyro",
+    "хадес": "Lord of Death", "хадеса": "Lord of Death",
+    "совы": "Watcher", "совами": "Watcher", "фиолетки": "Violet", "фиолеток": "Violet", "фиолетка": "Violet",
+    "кони": "Knight", "конь": "Knight", "коня": "Knight", "конями": "Knight", "коней": "Knight",
+    "орки": "Orc Warrior", "мишка": "Polar Bear", "мишку": "Polar Bear", "мишки": "Polar Bear",
+    "луны": "Sentry", "лунами": "Sentry", "турели": "Machine Turret", "турелями": "Machine Turret",
+    "муты": "Goblin Scientist", "мутов": "Goblin Scientist", "мутами": "Goblin Scientist", "стимы": "Steamroller", "стимов": "Steamroller",
+    "дирики": "Tempest", "фанты": "Phantom", "дубы": "Ent", "арчи": "Archer", "хусики": "Tribesman", "вертолёт": "Flying Machine",
+    "хил аура": "Young Witch Doctor", "лайфстил аура": "Overseer", "китайское медло": "Tree of Travel",
+    "ап конь": "Cavalier", "ап стимы": "-", "ап мишки": "-", "ап фанты": "-", "ап дирики": "Leviathan",
+    "скелетик": "Bone Warrior", "скелетики": "Bone Warrior", "тандыр": "Thunderbird", "крог": "Cyborg",
+}
+MERC = {  # send units, used only in columns about what is sent
+    "колесницы": "chariot", "колесницами": "chariot", "commander": "commander", "виверны": "wyvern", "виверн": "wyvern",
+    "драконы за 100": "whelp", "дракончики": "whelp", "варлок": "warlock", "варлоки": "warlock", "каты": "ballista",
+    "катапульты": "ballista", "корабли": "orcishdestroyership", "бегемот": "behemoth", "бегемоты": "behemoth", "бегемотов": "behemoth",
+    "демон": "demon", "демона": "demon", "кракен": "kraken", "кракенов": "kraken", "кряк": "kraken", "шаманов": "shaman",
+    "орки": "warrior", "орков": "warrior", "лучники": "bowman", "hermit": "hermit",
+}
+WORD = "A-Za-zА-Яа-яЁё_"
+
+
+def _alt(keys):
+    return re.compile("(?<![" + WORD + "])(" + "|".join(re.escape(k) for k in sorted(keys, key=len, reverse=True)) + ")(?![" + WORD + "])", re.I)
+
+
+RX_NICK = _alt(list(NICK) + [k for k in UNIT_ICON if k != "Captain"])
+RX_MERC = _alt(MERC)
+
+
+def text_sub(h, rx, fn):
+    """apply a regex substitution only to text outside tags"""
+    return re.sub(r"(<[^>]+>)|([^<]+)", lambda m: m.group(1) or rx.sub(fn, m.group(2)), h)
+
+
+def unit_icons(cell, up, merc):
+    seen = set()
+
+    def fn(m):
+        w = m.group(1); k = w.lower()
+        if merc:
+            f = MERC.get(k)
+            if not f or f in seen: return w
+            seen.add(f)
+            return f'<span class="nw"><img class="ui um" src="{up}new/i/merc_{f}.png" alt="" width="20" height="20">{w}</span>'
+        u = NICK.get(k) or next((n for n in UNIT_ICON if n.lower() == k), None)
+        f = UNIT_ICON.get(u)
+        if not f or f in seen: return w
+        seen.add(f)
+        return f'<span class="nw"><img class="ui" src="{up}icons/{f}" alt="" width="20" height="20">{w}</span>'
+    return text_sub(cell, RX_MERC if merc else RX_NICK, fn)
+
+
+def eco_icons(up, wisp=None, lum=None):
+    out = ""
+    if wisp is not None: out += f'<span class="eco"><img src="{up}new/i/wisp.png" alt="виспы">{wisp}</span>'
+    if lum is not None: out += f'<span class="eco"><img src="{up}new/i/lumberup.png" alt="апы ламбера">{lum}</span>'
+    return out
+
+
+# ---------- table helpers ----------
+def strip(h): return html.unescape(re.sub("<[^>]+>", "", h)).strip()
+
+
+def parse_table(t):
+    head = [strip(x) for x in re.findall(r"<th[^>]*>(.*?)</th>", t, re.S)]
+    rows = [re.findall(r"<td[^>]*>(.*?)</td>", r, re.S) for r in re.findall(r"<tr>(.*?)</tr>", t, re.S)]
+    return head, [r for r in rows if r]
+
+
+def build_table(head, rows, aligns=None):
+    h = "<table><thead><tr>" + "".join(f"<th>{c}</th>" for c in head) + "</tr></thead><tbody>"
+    for r in rows: h += "<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>"
+    return '<div class="tbl chamfer">' + h + "</tbody></table></div>"
+
+
+def num(s):
+    m = re.search(r"\d[\d  ]*", s)
+    return int(re.sub(r"\D", "", m.group(0))) if m else None
+
+
+def share(s):
+    """'38% (134 из 350)' -> .38, '5 из 26' -> 5/26, else None"""
+    s = strip(s)
+    m = re.match(r"^\D{0,3}?(\d+)%", s)
+    if m: return int(m.group(1)) / 100
+    m = re.match(r"^(\d+) из (\d+)", s)
+    if m and int(m.group(2)): return int(m.group(1)) / int(m.group(2))
+    return None
+
+
+WAVE_HEAD = ("Волна", "Волны", "К началу волны", "На волне", "На волну", "К концу волны")
+
+
+def wave_icon(cell, up):
+    n = num(strip(cell)) if re.match(r"^\s*\d", strip(cell)) else None
+    if not n or not 1 <= n <= 20: return cell
+    return f'<span class="nw"><img class="wi" src="{up}new/i/wave{n:02d}.png" alt="" width="26" height="26">{cell}</span>'
+
+
+def bar_colour(hd):
+    h = hd.lower()
+    if "общий поток" in h or "пабы" in h: return C_BLUE
+    if "берут" in h or "чемп" in h or "доля" in h or "побед" in h: return C_GOLD
+    return C_RED
+
+
+def enhance_table(t, up):
+    head, rows = parse_table(t)
+    if not head: return t
+    merc_cols = {i for i, hd in enumerate(head) if "шлют" in hd.lower() or "слать" in hd.lower()}
+    # data bars for share columns
+    bars = {}
+    for i, hd in enumerate(head):
+        if i == 0: continue
+        vals = [share(r[i]) for r in rows if i < len(r)]
+        got = [v for v in vals if v is not None]
+        if len(got) >= max(3, 0.6 * len(rows)): bars[i] = max(got) or 1
+    top = max(bars.values()) if bars else 1
+    for r in rows:
+        for i, c in enumerate(r):
+            hd = head[i] if i < len(head) else ""
+            if i == 0 and hd in WAVE_HEAD:
+                c = wave_icon(c, up)
+            m = re.fullmatch(r"\s*(\d+)/(\d+)\s*", strip(c))
+            if m and "висп" in hd.lower():
+                c = eco_icons(up, m.group(1), m.group(2))
+            elif re.fullmatch(r"\s*\d+\s*", strip(c)) and re.match(r"^Висп", hd):
+                c = eco_icons(up, wisp=strip(c))
+            elif re.fullmatch(r"\s*\d+\s*", strip(c)) and re.match(r"^Ап(ы|ов) ламб", hd):
+                c = eco_icons(up, lum=strip(c))
+            elif not hd.startswith("Итог"):
+                c = unit_icons(c, up, i in merc_cols)
+            if hd == "Итог" or hd.startswith("Итог"):
+                s = strip(c).lower()
+                cls = "v-no" if s.startswith("не ") else ("v-yes" if s.startswith("правда") else "v-mid")
+                c = f'<span class="verdict {cls}">{c}</span>'
+            if i in bars:
+                v = share(r[i])
+                if v is not None:
+                    c += f'<span class="db" aria-hidden="true"><i style="width:{min(1, v) * 100:.1f}%;background:{bar_colour(hd)}"></i></span>'
+            r[i] = c
+    return build_table(head, rows)
+
+
+# ---------- charts built from tables already in the markdown ----------
+def esc(s): return html.escape(str(s), quote=True)
+
+
+def pct(v): return f"{round(v * 100)}%"
+
+
+def chart_champion(up):
+    vals = [75, 75, 70, 63, 61, 42, 15, 57, 53, 21, 77, 74, 37, 61]  # same numbers as assets/champion.svg
+    hi = {7, 10, 13}
+    cols = "".join(f'<div class="col" title="Волна {w}: чемпа берут {v}%"><span class="bx" style="height:150px"><span class="bw" style="height:{v}%"><b>{v}%</b><i style="flex:1;background:{C_BLUE if w in hi else C_GOLD}"></i></span></span>'
+                   f'<img src="{up}new/i/wave{w:02d}.png" alt=""><span>{w}</span></div>' for w, v in enumerate(vals, 1))
+    return (f'<figure class="pc chamfer" style="margin:4px 0 14px"><h4>Доля сильных игроков, взявших чемпа, по волнам 1 до 14</h4>'
+            f'<div class="key"><span><i style="background:{C_GOLD}"></i>берут чемпа</span><span><i style="background:{C_BLUE}"></i>волны 7, 10 и 13, где чемпа чаще пропускают</span></div>'
+            f'<div class="cols" role="img" aria-label="Доля сильных игроков, взявших чемпа, по волнам 1 до 14">{cols}</div>'
+            '<p class="note">94 реплея хай игр.</p></figure>')
+
+
+def chart_value_bins(head, rows):
+    data = [(strip(r[0]), share(r[1]), strip(r[1])) for r in rows]
+    mx = max(v for _, v, _ in data if v is not None)
+    h = ""
+    for k, v, raw in data:
+        thin = "%" not in raw
+        lab = raw.split(" (")[0] if not thin else f"{pct(v)}"
+        h += (f'<div class="hb{" thin" if thin else ""}" title="{esc(raw)}"><span>вал {esc(k)}</span><span class="t"><i style="width:{v / mx * 100:.1f}%;background:{C_RED}"></i></span>'
+              f'<b>{esc(lab)}</b></div>')
+    return (f'<div class="pc chamfer"><h4>{esc(head[1])}</h4>{h}<p class="note">Бледная строка: всего 9 игроков.</p></div>')
+
+
+def chart_gold(head, rows, up):
+    idx = {h: i for i, h in enumerate(head)}
+    data = []
+    for r in rows:
+        w = num(strip(r[0])); line = num(strip(r[idx["С линии"]])); bonus = num(strip(r[idx["Бонус за волну"]]))
+        ch = num(strip(r[idx["Чемп"]])) or 0; tot = num(strip(r[idx["Итого за волну"]]))
+        data.append((w, line, bonus, ch, tot))
+    mx = max(d[4] for d in data)
+    h = ""
+    for w, line, bonus, ch, tot in data:
+        seg = "".join(f'<i style="width:{v / mx * 100:.2f}%;background:{c}" title="{t}: {v}"></i>' for v, c, t in ((line, C_GOLD, "с линии"), (bonus, C_BLUE, "бонус за волну"), (ch, C_GREEN, "чемп")) if v)
+        h += (f'<div class="hb w" title="Волна {w}: с линии {line}, бонус {bonus}, чемп {ch}, итого {tot}"><span class="wl"><img src="{up}new/i/wave{w:02d}.png" alt="">{w}</span>'
+              f'<span class="stack">{seg}</span><b>{tot:,}</b></div>'.replace(",", " "))
+    return (f'<div class="pc chamfer"><h4>Итого за волну, золото</h4><div class="key"><span><i style="background:{C_GOLD}"></i>с линии</span>'
+            f'<span><i style="background:{C_BLUE}"></i>бонус за волну</span><span><i style="background:{C_GREEN}"></i>чемп</span></div>{h}'
+            '<p class="note">На 20-й волне чемпа взять нельзя.</p></div>')
+
+
+def chart_value(head, rows, up):
+    data = []
+    for r in rows:
+        w = num(strip(r[0])); v = num(strip(r[1])); mn = strip(r[2]); rec = num(strip(r[3]))
+        data.append((w, v, num(mn) if re.match(r"^\d", mn) else None, rec))
+    mx = max(max(d[1], d[3]) for d in data) * 1.04
+    h = ""
+    for w, v, mn, rec in data:
+        ticks = (f'<span class="tk" style="left:{mn / mx * 100:.2f}%;background:{C_RED}" title="минимум {mn}"></span>' if mn else "") + \
+                f'<span class="tk" style="left:{rec / mx * 100:.2f}%;background:var(--text)" title="рекомендует игра {rec}"></span>'
+        h += (f'<div class="hb w" title="Волна {w}: вал сильных {v}, минимум {mn or "нет"}, игра рекомендует {rec}"><span class="wl"><img src="{up}new/i/wave{w:02d}.png" alt="">{w}</span>'
+              f'<span class="t"><i style="width:{v / mx * 100:.2f}%;background:{C_GOLD}"></i>{ticks}</span><b>{v:,}</b></div>'.replace(",", " "))
+    return (f'<div class="pc chamfer"><h4>Вал к волне</h4><div class="key"><span><i style="background:{C_GOLD}"></i>вал сильных игроков</span>'
+            f'<span><i class="tick" style="background:{C_RED}"></i>минимум, чтобы не течь</span><span><i class="tick" style="background:var(--text)"></i>рекомендует игра</span></div>{h}</div>')
+
+
+def chart_breaks(head, rows, up):
+    def cols(i, j, title):
+        mx = max([share(r[k]) or 0 for r in rows for k in (i, j)]) or 1
+        out = ""
+        for r in rows:
+            w = num(strip(r[0]))
+            bars = ""
+            for k, c, who in ((i, C_GOLD, "хай игры"), (j, C_BLUE, "общий поток")):
+                v = share(r[k])
+                bars += (f'<i style="height:{max(2, v / mx * 100):.1f}%;background:{c}" title="{who}: {strip(r[k])}"></i>' if v is not None
+                         else f'<i class="na" title="{who}: {esc(strip(r[k]))}"></i>')
+            out += f'<div class="col" title="Волна {w}: хай {esc(strip(r[i]))}, общий поток {esc(strip(r[j]))}"><span class="bx">{bars}</span><img src="{up}new/i/wave{w:02d}.png" alt=""><span>{w}</span></div>'
+        return f'<h4>{title}, самый высокий столбец {round(mx * 100)}%</h4><div class="cols" role="img" aria-label="{title} по волнам">{out}</div>'
+    return (f'<div class="pc chamfer"><div class="key"><span><i style="background:{C_GOLD}"></i>хай игры</span><span><i style="background:{C_BLUE}"></i>общий поток</span>'
+            '<span><i style="background:repeating-linear-gradient(135deg,#33476b 0 3px,transparent 3px 6px)"></i>не измерить или мало данных</span></div>'
+            + cols(1, 2, "Недобор золота") + cols(3, 4, "Игра кончается на этой волне") + "</div>")
+
+
+def chart_range(head, rows, up):
+    data = []
+    for r in rows:
+        w = num(strip(r[0])); med = num(strip(r[1])); lo, hi = [int(re.sub(r"\D", "", x)) for x in re.split(r"-", strip(r[2]))[:2]]
+        data.append((w, med, lo, hi))
+    mx = max(d[3] for d in data) * 1.03
+    h = ""
+    for w, med, lo, hi in data:
+        h += (f'<div class="hb w" title="Волна {w}: медиана {med}, у половины игроков {lo} до {hi}"><span class="wl"><img src="{up}new/i/wave{w:02d}.png" alt="">{w}</span>'
+              f'<span class="t"><i style="width:{med / mx * 100:.2f}%;background:{C_GOLD}"></i>'
+              f'<span class="iqr" style="left:{lo / mx * 100:.2f}%;width:{(hi - lo) / mx * 100:.2f}%"></span></span><b>{med:,}</b></div>'.replace(",", " "))
+    return (f'<div class="pc chamfer"><h4>Вал на волне, медиана</h4><div class="key"><span><i style="background:{C_GOLD}"></i>медиана</span>'
+            '<span><i class="tick" style="width:14px;height:3px;background:var(--text)"></i>у половины игроков</span></div>' + h + '</div>')
+
+
+def chart_endings(head, rows, up):
+    data = [(num(strip(r[0])), num(strip(r[1]))) for r in rows]
+    tot = sum(n for _, n in data) or 1; mx = max(n for _, n in data) or 1
+    h = ""
+    for w, n in data:
+        h += (f'<div class="hb w" title="Волна {w}: {n} из {tot} игр"><span class="wl"><img src="{up}new/i/wave{w:02d}.png" alt="">{w}</span>'
+              f'<span class="t"><i style="width:{n / mx * 100:.2f}%;background:{C_GOLD}"></i></span><b>{n}</b></div>')
+    return f'<div class="pc chamfer"><h4>Сколько турнирных игр закончилось на каждой волне</h4>' + h + '</div>'
+
+
+CHARTS = {  # (markdown file, id of the heading the table sits under) -> builder; the table moves under a "Таблица" toggle
+    ("reference.md", "главное-сколько-вала"): lambda h, r, up: chart_value_bins(h, r),
+    ("reference.md", "сколько-золота-приходит"): chart_gold,
+    ("reference.md", "вал-по-волнам"): chart_value,
+    ("reference.md", "где-ломаются"): chart_breaks,
+    ("research.md", "вал-по-волнам"): chart_range,
+    ("tournament.md", "как-заканчивались-игры"): chart_endings,
+}
 
 
 def render(src, depth):
@@ -107,13 +478,78 @@ def render(src, depth):
                 break
         return f'href="{href}"' if m.group(0).startswith("href") else f'src="{href}"'
     body = re.sub(r'(?:href|src)="([^"]+)"', lambda m: fix(m), body)
-    body = re.sub(r"<table>", '<div class="tbl"><table>', body).replace("</table>", "</table></div>")
-    heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)
-    toc = ""
-    if len(heads) >= 5:
-        toc = '<p class="toc">' + " · ".join(f'<a href="#{i}">{re.sub("<[^>]+>", "", t)}</a>' for i, t in heads) + "</p>"
+
+    # footer: the closing lines of every markdown file
+    foot = []
+    for pat in (r"<p>Есть предложения.*?</p>\s*", r"<p>Иконки юнитов взяты.*?</p>\s*"):
+        m = re.search(pat, body, re.S)
+        if m:
+            foot.append(m.group(0).strip()); body = body.replace(m.group(0), "")
+    if not any("Telegram" in f for f in foot): foot.insert(0, f"<p>{TELEGRAM}</p>")
+
+    # charts and table enhancements, by the heading each table sits under
+    out, pos, last = "", 0, None
+    for m in re.finditer(r'<h[23] id="([^"]+)">|<table>.*?</table>|<p><img [^>]*champion\.svg"[^>]*></p>', body, re.S):
+        out += body[pos:m.start()]; pos = m.end(); g = m.group(0)
+        if g.startswith("<h"):
+            last = m.group(1); out += g; continue
+        if "champion.svg" in g:
+            out += chart_champion(up); continue
+        builder = CHARTS.get((src, last))
+        enhanced = enhance_table(g, up)
+        if builder:
+            head, rows = parse_table(g)
+            out += builder(head, rows, up) + f'<details class="raw"><summary>Таблица</summary>{enhanced}</details>'
+        else:
+            out += enhanced
+    body = out + body[pos:]
+    body = text_sub(body, re.compile(r"(?<![\d/])(10)/(\d{1,2})(?![\d/%])"),
+                    lambda m: f'<span class="nw" title="{m.group(1)} виспов, {m.group(2)} апов ламбера"><img class="ei" src="{up}new/i/wisp.png" alt="">{m.group(1)}/<img class="ei" src="{up}new/i/lumberup.png" alt="">{m.group(2)}</span>')
+
+    # hero, contents and sections
     title = re.sub("<[^>]+>", "", re.search(r"<h1[^>]*>(.*?)</h1>", body).group(1))
-    return title, toc, body
+    first = body.find("<h2")
+    hero, rest = (body[:first], body[first:]) if first >= 0 else (body, "")
+    heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', rest)
+    toc = ('<nav class="toc" aria-label="Содержание">' + "".join(f'<a href="#{i}">{re.sub("<[^>]+>", "", t)}</a>' for i, t in heads) + "</nav>") if len(heads) >= 5 else ""
+    parts = re.split(r'(?=<h2 id=")', rest)
+    secs = ""
+    for p in parts:
+        if p.strip():
+            sid = re.match(r'<h2 id="([^"]+)"', p).group(1)
+            secs += f'<section aria-labelledby="{sid}">{p}</section>'
+    body = f'<header class="hero">{hero}</header>\n{toc}\n{secs}'
+    return title, body, "\n".join(foot)
+
+
+def page(key, src, depth):
+    t, body, foot = render(src, depth)
+    return PAGE.format(title=html.escape(t), night_css=NIGHT_CSS, prose_css=PROSE_CSS, nav=nav(key, depth), body=body, footer=foot)
+
+
+def cheatsheet(depth):
+    """docs/new/index.html on top, README.md below it, one footer"""
+    s = (DOCS / "new" / "index.html").read_text(encoding="utf-8")
+    t, body, foot = render("README.md", depth)
+    body = body.replace('<header class="hero">', '<div class="intro">', 1).replace("</header>", "</div>", 1)
+    body = re.sub(r"<h1([^>]*)>(.*?)</h1>", r"<h2\1>\2</h2>", body, count=1, flags=re.S)
+    s = s.replace("const W=D.waves, U='../icons/', I='i/';", "const W=D.waves, U='../icons/', I='../new/i/';")
+    s = s.replace("</style>", PROSE_CSS + ".prose .intro h2{margin-bottom:8px}\n.prose .intro p{color:var(--text-2);max-width:66ch}\n</style>", 1)
+    s = re.sub(r'<nav class="sitenav".*?</nav>', nav("cheat", depth), s, count=1, flags=re.S)
+    s = s.replace("<footer>", f'<div class="prose">\n{body}\n</div>\n\n<footer>', 1)
+    s = s.replace("</style>", ".who .big.arena-ic{align-self:start;aspect-ratio:1/1;height:auto}\n</style>", 1)
+    # a space inside a number such as 8 000 must not break a line
+    s = re.sub(r"(?<=[\s>'(])(\d{1,3}) (\d{3})(?=[\s<.,:;)'])", "\\1\u00a0\\2", s)
+    return s
+
+
+def nav(cur, depth):
+    up = "../" * depth
+    out = '<nav class="sitenav" aria-label="Разделы гайда">'
+    for key, title, folder, _ in PAGES:
+        href = up + (folder + "/" if folder else "") or "./"
+        out += f'<a href="{href}"' + (' aria-current="page"' if key == cur else "") + f">{title}</a>"
+    return out + "</nav>"
 
 
 def patch_nav(path, cur, depth):
@@ -135,9 +571,10 @@ if __name__ == "__main__":
         if not src:
             continue
         d = DOCS / folder; d.mkdir(exist_ok=True)
-        t, toc, body = render(src, 1)
-        (d / "index.html").write_text(PAGE.format(title=html.escape(t), nav_css=NAV_CSS, nav=nav(key, 1), toc=toc, body=body), encoding="utf-8")
-        print("page", folder, len(body))
-    patch_nav(DOCS / "index.html", "stats", 0)
-    patch_nav(DOCS / "builds" / "index.html", "builds", 1)
-    print("nav patched")
+        out = cheatsheet(1) if key == "cheat" else page(key, src, 1)
+        (d / "index.html").write_text(out, encoding="utf-8")
+        print("page", folder, len(out))
+    if "--no-nav" not in sys.argv:  # the stats page and the builds viewer only get their nav row refreshed
+        patch_nav(DOCS / "index.html", "stats", 0)
+        patch_nav(DOCS / "builds" / "index.html", "builds", 1)
+        print("nav patched")
