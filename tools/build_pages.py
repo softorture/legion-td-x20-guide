@@ -138,6 +138,17 @@ PROSE_CSS = """.prose{display:flex;flex-direction:column;gap:34px}
 .pc .col b{font-size:11.5px;font-weight:600;color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .pc .col img{width:24px;height:24px;border-radius:2px;box-shadow:0 0 0 1px var(--gold-dim)}
 .pc .col span{font-size:12px;color:var(--text-2)}
+@media (max-width:600px){
+.pc .cols{display:flex;flex-direction:column;align-items:stretch;gap:5px;overflow:visible}
+.pc .col{display:grid;grid-template-columns:24px 22px 1fr;align-items:center;gap:8px;min-width:0}
+.pc .col img{order:1}
+.pc .col>span:not(.bx){order:2;text-align:right}
+.pc .col .bx{order:3;height:auto!important;width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.pc .col .bx i{height:7px!important;width:var(--v)!important;max-width:100%;border-radius:0 3px 3px 0}
+.pc .col .bx i.na{width:100%!important}
+.pc .col .bw{height:auto!important;width:100%;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:6px}
+.pc .col .bw i{height:10px!important;width:var(--v)!important;flex:none!important;border-radius:0 3px 3px 0}
+}
 .prose .tbl.stack{overflow:visible}
 .prose .tbl.stack table,.prose .tbl.stack tbody,.prose .tbl.stack tr,.prose .tbl.stack td{display:block;width:auto}
 .prose .tbl.stack thead{display:none}
@@ -370,7 +381,7 @@ def pct(v): return f"{round(v * 100)}%"
 def chart_champion(up):
     vals = [75, 75, 70, 63, 61, 42, 15, 57, 53, 21, 77, 74, 37, 61]  # same numbers as assets/champion.svg
     hi = {7, 10, 13}
-    cols = "".join(f'<div class="col" title="Волна {w}: чемпа берут {v}%"><span class="bx" style="height:150px"><span class="bw" style="height:{v}%"><b>{v}%</b><i style="flex:1;background:{C_BLUE if w in hi else C_GOLD}"></i></span></span>'
+    cols = "".join(f'<div class="col" title="Волна {w}: чемпа берут {v}%"><span class="bx" style="height:150px"><span class="bw" style="--v:{v}%;height:{v}%"><b>{v}%</b><i style="flex:1;background:{C_BLUE if w in hi else C_GOLD}"></i></span></span>'
                    f'<img src="{up}new/i/wave{w:02d}.png" alt=""><span>{w}</span></div>' for w, v in enumerate(vals, 1))
     return (f'<figure class="pc chamfer" style="margin:4px 0 14px"><h4>Доля сильных игроков, взявших чемпа, по волнам 1 до 14</h4>'
             f'<div class="key"><span><i style="background:{C_GOLD}"></i>берут чемпа</span><span><i style="background:{C_BLUE}"></i>волны 7, 10 и 13, где чемпа чаще пропускают</span></div>'
@@ -433,7 +444,7 @@ def chart_breaks(head, rows, up):
             bars = ""
             for k, c, who in ((i, C_GOLD, "хай игры"), (j, C_BLUE, "общий поток")):
                 v = share(r[k])
-                bars += (f'<i style="height:{max(2, v / mx * 100):.1f}%;background:{c}" title="{who}: {strip(r[k])}"></i>' if v is not None
+                bars += (f'<i style="--v:{max(2, v / mx * 100):.1f}%;height:{max(2, v / mx * 100):.1f}%;background:{c}" title="{who}: {strip(r[k])}"></i>' if v is not None
                          else f'<i class="na" title="{who}: {esc(strip(r[k]))}"></i>')
             out += f'<div class="col" title="Волна {w}: хай {esc(strip(r[i]))}, общий поток {esc(strip(r[j]))}"><span class="bx">{bars}</span><img src="{up}new/i/wave{w:02d}.png" alt=""><span>{w}</span></div>'
         return f'<h4>{title}, самый высокий столбец {round(mx * 100)}%</h4><div class="cols" role="img" aria-label="{title} по волнам">{out}</div>'
