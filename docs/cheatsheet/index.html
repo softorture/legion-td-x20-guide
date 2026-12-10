@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legion TD x20 OZ: шпаргалка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* layout: reading page. navigation row, then the guide text in one column of comfortable width */
+:root{--bg:#f4f3ef;--surface:#fff;--ink:#1b1d1f;--ink-2:#5f6468;--line:#dedcd5;--accent:#257de0;--accent-soft:#dbe9fa;
+  --font-display:"Unbounded","Golos Text",system-ui,sans-serif;--font-body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme: dark){:root{color-scheme:dark;--bg:#15171a;--surface:#1e2125;--ink:#eceae4;--ink-2:#a0a4a8;--line:#33373c;--accent:#338ced;--accent-soft:#1d3552}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6}
+main{max-width:860px;margin:0 auto;padding:28px 16px 64px;display:flex;flex-direction:column;gap:24px}
+article{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px 28px}
+article h1{font-family:var(--font-display);font-weight:600;font-size:26px;line-height:1.25;margin:0 0 12px;text-wrap:balance}
+article h2{font-family:var(--font-display);font-weight:500;font-size:19px;line-height:1.3;margin:32px 0 10px;text-wrap:balance}
+article h3{font-size:16px;font-weight:600;margin:22px 0 8px}
+article p,article li{max-width:72ch}
+article p{margin:0 0 12px}
+article ul,article ol{margin:0 0 12px;padding-left:22px}
+article li{margin:4px 0}
+article a{color:var(--accent)}
+article strong{font-weight:600}
+article code{font-size:.92em;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+article img{max-width:100%;height:auto;background:#fff;border-radius:8px;border:1px solid var(--line)}
+article blockquote{margin:0 0 12px;padding:4px 14px;border-left:3px solid var(--accent);color:var(--ink-2)}
+.tbl{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+.toc{font-size:14px;color:var(--ink-2)}
+.toc a{color:inherit}
+.sitenav{display:flex;flex-wrap:wrap;gap:8px}
+.sitenav a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:500}
+.sitenav a:hover{border-color:var(--accent)}
+.sitenav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sitenav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
+
+@media (max-width:600px){article{padding:18px 16px} article h1{font-size:21px}}
+</style>
+</head>
+<body>
+<main>
+<nav class="sitenav" aria-label="Разделы гайда"><a href="../cheatsheet/" aria-current="page">Шпаргалка</a><a href="../guide/">Гайд</a><a href="../builds/">Билды по волнам</a><a href="../">Статистика юнитов</a><a href="../research/">Подробный разбор</a></nav>
+
+<article>
+<h1 id="legion-td-x20-oz-шпаргалка">Legion TD x20 OZ: шпаргалка</h1>
+<p>Режим Prophet, 4 на 4, по 94 хай играм. Откуда цифры и все подробности: <a href="../guide/">справочник</a>.</p>
+<h2 id="старт-на-750-золота">Старт на 750 золота</h2>
+<p>На первой секунде купи 2 виспа, один раз сделай рерол, поставь юнитов примерно на 590 и возьми 1 ап ламбера.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Выпало</th>
+<th>Как ставить</th>
+<th>Течёт к 5-й волне</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Вода</td>
+<td>4 штуки, 3 апнуть</td>
+<td>редко</td>
+</tr>
+<tr>
+<td>Допли</td>
+<td>1 или 2, одного апнуть</td>
+<td>редко</td>
+</tr>
+<tr>
+<td>Komodo</td>
+<td>1 и сразу ап в Trident</td>
+<td>редко</td>
+</tr>
+<tr>
+<td>Осы</td>
+<td>3 штуки, 2 или 3 апнуть</td>
+<td>редко</td>
+</tr>
+<tr>
+<td>Клетка</td>
+<td>2 штуки, обе в маврика</td>
+<td>редко, слабое место 3-я волна</td>
+</tr>
+<tr>
+<td>Снайперы</td>
+<td>3 штуки, все в пириков</td>
+<td>иногда</td>
+</tr>
+<tr>
+<td>Каты, крузики</td>
+<td>3 штуки</td>
+<td>часто: хороши на 1-й, к 5-й проседают</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="волны-2-до-9">Волны 2 до 9</h2>
+<p>Каждую волну сначала виспы и ламбер, остальное в вал. Ориентир к началу волны (ап ламбера считается с момента заказа, на табло он появится, когда доучится):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Волна</th>
+<th>Виспы и апы на табло</th>
+<th>Вал</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3/1</td>
+<td>600</td>
+</tr>
+<tr>
+<td>2</td>
+<td>6/1</td>
+<td>935</td>
+</tr>
+<tr>
+<td>3</td>
+<td>8/1</td>
+<td>1 305</td>
+</tr>
+<tr>
+<td>4</td>
+<td>10/2</td>
+<td>1 785</td>
+</tr>
+<tr>
+<td>5</td>
+<td>10/5</td>
+<td>2 270</td>
+</tr>
+<tr>
+<td>6</td>
+<td>10/6</td>
+<td>2 890</td>
+</tr>
+<tr>
+<td>7</td>
+<td>10/7</td>
+<td>3 740</td>
+</tr>
+<tr>
+<td>8</td>
+<td>10/8</td>
+<td>4 675</td>
+</tr>
+<tr>
+<td>9</td>
+<td>10/9</td>
+<td>5 575</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="чемп-герой-засыл">Чемп, герой, засыл</h2>
+<ul>
+<li><strong>Чемп.</strong> Бери на волнах 1, 2 и 3: с ним там почти никто не течёт. На 7-й, 10-й и 13-й сильные его чаще пропускают.</li>
+<li><strong>Герой.</strong> Medusa к 3-й до 5-й волне. Без героя текут в полтора раза чаще.</li>
+<li><strong>Засыл.</strong> Ламбер копи и сливай пачками: в начале 6-й волны (каты), под 10-ю и арену, на 16-й и 17-й.</li>
+<li><strong>Где тяжело.</strong> На 6-й, 8-й и 14-й волнах течёт примерно каждый третий. Игры чаще всего кончаются на 16-й и 17-й.</li>
+</ul>
+<h2 id="дальше">Дальше</h2>
+<ul>
+<li><a href="../builds/">Как строят</a>: расстановка юнитов на линиях всех восьми игроков, волна за волной.</li>
+<li><a href="../">Статистика</a>: тир-лист всех юнитов, стартовые билды с иконками, вал и чемп по волнам.</li>
+<li><a href="../guide/">Справочник</a>: все цифры гайда, золото по волнам, где ломаются.</li>
+<li><a href="../research/">Большой разбор</a>: методика, словарь и оговорки.</li>
+</ul>
+<p>Нашёл ошибку или не согласен с цифрой? Открой issue в этом репозитории.</p>
+<p>Иконки юнитов взяты из Warcraft III и принадлежат Blizzard Entertainment.</p>
+</article>
+</main>
+</body>
+</html>
