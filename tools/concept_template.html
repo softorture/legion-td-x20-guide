@@ -94,6 +94,14 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.2;mar
 .merc{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .merc span{display:inline-flex;align-items:center;gap:6px;font-size:14px}
 .merc img{width:26px;height:26px;border-radius:2px;box-shadow:0 0 0 1px var(--red)}
+.units{grid-column:1/-1}
+.uw{display:flex;flex-wrap:wrap;gap:8px}
+.uw span{display:inline-flex;align-items:center;gap:8px;background:var(--raised);padding:4px 10px 4px 4px;border-radius:3px;font-size:14px;box-shadow:inset 0 0 0 1px var(--line)}
+.uw img{width:28px;height:28px;border-radius:2px;box-shadow:0 0 0 1px var(--gold-dim)}
+.uw b{font-weight:600}
+.uw small{color:var(--text-2);font-size:12.5px;white-space:nowrap}
+.uw.bad span{box-shadow:inset 0 0 0 1px rgba(224,89,77,.55)}
+.uw.bad img{box-shadow:0 0 0 1px var(--red)}
 .merc span{white-space:nowrap}
 .chip{display:inline-flex;align-items:center}
 .chip .tico{display:inline-block;width:20px;height:20px;border-radius:3px;margin-right:6px;box-shadow:0 0 0 1px var(--gold-dim)}
@@ -112,7 +120,7 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;f
 .starts>.fam{break-inside:avoid;margin-bottom:12px}
 .fam{--cut:9px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);padding:14px 16px 6px}
 .fam h3{font-family:Philosopher,serif;font-size:21px;margin:0 0 4px;color:var(--text)}
-.st{display:grid;grid-template-columns:90px 1fr auto;gap:6px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.st{display:grid;grid-template-columns:128px 1fr auto;gap:6px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .fam h3+.st{border-top:0}
 .st .txt{display:flex;flex-direction:column;gap:3px;min-width:0}
 .st .txt b{font-weight:600}
@@ -125,7 +133,12 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;f
 .st.dim .ch b{color:var(--text-2)}
 .st .tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:3px;background:rgba(224,89,77,.16);color:#f0b3ac;width:max-content}
 .rare{margin-top:18px;font-family:Philosopher,serif;font-size:24px;font-weight:700}
-.strip{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.strip{display:flex;align-items:flex-start;gap:10px;flex-wrap:nowrap}
+.strip .uc{display:flex;flex-direction:column;align-items:center;gap:5px;flex:none}
+.strip .pr{display:inline-flex;align-items:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gi{display:inline-block;width:13px;height:13px;vertical-align:-2px;margin:0 2px 0 0;border-radius:2px}
+.st .txt .prl{font-size:13.5px;color:var(--text);line-height:1.5}
+.st .txt .prl b{color:var(--gold)}
 .strip .u{position:relative;width:38px;height:38px;flex:none}
 .strip .u img{width:38px;height:38px;border-radius:2px;box-shadow:0 0 0 1px var(--gold-dim)}
 .strip .u em{position:absolute;right:-5px;bottom:-5px;font-style:normal;font-size:12px;font-weight:700;background:var(--night);color:var(--gold);border-radius:3px;padding:0 4px;line-height:16px}
@@ -147,7 +160,7 @@ footer{color:var(--text-2);font-size:14px;display:flex;flex-direction:column;gap
   .sitenav a{flex:none}
   .starts{columns:1}
   .fam{padding:12px 12px 4px}
-  .st{grid-template-columns:84px 1fr;gap:6px 10px}
+  .st{grid-template-columns:118px 1fr;gap:6px 10px}
   .st .ch{grid-column:2;text-align:left}
   .st .ch small{display:inline;margin-left:6px}
 }
@@ -240,6 +253,17 @@ function arenaCard(){
   return h;
 }
 function slots(n,max,icon,label){let h='<div class="slots" role="img" aria-label="'+label+'">';for(let i=1;i<=max;i++)h+='<img src="'+I+icon+'" alt="" class="'+(i<=n?'':'off')+'">';return h+'</div>';}
+function unitsH(e){
+  const u=e.units, ch=(x,t)=>'<span title="'+esc(x.name)+'"><img src="'+U+x.icon+'" alt="" width="28" height="28" loading="lazy"><b>'+esc(x.name)+'</b>'+(t?'<small>'+t+'</small>':'')+'</span>';
+  let h='<div class="block units"><h4>Что ставить на эту волну</h4>';
+  if(e.w===1) return h+'<p class="small" style="margin:0">Составы для 1-й волны собраны ниже, в каталоге <a href="#openers">«Старт на 750 золота под чемпа»</a>.</p></div>';
+  if(!u) return '';
+  if(u.mode==='pick') return h+'<div class="uw">'+u.top.map(x=>ch(x,'стоит у '+pct(x.share)+' линий')).join('')+'</div><p class="small" style="margin:8px 0 0">Чаще всего на этой волне стоят эти юниты. Какие из них держат лучше, по золоту не видно: его сбивает арена.</p></div>';
+  if(!u.good.length) return h+'<p class="small" style="margin:0">До этой волны доходит мало игр, сравнивать юниты не на чем.</p></div>';
+  h+='<div class="uw">'+u.good.map(x=>ch(x,'текут '+pct(x.leak)+' против '+pct(u.avg))).join('')+'</div>';
+  if(u.bad.length) h+='<h4 style="margin-top:12px">Чаще текут</h4><div class="uw bad">'+u.bad.map(x=>ch(x,'текут '+pct(x.leak)+' против '+pct(u.avg))).join('')+'</div>';
+  return h+'<p class="small" style="margin:8px 0 0">Хай игры. Юнит считается, если на него приходится от '+Math.round(u.thr*100)+'% вала линии; «текут» значит недобор золота больше 15% линии.</p></div>';
+}
 function card(){
   if(cur==='a'){document.getElementById('card').innerHTML=arenaCard(); syncRail(); return;}
   const e=W[cur-1]; const [wi,lu]=e.eco.split('/').map(Number);
@@ -258,7 +282,7 @@ function card(){
     h+='<div class="block"><h4>Что засылают'+(e.send_share!=null?', засылают '+pct(e.send_share)+' команд':'')+'</h4>'+mixh(e.mix)
      +(e.holds&&e.holds.length?'<h4 style="margin-top:14px">Под засылом чаще держат</h4><div class="holds">'+e.holds.filter(x=>x[1]<e.send_leak).map(x=>'<span>'+esc(x[0])+', текут '+x[1]+'%</span>').join('')+'</div><p class="small" style="margin:6px 0 0">в среднем под засылом текут '+e.send_leak+'%, без засыла '+e.nosend_leak+'%</p>':'')+'</div>';
   } else h+='<div class="block"><h4>Засыл</h4><p class="small" style="margin:0">'+(e.w<=3?'На первые волны засылают редко.':(e.w===10?'Под 10-ю шлют мало: ламбер копят на арену, на неё засылают 86% команд.':'Крупные засылы на эту волну редки.'))+'</p></div>';
-  h+='</div>'+(e.note?'<p class="note">'+esc(e.note)+'</p>':'')+'</div>';
+  h+='</div>'+unitsH(e)+(e.note?'<p class="note">'+esc(e.note)+'</p>':'')+'</div>';
   document.getElementById('card').innerHTML=h; syncRail();
 }
 function syncRail(){
@@ -272,11 +296,14 @@ function openers(){
   const half=(x,f)=>x%1?(Math.floor(x)+' или '+Math.ceil(x)+' '+f(Math.ceil(x))):x+' '+f(x);
   const wisp=x=>x===0?'без виспов':half(x,n=>pl(n,'висп','виспа','виспов'));
   const lum=x=>x===0?'без апа ламбера':(x===0.5?'ап ламбера у половины':(x===1?'ап ламбера':x+' апа ламбера'));
-  const u=(i,k)=>'<span class="u"><img src="'+U+i+'" alt="" loading="lazy">'+(k>1?'<em>'+k+'</em>':'')+'</span>';
+  const G='<img class="gi" src="'+I+'gold.png" alt="золото" width="13" height="13">';
+  const u=(x)=>'<span class="uc"><span class="u"><img src="'+U+x.i+'" alt="'+esc(x.nm||'')+'" title="'+esc(x.nm||'')+'" loading="lazy">'+(x.k>1?'<em>'+x.k+'</em>':'')+'</span>'
+    +(x.pb!=null?'<span class="pr">'+G+x.pb+(x.pu!=null?'+'+x.pu:'')+'</span>':'')+'</span>';
+  const prl=(p)=>p?'<span class="prl">'+esc(p.base)+' '+G+p.bp+p.ups.map(x=>', ап'+(x.n?' до '+esc(x.n):'')+' '+G+'+'+x.g+', итого '+G+x.t+' за штуку').join('')+(p.ups.length?'':' за штуку')+'; основа стоит '+G+'<b>'+sp(p.core)+'</b></span>':'';
   const row=(r,dim)=>{
     const good=r.c/r.n>=0.75;
-    return '<div class="st'+(good?'':' dim')+'"><div class="strip">'+r.units.map(x=>u(x.i,x.k)).join('')+'</div>'
-     +'<div class="txt"><b>'+esc(r.d)+'</b>'
+    return '<div class="st'+(good?'':' dim')+'"><div class="strip">'+r.units.map(x=>u(x)).join('')+'</div>'
+     +'<div class="txt"><b>'+esc(r.d)+'</b>'+prl(r.pr)
      +(r.add>=60?'<span>плюс юнит примерно на '+sp(r.add)+' вала'+(r.top.length?': '+esc(r.top.join(', ')):'')+'</span>':'')
      +'<span class="eco">всего около '+sp(r.val)+' вала, остальное: '+wisp(r.wisp)+', '+lum(r.lum)+'</span>'
      +(!good&&!dim?'<span class="tag">чемпа берут реже</span>':'')+'</div>'
