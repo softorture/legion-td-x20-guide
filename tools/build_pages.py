@@ -11,16 +11,16 @@ import markdown, markdown.extensions.toc
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 PAGES = [  # key, title in the nav, folder under docs ('' = site root), markdown source or None
-    ("cheat", "Основы", "cheatsheet", "README.md"),
+    ("cheat", "Основы", "", "README.md"),
     ("guide", "Гайд", "guide", "reference.md"),
     ("builds", "Билды по волнам", "builds", None),
-    ("stats", "Статистика юнитов", "", None),
+    ("stats", "Статистика юнитов", "stats", None),
     ("tournament", "Турнирные факты", "tournament", "tournament.md"),
     ("research", "Подробный разбор", "research", "research.md"),
 ]
-LINKS = {"README.md": "cheatsheet/", "reference.md": "guide/", "research.md": "research/", "tournament.md": "tournament/",
+LINKS = {"README.md": "", "reference.md": "guide/", "research.md": "research/", "tournament.md": "tournament/",
          "https://softorture.github.io/legion-td-x20-guide/builds/": "builds/",
-         "https://softorture.github.io/legion-td-x20-guide/": "", "assets/": "assets/"}
+         "https://softorture.github.io/legion-td-x20-guide/stats/": "stats/", "https://softorture.github.io/legion-td-x20-guide/cheatsheet/": "", "https://softorture.github.io/legion-td-x20-guide/": "", "assets/": "assets/"}
 # kept for the stats page and the builds viewer, which carry their own light styles
 NAV_CSS = """.sitenav{display:flex;flex-wrap:wrap;gap:8px}
 .sitenav a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:500}
@@ -561,7 +561,8 @@ def cheatsheet(depth):
     t, body, foot = render("README.md", depth)
     body = body.replace('<header class="hero">', '<div class="intro">', 1).replace("</header>", "</div>", 1)
     body = re.sub(r"<h1([^>]*)>(.*?)</h1>", r"<h2\1>\2</h2>", body, count=1, flags=re.S)
-    s = s.replace("const W=D.waves, U='../icons/', I='i/';", "const W=D.waves, U='../icons/', I='../new/i/';")
+    up = "../" * depth
+    s = s.replace("const W=D.waves, U='../icons/', I='i/';", f"const W=D.waves, U='{up}icons/', I='{up}new/i/';")
     s = s.replace("</style>", PROSE_CSS + ".prose .intro h2{margin-bottom:8px}\n.prose .intro p{color:var(--text-2);max-width:66ch}\n</style>", 1)
     s = re.sub(r'<nav class="sitenav".*?</nav>', nav("cheat", depth), s, count=1, flags=re.S)
     s = s.replace("<footer>", f'<div class="prose">\n{body}\n</div>\n\n<footer>', 1)
@@ -598,11 +599,14 @@ if __name__ == "__main__":
     for key, title, folder, src in PAGES:
         if not src:
             continue
-        d = DOCS / folder; d.mkdir(exist_ok=True)
-        out = cheatsheet(1) if key == "cheat" else page(key, src, 1)
+        d = DOCS / folder if folder else DOCS; d.mkdir(exist_ok=True)
+        depth = 1 if folder else 0
+        out = cheatsheet(depth) if key == "cheat" else page(key, src, depth)
         (d / "index.html").write_text(out, encoding="utf-8")
         print("page", folder, len(out))
     if "--no-nav" not in sys.argv:  # the stats page and the builds viewer only get their nav row refreshed
-        patch_nav(DOCS / "index.html", "stats", 0)
+        patch_nav(DOCS / "stats" / "index.html", "stats", 1)
+        (DOCS / "cheatsheet").mkdir(exist_ok=True)  # old address of Основы: forward to the site root
+        (DOCS / "cheatsheet" / "index.html").write_text('<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Основы</title><meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="../"></head><body><a href="../">Основы</a></body></html>', encoding="utf-8")
         patch_nav(DOCS / "builds" / "index.html", "builds", 1)
         print("nav patched")
