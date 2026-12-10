@@ -41,14 +41,44 @@ select{background:var(--raised);color:var(--text);border:1px solid var(--gold-di
 button{background:var(--raised);border:1px solid var(--line);border-radius:3px;min-height:38px;padding:6px 12px;cursor:pointer;color:var(--text)}
 button:hover{border-color:var(--gold-dim)}
 button:focus-visible,select:focus-visible,.lanecard:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
-.waves{display:flex;flex-wrap:wrap;gap:4px}
-.waves button{min-width:38px;padding:6px 0;font-variant-numeric:tabular-nums}
-.waves button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1a1408;font-weight:700}
+/* wave rail */
+.wnav{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.wnav>button{min-height:64px;width:42px;padding:0;font-size:18px;display:flex;align-items:center;justify-content:center}
+.wrail{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;padding:4px 2px 6px}
+.waves{display:flex;gap:4px;align-items:stretch;min-width:max-content}
+.waves button{all:unset;cursor:pointer;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;width:46px;padding:5px 0 4px;border-radius:3px;position:relative}
+.waves button img{width:34px;height:34px;border-radius:2px;box-shadow:0 0 0 1px var(--line);filter:saturate(.8) brightness(.85)}
+.waves button .n{font-size:13px;font-weight:600;color:var(--text-2);font-variant-numeric:tabular-nums;line-height:1}
+.waves button .lk{height:4px;width:28px;border-radius:2px;background:var(--raised);overflow:hidden;display:block}
+.waves button .lk i{display:block;height:100%;background:var(--leak)}
+.waves button:hover img{filter:none;box-shadow:0 0 0 1px var(--gold-dim)}
+.waves button[aria-pressed="true"]{background:rgba(215,171,85,.14)}
+.waves button[aria-pressed="true"] img{filter:none;box-shadow:0 0 0 2px var(--gold)}
+.waves button[aria-pressed="true"] .n{color:var(--gold)}
+.waves button:focus-visible{outline:2px solid var(--ice);outline-offset:1px}
+.waves .gate{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding:6px 3px 0;width:34px}
+.waves .gate svg{width:26px;height:26px;filter:drop-shadow(0 0 5px rgba(215,171,85,.35))}
+.waves .gate span{font-size:10.5px;color:var(--gold-dim);font-weight:600}
+/* game info and teams */
+.ginfo{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 9px;border-radius:3px;background:var(--raised);color:var(--text-2)}
+.chip.win{background:rgba(79,181,117,.16);color:#bfe6cc;font-weight:600}
+.chip.tour{background:rgba(215,171,85,.16);color:var(--gold)}
+.teams{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:10px;font-variant-numeric:tabular-nums}
+.tb{background:var(--raised);border-radius:3px;padding:9px 12px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.tb .th{display:flex;align-items:center;gap:8px;font-weight:600}
+.tb .tv{font-size:22px;font-weight:700;color:var(--gold);line-height:1.1}
+.tb .tv small{font-size:13px;font-weight:500;color:var(--text-2)}
+.tb .send{display:inline-block;white-space:nowrap;margin:0}
+.tb.wave{flex-direction:row;align-items:center;gap:12px}
+.tb.wave img{width:52px;height:52px;border-radius:2px;box-shadow:0 0 0 1px var(--gold-dim);flex:none}
+.tb.wave .wt{font-weight:600}
+.tb.wave .ws{font-size:13px;color:var(--text-2)}
+@media (max-width:760px){.teams{grid-template-columns:1fr 1fr}.tb.wave{grid-column:1/-1}}
+@media (max-width:420px){.teams{gap:8px}.tb{padding:8px 9px}.tb .send{font-size:11.5px;padding:0 4px}.tb .tv{font-size:20px}}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:3px;overflow:hidden}
 .seg button{border:0;border-radius:0;min-height:36px;background:var(--panel)}
 .seg button[aria-pressed="true"]{background:var(--raised);color:var(--gold);font-weight:600}
-.teams{display:flex;flex-wrap:wrap;gap:6px 22px;font-variant-numeric:tabular-nums}
-.teams b{font-weight:600;color:var(--gold)}
 .send{color:#f3b2ab;border:1px solid var(--red);background:rgba(224,89,77,.14);border-radius:3px;padding:0 6px;font-size:12.5px;font-weight:600;margin-left:4px}
 .win{color:var(--gold);background:var(--mark-bg);border-radius:3px;padding:0 6px;font-size:12.5px;font-weight:600}
 .board{display:grid;grid-template-columns:1fr 1fr 22px 1fr 1fr;gap:10px}
@@ -65,9 +95,6 @@ button:focus-visible,select:focus-visible,.lanecard:focus-visible,a:focus-visibl
 .tag{width:10px;height:10px;flex:none;border:2px solid var(--leak);border-radius:2px}
 .tag.ate{border-color:var(--ate)}
 .tag.weak{border-style:dashed}
-.waves button{position:relative}
-.waves button.hl::after{content:"";position:absolute;left:50%;bottom:3px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--leak)}
-.waves button[aria-pressed="true"].hl::after{background:#1a1408}
 .status{display:flex;align-items:center;gap:6px}
 .lhead{display:flex;align-items:center;gap:6px;font-size:13px;min-width:0}
 .dot{width:10px;height:10px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.35)}
@@ -138,9 +165,10 @@ footer{color:var(--text-2);font-size:14px;border-top:1px solid var(--line);paddi
         <button type="button" id="o-map" aria-pressed="false">Как на карте</button>
       </div>
     </div>
-    <div class="row">
+    <div class="ginfo" id="ginfo"></div>
+    <div class="wnav">
       <button type="button" id="prev" aria-label="Предыдущая волна">←</button>
-      <div class="waves" id="waves" role="group" aria-label="Волна"></div>
+      <div class="wrail"><div class="waves" id="waves" role="group" aria-label="Волна"></div></div>
       <button type="button" id="next" aria-label="Следующая волна">→</button>
     </div>
     <div class="teams" id="teams"></div>
@@ -193,6 +221,9 @@ const sp=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let S={g:0,w:1,p:0,front:true};
 const CREEPS=D.creeps||[];
+const WV=[["Crab","колющая","без брони",90],["Murloc","обычная","без брони",90],["Scorpion","обычная","средняя",100],["Quilbeast","колющая","тяжёлая",140],["Hawk","магическая","лёгкая",108],["Rock Golem","осадная","укреплённая",126],["Satyr","колющая","лёгкая",112],["Acolyte","магическая","средняя",170],["Zombie","обычная","тяжёлая",120],["Draenei Chieftain","хаос","лёгкая",17],["Clockwerk Goblin","осадная","укреплённая",100],["Siren","колющая","средняя",120],["Couatl","магическая","лёгкая",100],["Tuskar Warrior","обычная","средняя",125],["Centaur","обычная","тяжёлая",100],["Salamander","магическая","лёгкая",160],["Flesh Golem","осадная","укреплённая",70],["Sludge Flinger","магическая","средняя",99],["Giant Spider","колющая","лёгкая",99],["Dragon Turtle","хаос","тяжёлая",18]];
+const WI=w=>'../new/i/wave'+String(w).padStart(2,'0')+'.png';
+const SWORDS='<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11.3" fill="#1c2a44" stroke="#d7ab55" stroke-width="1.1"/><g transform="translate(12 12) scale(.82) translate(-12 -12)"><path d="M4 4l2.6.5 9 9-2.1 2.1-9-9z" fill="#ece4d2"/><path d="M20 4l-2.6.5-9 9 2.1 2.1 9-9z" fill="#ece4d2"/><path d="M11.6 17.4l5.8-5.8M6.6 11.6l5.8 5.8" stroke="#d7ab55" stroke-width="2" stroke-linecap="round"/><path d="M15.6 15.6l3 3M8.4 15.6l-3 3" stroke="#d7ab55" stroke-width="2.4" stroke-linecap="round"/><circle cx="19.4" cy="19.4" r="1.5" fill="#d7ab55"/><circle cx="4.6" cy="19.4" r="1.5" fill="#d7ab55"/></g></svg>';
 const ECO=e=>'<span class="eco" title="виспы вместе со стартовым и апы ламбера"><img src="wisp.png" alt="виспы">'+e[0]+'<i></i><img src="lumberup.png" alt="апы ламбера">'+e[1]+'</span>';
 // frame for a player on a wave: k = X exact leak, H exact hold, L/l probable leak, A/a ate in mid (lower case = weak, wave 12 and later)
 function mark(p,wi){
@@ -227,11 +258,20 @@ function laneHTML(pl,w){
 function render(){
   const g=D.games[S.g]; if(S.w>g.w) S.w=g.w; const w=S.w, wi=w-1;
   // waves
-  let wh=''; for(let i=1;i<=g.w;i++){ const hl=g.p.some(p=>'XLl'.includes((p.k||'')[i-1]||'.')); wh+='<button type="button" data-w="'+i+'" aria-pressed="'+(i===w)+'"'+(hl?' class="hl" title="на этой волне кто-то пустил"':'')+'>'+i+'</button>'; }
+  let wh=''; for(let i=1;i<=g.w;i++){
+    if(i===11) wh+='<span class="gate" aria-hidden="true" title="арена после 10-й волны">'+SWORDS+'<span>арена</span></span>';
+    const nl=g.p.filter(p=>'XLl'.includes((p.k||'')[i-1]||'.')).length, cr=WV[i-1]||['?'];
+    wh+='<button type="button" data-w="'+i+'" aria-pressed="'+(i===w)+'" aria-label="Волна '+i+', '+esc(cr[0])+(nl?', пустили '+nl:'')+'" title="Волна '+i+': '+esc(cr[0])+(nl?', пустили '+nl+' из '+g.p.length:'')+'">'
+      +'<img src="'+WI(i)+'" alt="" width="34" height="34"><span class="n">'+i+'</span><span class="lk">'+(nl?'<i style="width:'+Math.max(25,nl/g.p.length*100)+'%"></i>':'')+'</span></button>'; }
   document.getElementById('waves').innerHTML=wh;
+  const selb=document.querySelector('.waves button[aria-pressed="true"]'), rail=document.querySelector('.wrail');
+  if(selb&&rail.scrollWidth>rail.clientWidth){ const l=selb.getBoundingClientRect().left-rail.getBoundingClientRect().left+rail.scrollLeft-rail.clientWidth/2+selb.offsetWidth/2; rail.scrollTo({left:Math.max(0,l)}); }
+  document.getElementById('ginfo').innerHTML='<span class="chip">'+g.w+' '+plural(g.w,'волна','волны','волн')+'</span><span class="chip win">победил '+TEAM[g.win]+'</span>'+(g.tour?'<span class="chip tour">турнир, с никами</span>':(g.x?'<span class="chip tour">пуски по табло</span>':''));
   // teams
   const tv=[0,0]; g.p.forEach(p=>tv[p.t]+=p.v[wi]||0);
-  document.getElementById('teams').innerHTML=[0,1].map(t=>{const s=(g.snd&&g.snd[t][wi])||0;return '<span>'+TEAM[t]+': вал <b>'+sp(tv[t])+'</b>'+(s>=500?' <span class="send" title="столько ламбера соперник заслал на эту волну, засыл делится по линиям по кругу">засыл '+sp(s)+'</span>':'')+(g.win===t?' <span class="win">победил</span>':'')+'</span>';}).join('')+'<span class="sub">волна '+w+' из '+g.w+'</span>';
+  const cr=WV[wi]||['?','','',0];
+  document.getElementById('teams').innerHTML=[0,1].map(t=>{const s=(g.snd&&g.snd[t][wi])||0;return '<div class="tb"><span class="th">'+TEAM[t]+(g.win===t?' <span class="win">победил</span>':'')+'</span><span class="tv" title="вал команды">'+sp(tv[t])+' <small>вал</small></span>'+(s>=500?'<span><span class="send" title="столько ламбера соперник заслал на эту волну, засыл делится по линиям по кругу">засыл на них '+sp(s)+'</span></span>':'<span class="small">засыла на эту волну не было</span>')+'</div>';}).join('')
+    +'<div class="tb wave"><img src="'+WI(w)+'" alt=""><div><div class="wt">Волна '+w+' из '+g.w+': '+esc(cr[0])+'</div><div class="ws">'+(cr[3]?cr[3]+' крипов на линию, ':'')+'атака '+cr[1]+', броня '+cr[2]+'</div></div></div>';
   // board: upper row then lower row, columns west outer, west inner, east inner, east outer
   const at=(t,s)=>g.p.findIndex(p=>p.t===t&&p.s===s);
   const order=[[0,0],[0,2],[1,0],[1,2],[0,1],[0,3],[1,1],[1,3]];
@@ -279,7 +319,7 @@ function render(){
   try{ history.replaceState(null,'','#g='+encodeURIComponent(g.n.replace('#',''))+'&w='+w+'&p='+S.p); }catch(e){}
 }
 const sel=document.getElementById('game');
-sel.innerHTML=D.games.map((g,i)=>'<option value="'+i+'">'+esc(g.n)+' · '+g.w+' волн · победил '+TEAM[g.win]+(g.tour?' · турнир, с никами':(g.x?' · пуски по табло':''))+'</option>').join('');
+sel.innerHTML=D.games.map((g,i)=>'<option value="'+i+'">'+esc(g.n)+', '+g.w+' '+plural(g.w,'волна','волны','волн')+', победил '+TEAM[g.win]+(g.tour?', с никами':(g.x?', пуски по табло':''))+'</option>').join('');
 sel.addEventListener('change',()=>{S.g=+sel.value;S.w=Math.min(S.w,D.games[S.g].w);render();});
 document.getElementById('waves').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.w=+b.dataset.w;render();}});
 document.getElementById('board').addEventListener('click',e=>{const b=e.target.closest('.lanecard');if(b){S.p=+b.dataset.p;render();}});
