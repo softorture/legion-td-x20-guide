@@ -533,7 +533,7 @@ _SVG = {
 }
 # section button icons by words in the heading, first match wins; unknown headings get no icon
 TOC_ICONS = [
-    ("что проверять", "svg:info"), ("арена", "svg:swords"), ("кинга", "new/i/king.png"), ("экономика", "new/i/wisp.png"),
+    ("пик своей", "icons/BTNstromgardefootman.png"), ("что проверять", "svg:info"), ("арена", "svg:swords"), ("кинга", "new/i/king.png"), ("экономика", "new/i/wisp.png"),
     ("за соперником", "svg:ask"), ("примеры с турниров", "svg:playg"),
     ("главное", "svg:bolt"), ("как читать", "svg:info"), ("словарь", "svg:book"), ("неизвестно", "svg:ask"),
     ("миф", "svg:check"), ("общий поток", "svg:swords"), ("вал по волнам", "svg:bars"),
