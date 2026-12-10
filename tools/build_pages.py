@@ -297,6 +297,7 @@ MERC = {  # send units, used only in columns about what is sent
     "катапульты": "ballista", "корабли": "orcishdestroyership", "бегемот": "behemoth", "бегемоты": "behemoth", "бегемотов": "behemoth",
     "демон": "demon", "демона": "demon", "кракен": "kraken", "кракенов": "kraken", "кряк": "kraken", "шаманов": "shaman",
     "орки": "warrior", "орков": "warrior", "лучники": "bowman", "hermit": "hermit",
+    "кракены": "kraken", "демоны": "demon", "демонов": "demon", "чёрные драконы": "blackdragon", "чёрный дракон": "blackdragon", "шаманы": "shaman", "шаман": "shaman", "furbolg": "furbolg", "ballista": "ballista",
 }
 WORD = "A-Za-zА-Яа-яЁё_"
 
@@ -373,6 +374,65 @@ def term_icons(cell, up):
         seen.add(f)
         return f'<span class="nw"><img class="ui ut" src="{up}icons/{f}.png" alt="" width="20" height="20">{w}</span>'
     return text_sub(cell, RX_TERM, fn)
+
+
+# ---------- resources in running text: «2 виспа», «3 апа ламбера», «500 золота», «1 500 ламбера», «чемп +90», prices in brackets ----------
+_N = r"\d{1,3}(?:[  ]\d{3})+|\d+"
+RES_RX = re.compile(
+    r"(?<![\w\d/.,+\-])(?P<sign>\+)?(?P<n1>" + _N + r")(?:(?P<mid>\s+(?:до|или)\s+)(?P<n2>" + _N + r"))?\s+(?P<word>висп(?:а|ов|ами)?|ап(?:а|ов)?\s+ламбера|золот(?:а|ом)|ламб(?:ера|а))(?![\w])",
+    re.I)
+CHAMP_RX = re.compile(r"(?<![\w])(?P<w>чемп)\s+\+(?P<n>" + _N + r")(?![\d])", re.I)
+MERC_ONLY = r"бегемот\w*|демон\w*|кракен\w*|варлок\w*|шаман\w*|дракончик\w*|виверн\w*|колесниц\w*|катапульт\w*|корабл\w*|чёрн\w+ дракон\w*|Hermit|Warrior|Bowman|Commander|Furbolg|Black Dragon|Chariot|Behemoth|Kraken|Demon|Shaman|Wyvern|Whelp|Warlock|Ballista"
+MERC_PRICE_RX = re.compile(r"(?P<name>(?<![\w])(?:" + MERC_ONLY + r"))\s+\((?P<n>" + _N + r")\)", re.I)
+UNIT_PRICE_RX = re.compile(r"(?P<name>(?<![\w])[A-Z][A-Za-z_\\]+(?: [A-Z][A-Za-z_\\]+){0,3})\s+\((?P<n>" + _N + r")\)")
+_RES_ICON = {"висп": ("wisp", "виспов"), "ап": ("lumberup", "апов ламбера"), "золот": ("gold", "золота"), "ламб": ("lumber", "ламбера")}
+_SKIP_RX = re.compile(r"<(h[1-6]|a|script|style|nav|summary|code|figure|button)\b.*?</\1>|<div class=\"chat\">.*?</div>\s*</div>\s*</div>|<q\b.*?</q>", re.S)
+
+
+UNIT_PRICE_OK = None  # filled lazily from UNIT_ICON plus upgrade names
+
+
+def _unit_ok():
+    global UNIT_PRICE_OK
+    if UNIT_PRICE_OK is None:
+        UNIT_PRICE_OK = set(UNIT_ICON) | {"Pyro", "Destroyer", "Doppelganger", "Krogoth", "Mutant", "Thunderbird", "Trident", "Maverick", "Oceanus", "Crusader", "Violet",
+                                          "Cavalier", "War Machine", "Leviathan", "Dark Mage", "Fire Archer", "Skeletor", "Capture Flag", "Zeus", "Dwarven Engineer",
+                                          "Tree of Time", "Hades", "Mr\\_Dick", "Mr_Dick", "Tree of Travel", "Nightmare", "Harbinger", "Dragon Aspect", "Forsaken One", "Greymane"}
+    return UNIT_PRICE_OK
+
+
+def _ri(up, f, alt):
+    return f'<img class="ei" src="{up}new/i/{f}.png" alt="{alt}" title="{alt}">'
+
+
+def res_text(t, up):
+    def fn(m):
+        w = m.group("word").lower()
+        f, alt = next(v for k, v in _RES_ICON.items() if w.startswith(k))
+        num = (m.group("sign") or "") + m.group("n1") + ((m.group("mid") + m.group("n2")) if m.group("n2") else "")
+        return f'<span class="nw">{_ri(up, f, alt)}{num}</span>'
+    t = RES_RX.sub(fn, t)
+    t = CHAMP_RX.sub(lambda m: f'<span class="nw">{_ri(up, "champ", "чемп")}+{m.group("n")}</span>', t)
+    t = MERC_PRICE_RX.sub(lambda m: f'{m.group("name")} (<span class="nw">{_ri(up, "lumber", "ламбера")}{m.group("n")}</span>)', t)
+    t = UNIT_PRICE_RX.sub(lambda m: f'{m.group("name")} (<span class="nw">{_ri(up, "gold", "золота")}{m.group("n")}</span>)' if m.group("name") in _unit_ok() else m.group(0), t)
+    return t
+
+
+def res_icons(body, up):
+    """apply res_text to text outside tags, skipping headings, links, scripts, charts, chat phrases and quotes"""
+    # a price in brackets right after a unit or merc icon: gold for units, lumber for mercs
+    body = re.sub(r'(<span class="nw"><img class="ui( um)?"[^>]*>[^<]+</span>)\s+\((' + _N + r')\)',
+                  lambda m: m.group(1) + f' (<span class="nw">{_ri(up, "lumber" if m.group(2) else "gold", "ламбера" if m.group(2) else "золота")}{m.group(3)}</span>)', body)
+    out, pos = "", 0
+    for m in _SKIP_RX.finditer(body):
+        out += text_sub(body[pos:m.start()], re.compile(r"[\s\S]+"), lambda x: res_text(x.group(0), up)) + m.group(0)
+        pos = m.end()
+    return out + text_sub(body[pos:], re.compile(r"[\s\S]+"), lambda x: res_text(x.group(0), up))
+
+
+def unit_price_icons(cell, up):
+    """«Mr_Dick (60)» in unit tables: the bracket price is gold"""
+    return text_sub(cell, UNIT_PRICE_RX, lambda m: f'{m.group("name")} (<span class="nw">{_ri(up, "gold", "золота")}{m.group("n")}</span>)')
 
 
 def eco_icons(up, wisp=None, lum=None):
@@ -832,6 +892,12 @@ def render(src, depth):
 
     if src == "tournament.md":
         body = tournament_cards(body, up)
+    body = res_icons(body, up)
+    # wisp/lumber-up pairs like 3/1 or 6/1 where the element talks about the economy (10/N is handled above)
+    eco_pair = re.compile(r"(?<![\d/.,])([1-9])/([0-9])(?![\d/%])")
+    body = re.sub(r"(<(td|li|p)\b[^>]*>)(.*?)(</\2>)",
+                  lambda m: m.group(1) + (text_sub(m.group(3), eco_pair, lambda x: f'<span class="nw" title="{x.group(1)} виспов, {x.group(2)} апов ламбера"><img class="ei" src="{up}new/i/wisp.png" alt="">{x.group(1)}/<img class="ei" src="{up}new/i/lumberup.png" alt="">{x.group(2)}</span>')
+                                      if re.search(r"висп|[Ээ]ко|табло", strip(m.group(3))) else m.group(3)) + m.group(4), body, flags=re.S)
 
     # hero, contents and sections
     title = re.sub("<[^>]+>", "", re.search(r"<h1[^>]*>(.*?)</h1>", body).group(1))
