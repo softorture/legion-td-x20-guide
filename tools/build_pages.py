@@ -416,7 +416,7 @@ def chart_champion(up):
     return (f'<figure class="pc chamfer" style="margin:4px 0 14px"><h4>Доля сильных игроков, взявших чемпа, по волнам 1 до 14</h4>'
             f'<div class="key"><span><i style="background:{C_GOLD}"></i>берут чемпа</span><span><i style="background:{C_BLUE}"></i>волны 7, 10 и 13, где чемпа чаще пропускают</span></div>'
             f'<div class="cols" role="img" aria-label="Доля сильных игроков, взявших чемпа, по волнам 1 до 14">{cols}</div>'
-            '<p class="note">94 реплея хай игр.</p></figure>')
+            '<p class="note">Почти сотня реплеев хай игр.</p></figure>')
 
 
 def chart_value_bins(head, rows):
@@ -655,7 +655,8 @@ def page(key, src, depth):
 
 def cheatsheet(depth):
     """docs/new/index.html on top, README.md below it, one footer"""
-    s = (DOCS / "new" / "index.html").read_text(encoding="utf-8")
+    tools = Path(__file__).resolve().parent  # the interactive part: concept template + data kept next to this script
+    s = (tools / "concept_template.html").read_text(encoding="utf-8").replace("__DATA__", (tools / "concept_data.json").read_text(encoding="utf-8"))
     t, body, foot = render("README.md", depth)
     body = body.replace('<header class="hero">', '<div class="intro">', 1).replace("</header>", "</div>", 1)
     body = re.sub(r"<h1([^>]*)>(.*?)</h1>", r"<h2\1>\2</h2>", body, count=1, flags=re.S)
@@ -704,6 +705,8 @@ if __name__ == "__main__":
         print("page", folder, len(out))
     if "--no-nav" not in sys.argv:  # the stats page and the builds viewer only get their nav row refreshed
         patch_nav(DOCS / "stats" / "index.html", "stats", 1)
+        (DOCS / "new").mkdir(exist_ok=True)  # the old concept address forwards to the site root too
+        (DOCS / "new" / "index.html").write_text('<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Основы</title><meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="../"></head><body><a href="../">Основы</a></body></html>', encoding="utf-8")
         (DOCS / "cheatsheet").mkdir(exist_ok=True)  # old address of Основы: forward to the site root
         (DOCS / "cheatsheet" / "index.html").write_text('<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Основы</title><meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="../"></head><body><a href="../">Основы</a></body></html>', encoding="utf-8")
         patch_nav(DOCS / "builds" / "index.html", "builds", 1)

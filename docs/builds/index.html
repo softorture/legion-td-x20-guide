@@ -330,7 +330,7 @@ document.getElementById('o-front').addEventListener('click',()=>{S.front=true;re
 document.getElementById('o-map').addEventListener('click',()=>{S.front=false;render();});
 document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
 try{ const h=new URLSearchParams(location.hash.slice(1)); const gi=D.games.findIndex(g=>g.n==='#'+h.get('g')); if(gi>=0){S.g=gi;sel.value=gi;} if(h.get('w'))S.w=Math.max(1,+h.get('w')||1); if(h.get('p'))S.p=Math.max(0,+h.get('p')||0); }catch(e){}
-document.getElementById('lead').textContent='Расстановка юнитов на линиях всех восьми игроков, волна за волной. '+D.games.length+' хай игр, режим Prophet, 4 на 4. Можно выбрать игру и листать волны, по клику линия открывается крупно.';
+document.getElementById('lead').textContent='Расстановка юнитов на линиях всех восьми игроков, волна за волной. почти сотня хай игр, режим Prophet, 4 на 4. Можно выбрать игру и листать волны, по клику линия открывается крупно.';
 render();
 </script>
 </body>
