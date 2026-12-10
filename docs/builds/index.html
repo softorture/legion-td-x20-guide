@@ -146,6 +146,8 @@ footer{color:var(--text-2);font-size:14px;border-top:1px solid var(--line);paddi
 @media (max-width:520px){
   .board{grid-template-columns:1fr}
 }
+.tb .ws img.tico,img.tico{display:inline-block;width:18px!important;height:18px!important;border-radius:3px;vertical-align:-4px;margin:0 5px 0 0;box-shadow:0 0 0 1px #8c7342;border:0}
+.nw{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -222,6 +224,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 let S={g:0,w:1,p:0,front:true};
 const CREEPS=D.creeps||[];
 const WV=[["Crab","колющая","без брони",90],["Murloc","обычная","без брони",90],["Scorpion","обычная","средняя",100],["Quilbeast","колющая","тяжёлая",140],["Hawk","магическая","лёгкая",108],["Rock Golem","осадная","укреплённая",126],["Satyr","колющая","лёгкая",112],["Acolyte","магическая","средняя",170],["Zombie","обычная","тяжёлая",120],["Draenei Chieftain","хаос","лёгкая",17],["Clockwerk Goblin","осадная","укреплённая",100],["Siren","колющая","средняя",120],["Couatl","магическая","лёгкая",100],["Tuskar Warrior","обычная","средняя",125],["Centaur","обычная","тяжёлая",100],["Salamander","магическая","лёгкая",160],["Flesh Golem","осадная","укреплённая",70],["Sludge Flinger","магическая","средняя",99],["Giant Spider","колющая","лёгкая",99],["Dragon Turtle","хаос","тяжёлая",18]];
+const ATK2={'колющая':'atk_pierce','обычная':'atk_normal','магическая':'atk_magic','осадная':'atk_siege','хаос':'atk_chaos'}, ARM2={'без брони':'arm_none','лёгкая':'arm_light','средняя':'arm_medium','тяжёлая':'arm_heavy','укреплённая':'arm_fort'};
+const TI=f=>f?'<img class="tico" src="../icons/'+f+'.png" alt="" width="18" height="18">':'';
 const WI=w=>'../new/i/wave'+String(w).padStart(2,'0')+'.png';
 const SWORDS='<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11.3" fill="#1c2a44" stroke="#d7ab55" stroke-width="1.1"/><g transform="translate(12 12) scale(.82) translate(-12 -12)"><path d="M4 4l2.6.5 9 9-2.1 2.1-9-9z" fill="#ece4d2"/><path d="M20 4l-2.6.5-9 9 2.1 2.1 9-9z" fill="#ece4d2"/><path d="M11.6 17.4l5.8-5.8M6.6 11.6l5.8 5.8" stroke="#d7ab55" stroke-width="2" stroke-linecap="round"/><path d="M15.6 15.6l3 3M8.4 15.6l-3 3" stroke="#d7ab55" stroke-width="2.4" stroke-linecap="round"/><circle cx="19.4" cy="19.4" r="1.5" fill="#d7ab55"/><circle cx="4.6" cy="19.4" r="1.5" fill="#d7ab55"/></g></svg>';
 const ECO=e=>'<span class="eco" title="виспы вместе со стартовым и апы ламбера"><img src="wisp.png" alt="виспы">'+e[0]+'<i></i><img src="lumberup.png" alt="апы ламбера">'+e[1]+'</span>';
@@ -271,7 +275,7 @@ function render(){
   const tv=[0,0]; g.p.forEach(p=>tv[p.t]+=p.v[wi]||0);
   const cr=WV[wi]||['?','','',0];
   document.getElementById('teams').innerHTML=[0,1].map(t=>{const s=(g.snd&&g.snd[t][wi])||0;return '<div class="tb"><span class="th">'+TEAM[t]+(g.win===t?' <span class="win">победил</span>':'')+'</span><span class="tv" title="вал команды">'+sp(tv[t])+' <small>вал</small></span>'+(s>=500?'<span><span class="send" title="столько ламбера соперник заслал на эту волну, засыл делится по линиям по кругу">засыл на них '+sp(s)+'</span></span>':'<span class="small">засыла на эту волну не было</span>')+'</div>';}).join('')
-    +'<div class="tb wave"><img src="'+WI(w)+'" alt=""><div><div class="wt">Волна '+w+' из '+g.w+': '+esc(cr[0])+'</div><div class="ws">'+(cr[3]?cr[3]+' крипов на линию, ':'')+'атака '+cr[1]+', броня '+cr[2]+'</div></div></div>';
+    +'<div class="tb wave"><img src="'+WI(w)+'" alt=""><div><div class="wt">Волна '+w+' из '+g.w+': '+esc(cr[0])+'</div><div class="ws">'+(cr[3]?cr[3]+' крипов на линию, ':'')+'<span class="nw">'+TI(ATK2[cr[1]])+'атака '+cr[1]+'</span>, <span class="nw">'+TI(ARM2[cr[2]])+'броня '+cr[2]+'</span></div></div></div>';
   // board: upper row then lower row, columns west outer, west inner, east inner, east outer
   const at=(t,s)=>g.p.findIndex(p=>p.t===t&&p.s===s);
   const order=[[0,0],[0,2],[1,0],[1,2],[0,1],[0,3],[1,1],[1,3]];

@@ -248,6 +248,7 @@ UNIT_ICON = {
     "Captain": "BTNSpellBreaker.png", "Dragon Hawk": "BTNGryphonAviary.png", "Bottom Feeder": "BTNLobstrokkRed.png", "Peasant": "BTNPeasant.png",
     "Acolyte": "BTNAcolyte.png", "Gateguard": "BTNFelGuard.png", "Spawn of Dragon": "BTNBlueDragonSpawn.png", "Orc Warchief": "BTNChaosWarlord.png",
 }
+UNIT_ICON.update({k: v for k, v in {"Proton": "BTNWispSplode.png", "Orc Warchief": "BTNChaosWarlord.png", "Gateguard": "BTNFelGuard.png", "Flying Machine": "BTNFlyingMachine.png", "Bone Warrior": "BTNSkeletonWarrior.png", "Nightmare": "BTNFacelessOne.png", "Knight": "BTNKnight.png", "Mr_Dick": "custom_h11H.png", "Outcast": "BTNDeepLordRevenant.png", "Spawn of Dragon": "BTNBlueDragonSpawn.png", "Aqua Spirit": "BTNSummonWaterElemental.png", "Servant": "BTNPeon.png", "Prisoner": "BTNCagedIllidan.png", "Ghoul": "BTNGhoul.png", "Troll Fighter": "BTNForestTroll.png", "Goblin Scientist": "BTNGoblinSapper.png", "Young Witch Doctor": "BTNOrcWarlockRed.png", "Watcher": "BTNScout.png", "Ent": "BTNEnt.png", "Orc Warrior": "BTNGrunt.png", "Novice": "BTNBloodElfPeasant.png", "Captain": "BTNSpellBreaker.png", "Infantry": "BTNRifleman.png", "Colt": "BTNHippogriff.png", "Medicine Man": "BTNWitchDoctor.png", "Mudman": "BTNRockGolem.png", "Tuskarr": "BTNTuskaarBrown.png", "Archer": "BTNHighElvenArcher.png", "Zombie": "BTNZombie.png", "Overseer": "BTNObsidianStatue.png", "Orc Warlock": "BTNChaosWarlockGreen.png", "Yggdrasil": "BTNTreeOfLife.png", "Peasant": "BTNPeasant.png", "Meat Wagon": "BTNMeatWagon.png", "Young Frost Dragon": "BTNBlueDragonRoost.png", "Priest": "BTNPriest.png", "Carrion Spitter": "BTNCryptFiend.png", "Polar Bear": "BTNFrostBear.png", "Disciple": "BTNBanditMage.png", "Ranger": "BTNArcher.png", "Guardian of Death": "BTNPitLord.png", "Ice Troll": "BTNIceTrollShadowPriest.png", "Necromancer": "BTNNecromancer.png", "Acolyte": "BTNAcolyte.png", "Tribesman": "BTNHeadhunter.png", "Mermaid": "BTNSeaWitch.png", "DSG": "BTNHeroAvatarOfFlame.png", "Sentry": "BTNHuntress.png", "Wandigoo": "BTNWendigo.png", "Steamroller": "BTNGoblinSteamroller.png", "Harpy": "BTNHarpy.png", "Komodo": "BTNSnapDragon.png", "Sea Giant": "BTNSeaGiantGreen.png", "Minotaur": "BTNTauren.png", "Wanderer": "BTNShade.png", "Cyborg": "BTNArmorGolem.png", "Moon Guard": "BTNAssassin.png", "Grizzly": "BTNGrizzlyBear.png", "Silithid Mindslayer": "BTNNerubianSniper.png", "Harlot": "BTNDemoness.png", "Seer of Darkness": "BTNNetherDragon.png", "Wyvern": "BTNWyvern.png", "Specter": "BTNBanshee.png", "Machine Turret": "BTNTurret.png", "Tempest": "BTNGoblinZeppelin.png", "Bottom Feeder": "BTNLobstrokkRed.png", "Goblin Brawler": "BTNGreedisGood2.png", "Apparition": "BTNSpiritWyvern.png", "Dragon Hawk": "BTNGryphonAviary.png", "Tree of Travel": "BTNAncientOfLore.png", "Sprite": "BTNFaerieDragon.png", "Hatchling": "BTNMurgalSlave.png", "Halfbreed": "BTNDruidOfTheClaw.png", "Egg Sack": "BTNPhoenixEgg.png", "Footman": "BTNFootman.png", "Phantom": "BTNVoidWalker.png", "Gnoll Warrior": "BTNGnoll.png", "Lord of Death": "BTNEredarWarlockPurple.png", "Ogre Basher": "BTNOgre.png", "Neotank": "BTNSteamTank.png", "Peewee": "BTNFootman.png", "Raider": "BTNRaider.png", "Druid": "BTNDruidOfTheTalon.png", "Geomancer": "BTNKoboldGeomancer.png", "Dark Priest": "BTNPriest.png", "Frost Wolf": "BTNTimberWolf.png"}.items() if k not in UNIT_ICON})  # every builder unit from the stats page
 NICK = {  # spoken names, in the forms the guide uses, -> unit
     "вода": "Aqua Spirit", "воду": "Aqua Spirit", "водой": "Aqua Spirit", "ап вода": "Oceanus",
     "клетка": "Prisoner", "клетку": "Prisoner", "клеткой": "Prisoner", "клетки": "Prisoner", "маврик": "Maverick",
@@ -267,6 +268,7 @@ NICK = {  # spoken names, in the forms the guide uses, -> unit
     "хил аура": "Young Witch Doctor", "лайфстил аура": "Overseer", "китайское медло": "Tree of Travel",
     "ап конь": "Cavalier", "ап стимы": "-", "ап мишки": "-", "ап фанты": "-", "ап дирики": "Leviathan",
     "скелетик": "Bone Warrior", "скелетики": "Bone Warrior", "тандыр": "Thunderbird", "крог": "Cyborg",
+    "комодо": "Komodo", "чиф": "Orc Warchief", "чифа": "Orc Warchief", "форсакены": "Outcast", "форсакен": "Outcast", "медицина": "Medicine Man",
 }
 MERC = {  # send units, used only in columns about what is sent
     "колесницы": "chariot", "колесницами": "chariot", "commander": "commander", "виверны": "wyvern", "виверн": "wyvern",
@@ -303,10 +305,53 @@ def unit_icons(cell, up, merc):
             return f'<span class="nw"><img class="ui um" src="{up}new/i/merc_{f}.png" alt="" width="20" height="20">{w}</span>'
         u = NICK.get(k) or next((n for n in UNIT_ICON if n.lower() == k), None)
         f = UNIT_ICON.get(u)
+        if not f or u in seen: return w
+        seen.add(u)
+        return f'<span class="nw"><img class="ui" src="{up}icons/{f}" alt="" width="20" height="20">{w}</span>'
+    out = text_sub(cell, RX_MERC if merc else RX_NICK, fn)
+    if not merc and "Captain" not in seen:  # the unit, not a nickname like Captain[V]: only when a number follows
+        out = text_sub(out, re.compile(r"(?<![A-Za-z\[])(Captain)(?= \d)"), lambda m: f'<span class="nw"><img class="ui" src="{up}icons/{UNIT_ICON["Captain"]}" alt="" width="20" height="20">Captain</span>')
+    return out
+
+
+TERM = {  # roles, attack and armor types -> icon in docs/icons
+    "стенка": "role_wall", "настрел": "role_dps", "ауры и поддержка": "role_aura", "аура и поддержка": "role_aura",
+    "дебаферы": "role_debuff", "дебафер": "role_debuff",
+    "колющая": "atk_pierce", "колющий": "atk_pierce", "колющего": "atk_pierce", "пирс": "atk_pierce",
+    "обычная": "atk_normal", "обычный": "atk_normal",
+    "магическая": "atk_magic", "магия": "atk_magic", "магический": "atk_magic", "магией": "atk_magic",
+    "осадная": "atk_siege", "осадный": "atk_siege", "осада": "atk_siege", "осадой": "atk_siege", "хаос": "atk_chaos",
+    "лёгкая": "arm_light", "средняя": "arm_medium", "тяжёлая": "arm_heavy", "укреплённая": "arm_fort", "без брони": "arm_none",
+}
+RX_TERM = _alt(TERM)
+
+
+PROSE_RX = re.compile(r"(?<![" + WORD + r"])((?:колющ|обычн|магическ|осадн)\w*\s+(?:урон|атак)\w*|(?:лёгк|средн|тяжёл|укреплённ)\w*\s+брон\w*|без брони|пирс\w*|маги(?:я|ю|ей)|осад(?:а|у|ой|ы))(?![" + WORD + r"])", re.I)
+PROSE_STEM = [("колющ", "atk_pierce"), ("пирс", "atk_pierce"), ("обычн", "atk_normal"), ("магическ", "atk_magic"), ("маги", "atk_magic"), ("осад", "atk_siege"),
+              ("лёгк", "arm_light"), ("средн", "arm_medium"), ("тяжёл", "arm_heavy"), ("укреплённ", "arm_fort"), ("без брони", "arm_none")]
+
+
+def prose_terms(h, up):
+    """attack and armor phrases in running text get their icon once per paragraph or list item"""
+    seen = set()
+
+    def fn(m):
+        w = m.group(1); f = next((v for k, v in PROSE_STEM if w.lower().startswith(k)), None)
         if not f or f in seen: return w
         seen.add(f)
-        return f'<span class="nw"><img class="ui" src="{up}icons/{f}" alt="" width="20" height="20">{w}</span>'
-    return text_sub(cell, RX_MERC if merc else RX_NICK, fn)
+        return f'<span class="nw"><img class="ui ut" src="{up}icons/{f}.png" alt="" width="20" height="20">{w}</span>'
+    return text_sub(h, PROSE_RX, fn)
+
+
+def term_icons(cell, up):
+    seen = set()
+
+    def fn(m):
+        w = m.group(1); f = TERM.get(w.lower())
+        if not f or f in seen: return w
+        seen.add(f)
+        return f'<span class="nw"><img class="ui ut" src="{up}icons/{f}.png" alt="" width="20" height="20">{w}</span>'
+    return text_sub(cell, RX_TERM, fn)
 
 
 def eco_icons(up, wisp=None, lum=None):
@@ -327,7 +372,7 @@ def parse_table(t):
 
 
 def build_table(head, rows, aligns=None):
-    h = "<table><thead><tr>" + "".join(f"<th>{c}</th>" for c in head) + "</tr></thead><tbody>"
+    h = "<table><thead><tr>" + "".join(f"<th>{html.escape(c)}</th>" for c in head) + "</tr></thead><tbody>"
     lab = lambda i: html.escape(strip(head[i]), quote=True) if i < len(head) else ""
     for r in rows: h += "<tr>" + "".join(f'<td data-label="{lab(i)}">{c}</td>' for i, c in enumerate(r)) + "</tr>"
     return '<div class="tbl chamfer">' + h + "</tbody></table></div>"
@@ -390,6 +435,7 @@ def enhance_table(t, up):
                 c = eco_icons(up, lum=strip(c))
             elif not hd.startswith("Итог"):
                 c = unit_icons(c, up, i in merc_cols)
+                c = term_icons(c, up) if strip(c).lower() in TERM or strip(c).lower().split(":")[0] in TERM else prose_terms(c, up)
             if hd == "Итог" or hd.startswith("Итог"):
                 s = strip(c).lower()
                 cls = "v-no" if s.startswith("не ") else ("v-yes" if s.startswith("правда") else "v-mid")
@@ -604,6 +650,8 @@ def render(src, depth):
                 break
         return f'href="{href}"' if m.group(0).startswith("href") else f'src="{href}"'
     body = re.sub(r'(?:href|src)="([^"]+)"', lambda m: fix(m), body)
+    body = re.sub(r"<th([^>]*)>([^<]+)</th>", lambda m: f"<th{m.group(1)}>{term_icons(m.group(2), up)}</th>" if html.unescape(m.group(2)).strip().lower() in TERM else m.group(0), body)
+    body = re.sub(r"(<h3[^>]*>)(Стенка|Настрел|Аура и поддержка|Ауры и поддержка|Дебаферы)(</h3>)", lambda m: m.group(1) + term_icons(m.group(2), up) + m.group(3), body)
 
     # footer: the closing lines of every markdown file
     foot = []
@@ -653,6 +701,9 @@ def render(src, depth):
 
 def page(key, src, depth):
     t, body, foot = render(src, depth)
+    up = "../" * depth
+    body = re.sub(r"<th([^>]*)>([^<]+)</th>", lambda m: f"<th{m.group(1)}>{term_icons(m.group(2), up)}</th>" if html.unescape(m.group(2)).strip().lower() in TERM else m.group(0), body)
+    body = re.sub(r"(<(p|li)\b[^>]*>)(.*?)(</\2>)", lambda m: m.group(1) + prose_terms(m.group(3), up) + m.group(4), body, flags=re.S)
     out = PAGE.format(title=html.escape(t), night_css=NIGHT_CSS, prose_css=PROSE_CSS, nav=nav(key, depth), body=body, footer=foot)
     # a space inside a number such as 25 000 must not break a line
     return re.sub(r"(?<=[\s>'(])(\d{1,3}) (\d{3})(?=[\s<.,:;)'])", "\\1\u00a0\\2", out)

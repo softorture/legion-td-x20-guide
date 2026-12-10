@@ -95,6 +95,8 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.2;mar
 .merc span{display:inline-flex;align-items:center;gap:6px;font-size:14px}
 .merc img{width:26px;height:26px;border-radius:2px;box-shadow:0 0 0 1px var(--red)}
 .merc span{white-space:nowrap}
+.chip{display:inline-flex;align-items:center}
+.chip .tico{display:inline-block;width:20px;height:20px;border-radius:3px;margin-right:6px;box-shadow:0 0 0 1px var(--gold-dim)}
 .merc small{color:var(--text-2);font-size:12px}
 .merc em{font-style:normal;font-size:12px;font-weight:600;color:#f0b3ac;background:rgba(224,89,77,.14);border-radius:3px;padding:0 5px}
 .hbar.win .t i{background:var(--gold)}
@@ -215,6 +217,8 @@ function rail(){
   });
   const r=document.getElementById('rail'); r.innerHTML=h;
 }
+const ATK={'колющая':'atk_pierce','обычная':'atk_normal','магическая':'atk_magic','осадная':'atk_siege','хаос':'atk_chaos'}, ARM={'без брони':'arm_none','лёгкая':'arm_light','средняя':'arm_medium','тяжёлая':'arm_heavy','укреплённая':'arm_fort'};
+function tIco(f){return f?'<img class="tico" src="'+U+f+'.png" alt="" width="20" height="20">':'';}
 function mixh(m){return '<div class="merc">'+m.map(x=>'<span title="'+esc(x.n)+', '+x.p+' ламбера, '+pct(x.s)+' ламбера засыла"><img src="'+I+x.i+'" alt="">'+esc(x.n)+' <small>'+x.p+'</small><em>'+pct(x.s)+'</em></span>').join('')+'</div><p class="small" style="margin:6px 0 0">рядом с именем цена в ламбере, справа доля от всего ламбера засыла на эту волну</p>';}
 function arenaCard(){
   const A=D.arena, H=A.high, P=A.pub;
@@ -241,7 +245,7 @@ function card(){
   const e=W[cur-1]; const [wi,lu]=e.eco.split('/').map(Number);
   let h='<div class="wave">'
    +'<div class="who"><div class="big"><img src="'+I+e.icon+'" alt=""></div><div><h3>Волна '+e.w+'</h3><p>'+esc(e.creep)+', '+e.count+' крипов на линию</p>'
-   +'<div class="chips">'+(e.atk?'<span class="chip">атака: '+e.atk+'</span>':'')+(e.arm?'<span class="chip">броня: '+e.arm+'</span>':'')+'<span class="chip">линия даёт '+sp(e.lane)+' золота</span>'+(e.champ_gold?'<span class="chip">чемп +'+e.champ_gold+'</span>':'')+'</div></div></div>'
+   +'<div class="chips">'+(e.atk?'<span class="chip">'+tIco(ATK[e.atk])+'атака: '+e.atk+'</span>':'')+(e.arm?'<span class="chip">'+tIco(ARM[e.arm])+'броня: '+e.arm+'</span>':'')+'<span class="chip">линия даёт '+sp(e.lane)+' золота</span>'+(e.champ_gold?'<span class="chip">чемп +'+e.champ_gold+'</span>':'')+'</div></div></div>'
    +'<div class="block"><h4>Вал к началу волны</h4><div class="bignum"><img src="'+I+'gold.png" alt="">'+(e.val?sp(e.val):'нет данных')+'</div><p class="small" style="margin:8px 0 0">столько держат сильные игроки, которые до 9-й волны не текли</p></div>'
    +'<div class="block"><h4>Экономика, как на табло: '+e.eco+'</h4>'+slots(wi,10,'wisp.png','виспов '+wi+' из 10')+slots(lu,9,'lumberup.png','апов ламбера '+lu+' из 9')
    +'<p class="small" style="margin:6px 0 0">виспы вместе со стартовым и апы ламбера</p></div>';
