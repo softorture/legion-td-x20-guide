@@ -4,13 +4,17 @@
   <radialGradient id="f_clean" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#26303c"/><stop offset="1" stop-color="#121821"/></radialGradient>
 </defs>
 <g>
-  <path d="M30 0 H54 L64 58 H44 Z" fill="#1f3b2c"/><path d="M38 0 H44 L55 58 H50 Z" fill="#7dffb0" opacity=".85"/>
-  <path d="M90 0 H66 L56 58 H76 Z" fill="#1f3b2c"/><path d="M82 0 H76 L65 58 H70 Z" fill="#7dffb0" opacity=".85"/>
+  <path d="M30 0 H54 L64 58 H44 Z" fill="#6a0f1a"/><path d="M38 0 H44 L55 58 H50 Z" fill="#ff4d5e" opacity=".85"/>
+  <path d="M90 0 H66 L56 58 H76 Z" fill="#111111"/><path d="M82 0 H76 L65 58 H70 Z" fill="#ff4d5e" opacity=".85"/>
   <path d="M30 0 H54 L64 58 H44 Z M90 0 H66 L56 58 H76 Z" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1"/>
   <rect x="46" y="52" width="28" height="10" rx="2" fill="#2a2218" stroke="#000" stroke-opacity=".4"/>
 </g>
 <polygon points="60.0,56.0 65.6,61.4 72.4,57.6 76.5,64.3 84.0,62.4 86.2,69.9 93.9,70.1 94.1,77.8 101.6,80.0 99.7,87.5 106.4,91.6 102.6,98.4 108.0,104.0 102.6,109.6 106.4,116.4 99.7,120.5 101.6,128.0 94.1,130.2 93.9,137.9 86.2,138.1 84.0,145.6 76.5,143.7 72.4,150.4 65.6,146.6 60.0,152.0 54.4,146.6 47.6,150.4 43.5,143.7 36.0,145.6 33.8,138.1 26.1,137.9 25.9,130.2 18.4,128.0 20.3,120.5 13.6,116.4 17.4,109.6 12.0,104.0 17.4,98.4 13.6,91.6 20.3,87.5 18.4,80.0 25.9,77.8 26.1,70.1 33.8,69.9 36.0,62.4 43.5,64.3 47.6,57.6 54.4,61.4" fill="url(#r_clean)" stroke="#5d6773" stroke-width="1"/><circle cx="60" cy="104" r="37" fill="url(#f_clean)" stroke="#5d6773" stroke-width="1"/><circle cx="60" cy="104" r="34.5" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width=".8" stroke-dasharray="2 3"/>
-<path d="M60 80 L80 86 V102 C80 116 71 124 60 128 C49 124 40 116 40 102 V86 Z" fill="#1c2a3a" stroke="#e8eef5" stroke-width="2"/>
-<path d="M50 104 L57 111 L71 95" fill="none" stroke="#7dffb0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M84 80 l1.6 4.4 4.4 1.6 -4.4 1.6 -1.6 4.4 -1.6 -4.4 -4.4 -1.6 4.4 -1.6 Z M36 116 l1.2 3.3 3.3 1.2 -3.3 1.2 -1.2 3.3 -1.2 -3.3 -3.3 -1.2 3.3 -1.2 Z" fill="#ffffff"/>
+<path d="M30 122 C36 108 44 100 52 98 C46 106 48 114 56 114 C50 106 56 92 66 90 C58 100 62 112 70 112 C78 112 84 104 88 96 C90 108 86 120 78 126 Z" fill="#3aa0e0" stroke="#0b2a44" stroke-width="1"/>
+<path d="M30 122 C38 118 46 124 54 120 C62 116 70 124 78 120 C82 118 86 122 88 124 L86 128 H32 Z" fill="#1f6fae"/>
+<path d="M44 98 C48 94 54 94 56 96 M64 90 C68 87 72 88 74 90" stroke="#e8f6ff" stroke-width="2" fill="none" stroke-linecap="round"/>
+<g transform="rotate(-38 60 104)">
+<rect x="57.5" y="70" width="5" height="52" rx="1" fill="#f4f6f8" stroke="#2b0a0f" stroke-width="1"/><path d="M57.5 70 L60 62 L62.5 70 Z" fill="#f4f6f8" stroke="#2b0a0f" stroke-width="1"/>
+<rect x="50" y="121" width="20" height="4" rx="1" fill="#e8eef5" stroke="#2b0a0f" stroke-width=".8"/><rect x="58" y="125" width="4" height="11" fill="#7a4a1a"/><circle cx="60" cy="138" r="2.6" fill="#e8eef5"/></g>
+<path d="M40 86 l6 4 M80 116 l6 -3" stroke="#ff4d5e" stroke-width="2" stroke-linecap="round"/>
 </svg>
