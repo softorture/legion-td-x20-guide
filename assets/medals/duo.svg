@@ -14,6 +14,6 @@
 <path d="M0 -12 L9 -9 V-1 C9 6 5 10 0 12 Z" fill="#ffffff" opacity=".18"/><path d="M-6 -2 L0 6 L6 -2" fill="none" stroke="#bcd0ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
 <g transform="translate(74 106) rotate(12) scale(1.32)"><path d="M0 -19 L15 -14 V-1 C15 10 8 16 0 19 C-8 16 -15 10 -15 -1 V-14 Z" fill="#d8475a" stroke="#2a0710" stroke-width="1.4"/>
 <path d="M0 -12 L9 -9 V-1 C9 6 5 10 0 12 Z" fill="#ffffff" opacity=".18"/><path d="M-6 -2 L0 6 L6 -2" fill="none" stroke="#bcd0ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
-<rect x="52" y="100" width="16" height="11" rx="3" fill="#e3b341" stroke="#5a3a08" stroke-width="1.2"/><circle cx="60" cy="105.5" r="2.2" fill="#5a3a08"/>
+<path d="M60 121 C49 113 44 106 44 100 C44 94.5 48 91 52.5 91 C56 91 58.6 93 60 95.8 C61.4 93 64 91 67.5 91 C72 91 76 94.5 76 100 C76 106 71 113 60 121 Z" fill="#ff4f86" stroke="#ffe066" stroke-width="2" stroke-linejoin="round"/><path d="M50 98 C50.5 95.5 52.5 94.5 54.5 94.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
 <path d="M60 70 l2 5.2 5.2 2 -5.2 2 -2 5.2 -2 -5.2 -5.2 -2 5.2 -2 Z" fill="#ffe066"/>
 </svg>
