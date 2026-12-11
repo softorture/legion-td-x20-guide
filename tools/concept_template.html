@@ -40,8 +40,8 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,5.2vw,52px);l
 h2{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.2;margin:0 0 6px;text-wrap:balance}
 .sub{color:var(--text-2);margin:0;max-width:66ch}
 /* the wave rail */
-.rail-wrap{overflow-x:auto;scroll-snap-type:x proximity;padding:6px 2px 10px;margin:0 -2px}
-.rail{display:grid;grid-template-columns:repeat(10,minmax(48px,1fr)) 30px repeat(10,minmax(48px,1fr));gap:6px;min-width:1040px;align-items:end}
+.rail-wrap{overflow-x:auto;scroll-snap-type:x proximity;padding:6px 2px 10px;margin:0 -2px;scrollbar-width:thin;scrollbar-color:#33476b transparent}
+.rail{display:grid;grid-template-columns:repeat(10,minmax(40px,1fr)) 30px repeat(10,minmax(40px,1fr));gap:5px;min-width:930px;align-items:end}
 .gate{align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:0 2px 8px}
 .gate .num{font-size:12px;font-weight:600;color:var(--gold);font-family:inherit}
 .gate:hover svg,.gate[aria-pressed="true"] svg{filter:drop-shadow(0 0 10px rgba(215,171,85,.75))}
