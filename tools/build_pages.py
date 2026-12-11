@@ -260,12 +260,17 @@ PROSE_CSS = """.prose{display:flex;flex-direction:column;gap:34px}
 }
 .prose p > img, .prose li > img{display:block;max-width:100%;height:auto;margin:10px 0 4px;border-radius:4px;box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.35)}
 .prose p > img + em, .prose p > img ~ em{display:block;font-style:normal;font-size:13.5px;color:var(--text-2);margin-bottom:6px}
-.prose .medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin:4px 0 0}
-.prose .medal{display:flex;gap:14px;align-items:center;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);border-radius:4px;padding:12px 16px 12px 10px}
-.prose .medal>img{width:72px;height:96px;flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
-.prose .medal p{margin:0;font-size:15px;line-height:1.45}
-.prose .medal p.mt{font-family:var(--display);color:var(--gold);font-size:19px;line-height:1.2}
-.prose .medal p.mw{margin:3px 0 5px;font-size:15.5px}
+.prose .medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));grid-auto-rows:1fr;gap:14px;margin:4px 0 0}
+.prose .medal{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);border-radius:4px;padding:16px 20px 18px}
+.prose .medal>img{width:72px;height:96px;flex:none;margin:8px 0 6px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+.prose .medal p{margin:0;font-size:15px;line-height:1.5}
+.prose .medal p.mt{font-family:var(--display);color:var(--gold);font-size:21px;line-height:1.2}
+.prose .medal p.mw{margin:0 0 8px;font-size:15.5px}
+.prose .medal p.mx{text-align:left;max-width:36ch}
+@media (max-width:700px){.prose .medals{grid-auto-rows:auto}
+  .prose .medal{display:grid;grid-template-columns:60px 1fr;grid-template-areas:"img t" "img w" "img x";column-gap:14px;align-items:start;text-align:left;padding:14px 16px 14px 10px}
+  .prose .medal>img{grid-area:img;width:60px;height:80px;margin:2px 0 0}
+  .prose .medal p.mt{grid-area:t;font-size:19px}.prose .medal p.mw{grid-area:w;margin:2px 0 5px}.prose .medal p.mx{grid-area:x}}
 .prose .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}
 .prose .shots figure{margin:0;display:flex;flex-direction:column;gap:6px}
 .prose .shots figure>img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin:0;border-radius:4px;box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.35)}
