@@ -428,8 +428,11 @@ function apply(){
 }
 function sort(){
   const v=r=>+r.dataset[key];
-  const cmp=(a,b)=>(v(a)-v(b))*dir||(+b.dataset.rating-+a.dataset.rating)||(+b.dataset.games-+a.dataset.games);
+  const best=key==='place'?1:-1;
+  const cmp=(a,b)=>(v(a)-v(b))*best||(+b.dataset.rating-+a.dataset.rating)||(+b.dataset.games-+a.dataset.games);
   const main=rows.filter(r=>!r.classList.contains('prov')).sort(cmp),prov=rows.filter(r=>r.classList.contains('prov')).sort(cmp);
+  main.forEach((r,i)=>{r.querySelector('.c-pl').textContent=i+1;});
+  if(dir!==best){main.reverse();prov.reverse();}
   for(const r of main)tb.insertBefore(r,sep);for(const r of prov)tb.insertBefore(r,none);
   for(const th of ths)th.setAttribute('aria-sort',th.dataset.k===key?(dir<0?'descending':'ascending'):'none');
   for(const c of chips)c.setAttribute('aria-pressed',c.dataset.k===key?'true':'false');
