@@ -89,40 +89,13 @@
 
 | Игрок | Игр | Без лика | Засыл чисто | Вал к норме | Момент |
 | --- | --- | --- | --- | --- | --- |
-| run-Vasya-run | 5 | 97% | 13 из 14 | 103% | [17-я, 4:16:30](https://www.youtube.com/watch?v=s_cQtbrSTxo&t=15390s) |
-| Bobs | 4 | 96% | 10 из 10 | 105% | [15-я, 1:41:52](https://www.youtube.com/watch?v=yE4G-aT2CXY&t=6112s) |
-| AKK-1 | 3 | 95% | 8 из 9 | 100% | [7-я, 3:28:41](https://www.youtube.com/watch?v=CnXjfIi_5VY&t=12521s) |
-| bakhzveR | 6 | 95% | 13 из 14 | 98% | [13-я, 2:36:51](https://www.youtube.com/watch?v=G7Ov2d7UsQw&t=9411s) |
-| KoJlxoZNIk | 3 | 95% | 5 из 6 | 101% | [11-я, 0:35:51](https://www.youtube.com/watch?v=IsldILdmcY8&t=2151s) |
 | Leo | 14 | 94% | 30 из 32 | 104% | [13-я, 3:04:46](https://www.youtube.com/watch?v=b8QLeNzLEO4&t=11086s) |
 | samnek | 12 | 93% | 30 из 34 | 103% | [17-я, 2:09:47](https://www.youtube.com/watch?v=LgWboDNkdjc&t=7787s) |
-| NervniyRick | 3 | 93% | 9 из 9 | 95% | [16-я, 0:46:53](https://www.youtube.com/watch?v=fLvaMUQBQm8&t=2813s) |
-| BogHblu) | 6 | 92% | 15 из 16 | 103% | [9-я, 2:25:10](https://www.youtube.com/watch?v=Dt5100cj0T0&t=8710s) |
 | [-toxic-] | 9 | 92% | 25 из 29 | 99% | [16-я, 1:43:32](https://www.youtube.com/watch?v=CnXjfIi_5VY&t=6212s) |
-
-<details class="why" markdown="1">
-<summary>Ещё 16 дефов</summary>
-
-| Игрок | Игр | Без лика | Засыл чисто | Вал к норме | Момент |
-| --- | --- | --- | --- | --- | --- |
 | onemo7e | 11 | 92% | 30 из 32 | 105% | [17-я, 10:17:35](https://www.youtube.com/watch?v=QXUw0QFohbE&t=37055s) |
-| Ravenb | 3 | 91% | 9 из 9 | 97% | [16-я, 0:46:53](https://www.youtube.com/watch?v=fLvaMUQBQm8&t=2813s) |
 | N-O-O-O-B | 11 | 91% | 26 из 28 | 99% | [12-я, 0:34:02](https://www.youtube.com/watch?v=58TttNSeOEk&t=2042s) |
-| Zef | 6 | 91% | 15 из 20 | 96% | [16-я, 1:29:49](https://www.youtube.com/watch?v=9vMVhER5Q8k&t=5389s) |
-| HappyGhoull | 5 | 91% | 15 из 17 | 105% | [17-я, 1:54:01](https://www.youtube.com/watch?v=8ExFc2Df0_M&t=6841s) |
-| Frenk92 | 5 | 91% | 9 из 13 | 101% | [12-я, 1:43:45](https://www.youtube.com/watch?v=eO1L10IgA4w&t=6225s) |
-| COMEBACK | 4 | 91% | 8 из 8 | 98% | [13-я, 2:41:56](https://www.youtube.com/watch?v=IsldILdmcY8&t=9716s) |
-| Cpt_Bravo | 6 | 91% | 14 из 17 | 102% | [8-я, 2:28:30](https://www.youtube.com/watch?v=QXUw0QFohbE&t=8910s) |
-| aimcot | 5 | 90% | 10 из 12 | 107% | [13-я, 3:04:46](https://www.youtube.com/watch?v=b8QLeNzLEO4&t=11086s) |
-| OverGoodSkill | 5 | 90% | 11 из 12 | 104% | [16-я, 0:49:59](https://www.youtube.com/watch?v=eO1L10IgA4w&t=2999s) |
 | -sASH | 19 | 89% | 53 из 63 | 102% | [16-я, 3:00:58](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=10858s) |
-| ilyshatheslayer | 7 | 89% | 17 из 18 | 106% | [15-я, 1:09:13](https://www.youtube.com/watch?v=yLbNkMnbSUk&t=4153s) |
-| Kudryavtsefff | 4 | 89% | 10 из 12 | 97% | [14-я, 1:46:10](https://www.youtube.com/watch?v=25BcyOj39rc&t=6370s) |
-| [CbIHa] | 3 | 88% | 8 из 9 | 97% | [16-я, 1:44:34](https://www.youtube.com/watch?v=H5TW-y4kHxA&t=6274s) |
-| ROYKSOPP | 6 | 88% | 17 из 20 | 99% | [16-я, 1:52:28](https://www.youtube.com/watch?v=0twX10Pgzbw&t=6748s) |
 | SOFA | 21 | 88% | 40 из 52 | 102% | [15-я, 1:29:13](https://www.youtube.com/watch?v=58TttNSeOEk&t=5353s) |
-
-</details>
 
 - Деф в среднем проходит без лика **86%** волн.
 - Дефом чаще играют **3-й и 4-й** слоты команды (76%), корм почти всегда в **первых двух**.
@@ -132,7 +105,7 @@
 <details class="why" markdown="1">
 <summary>Как считалось</summary>
 
-Роль игрока видна по табло на 4-й и 5-й волнах. Деф держит вал не ниже среднего по команде и съедает в миде крипов, которых ликнул корм. В таблице игроки хотя бы с 3 играми дефом и от 88% волн без лика. «Засыл чисто»: волны засыла 6, 7, 16 и 17 без лика. «Вал к норме»: вал к рекомендованному игрой. «Момент» ведёт на самую тяжёлую удержанную волну, где ликнула половина лобби или больше.
+Роль игрока видна по табло на 4-й и 5-й волнах. Деф держит вал не ниже среднего по команде и съедает в миде крипов, которых ликнул корм. В таблице игроки хотя бы с 8 играми дефом и от 88% волн без лика, по убыванию. «Засыл чисто»: волны засыла 6, 7, 16 и 17 без лика. «Вал к норме»: вал к рекомендованному игрой. «Момент» ведёт на самую тяжёлую удержанную волну, где ликнула половина лобби или больше.
 
 </details>
 
