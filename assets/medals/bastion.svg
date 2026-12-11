@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" width="120" height="160">
+<defs>
+  <radialGradient id="r_bastion" cx="40%" cy="32%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c3ccd6"/><stop offset="1" stop-color="#5d6773"/></radialGradient>
+  <radialGradient id="f_bastion" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#26303c"/><stop offset="1" stop-color="#121821"/></radialGradient>
+</defs>
+<g>
+  <path d="M30 0 H54 L64 58 H44 Z" fill="#1b2a4a"/><path d="M38 0 H44 L55 58 H50 Z" fill="#e3b341" opacity=".85"/>
+  <path d="M90 0 H66 L56 58 H76 Z" fill="#1b2a4a"/><path d="M82 0 H76 L65 58 H70 Z" fill="#e3b341" opacity=".85"/>
+  <path d="M30 0 H54 L64 58 H44 Z M90 0 H66 L56 58 H76 Z" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1"/>
+  <rect x="46" y="52" width="28" height="10" rx="2" fill="#2a2218" stroke="#000" stroke-opacity=".4"/>
+</g>
+<path d="M60 56 L104 70 V104 C104 132 84 148 60 156 C36 148 16 132 16 104 V70 Z" fill="url(#r_bastion)" stroke="#5d6773" stroke-width="1.2"/><path d="M60 64 L96 75 V104 C96 127 80 140 60 147 C40 140 24 127 24 104 V75 Z" fill="url(#f_bastion)" stroke="#ffffff" stroke-opacity=".5"/>
+<g stroke="#0d1220" stroke-width="1">
+<path d="M46 132 V92 H42 V84 H48 V88 H53 V84 H59 V88 H64 V84 H70 V88 H75 V84 H80 V92 H76 V132 Z" fill="#e8eef5"/>
+<path d="M56 132 V118 a5 5 0 0 1 10 0 V132 Z" fill="#26304a"/><rect x="57" y="99" width="7" height="9" fill="#26304a"/></g>
+<path d="M61 84 V70" stroke="#1d1408" stroke-width="1.6"/><path d="M61 70 L74 74 L61 78 Z" fill="#e3b341"/>
+<g stroke="#e8eef5" stroke-width="1.4" opacity=".75"><path d="M30 78 l8 9 M86 80 l-7 9 M33 98 l7 7"/></g>
+</svg>

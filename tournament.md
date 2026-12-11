@@ -6,6 +6,24 @@
 
 Рейтинг игроков по этим играм с поиском по нику, победами и частой ролью: [Рейтинг](https://softorture.github.io/legion-td-x20-guide/rating/).
 
+<!-- MEDALS -->
+## Медали турниров
+
+Рекорды по табло турнирных игр 2026 года и по рейтингу всех учтённых игр. Ссылка ведёт на момент в записи.
+
+<div class="medals">
+<div class="medal"><img src="assets/medals/income.svg" alt="Медаль «Золотая казна»" width="72" height="96"><div><p class="mt">Золотая казна</p><p class="mw"><b>spongy9</b></p><p>Самый большой инк на табло: <b>1727</b> перед 19-й волной (капитанский турнир). <a href="https://www.youtube.com/watch?v=Dt5100cj0T0&amp;t=10682s">2:58:02</a></p></div></div>
+<div class="medal"><img src="assets/medals/value.svg" alt="Медаль «Несокрушимая армия»" width="72" height="96"><div><p class="mt">Несокрушимая армия</p><p class="mw"><b>OverGoodSkill</b></p><p>Самый большой вал: <b>24 390</b> на 19-й волне (командный турнир на 1000$). <a href="https://www.youtube.com/watch?v=eO1L10IgA4w&amp;t=16748s">4:39:08</a></p></div></div>
+<div class="medal"><img src="assets/medals/iron.svg" alt="Медаль «Железная линия»" width="72" height="96"><div><p class="mt">Железная линия</p><p class="mw"><b>Veter</b></p><p><b>18</b> волн подряд без единого протёкшего крипа, до 19-й волны (капитанский турнир). <a href="https://www.youtube.com/watch?v=OTuN9N5YxV8&amp;t=7094s">1:58:14</a></p></div></div>
+<div class="medal"><img src="assets/medals/bastion.svg" alt="Медаль «Последний бастион»" width="72" height="96"><div><p class="mt">Последний бастион</p><p class="mw"><b>HappyGhoull</b></p><p>На 17-й волне пустили 7 игроков из 8, а эта линия устояла без единого пуска (капитанский турнир). <a href="https://www.youtube.com/watch?v=8ExFc2Df0_M&amp;t=6856s">1:54:16</a></p></div></div>
+<div class="medal"><img src="assets/medals/phoenix.svg" alt="Медаль «Феникс»" width="72" height="96"><div><p class="mt">Феникс</p><p class="mw"><b>Mugetsu</b>, <b>Peqpsi</b>, <b>N-O-O-O-B</b>, <b>makimasplit</b></p><p>Команда выиграла, хотя на 14-й волне её вал был на <b>15%</b> меньше, чем у соперника (командный турнир на 1000$). <a href="https://www.youtube.com/watch?v=G7Ov2d7UsQw&amp;t=2350s">39:10</a></p></div></div>
+<div class="medal"><img src="assets/medals/marathon_game.svg" alt="Медаль «Долгая битва»" width="72" height="96"><div><p class="mt">Долгая битва</p><p class="mw"><b>Kudryavtsefff</b>, <b>Posilnee</b>, <b>HappyGhoull</b>, <b>u_agre</b>, <b>Mr_Dick</b>, <b>gpo6oBuk228</b>, <b>byshkass</b>, <b>samnek</b></p><p>Самая долгая из игр, дошедших до 19-й волны: от 1-й до 19-й волны прошло <b>57 минут</b> (капитанский турнир). <a href="https://www.youtube.com/watch?v=8ExFc2Df0_M&amp;t=8643s">2:24:03</a></p></div></div>
+<div class="medal"><img src="assets/medals/games.svg" alt="Медаль «Марафонец»" width="72" height="96"><div><p class="mt">Марафонец</p><p class="mw"><b>Veter</b></p><p>Больше всех турнирных игр в рейтинге: <b>27</b>.</p></div></div>
+<div class="medal"><img src="assets/medals/streak.svg" alt="Медаль «Неудержимый»" width="72" height="96"><div><p class="mt">Неудержимый</p><p class="mw"><b>AGENTyC</b></p><p>Самая длинная серия побед подряд: <b>9</b>. Последняя победа серии: <a href="https://www.youtube.com/watch?v=OTuN9N5YxV8&amp;t=504s">8:24</a></p></div></div>
+</div>
+
+<!-- /MEDALS -->
+
 ## Как заканчивались игры
 
 | Последняя волна | Игр | Пример |
