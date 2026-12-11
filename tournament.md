@@ -2,6 +2,49 @@
 
 **[Основы](README.md) · [Полный гайд](reference.md) · [Билды по волнам](https://softorture.github.io/legion-td-x20-guide/builds/) · [Статистика юнитов](https://softorture.github.io/legion-td-x20-guide/stats/) · [Турнирные факты](tournament.md)**
 
+<!-- SERIES -->
+## Битва за выход в финал
+
+Капитанский турнир, финал нижней сетки, 11 декабря 2026. Команда **MARTINFCB** (MARTINFCB, OverGoodSkill, Gr1ff1N, nocomment) выиграла у команды **Anhes** (DJAGER, [CbIHa], Tapali4, [-toxic-]) со счётом **2:1** и вышла в финал. Команда Anhes заняла **3-е место**. [Запись трансляции](https://www.youtube.com/watch?v=_BPjcLwcS5g)
+
+| Игра | Победа | Конец | Арена | Что решило |
+| --- | --- | --- | --- | --- |
+| [1](https://www.youtube.com/watch?v=_BPjcLwcS5g&t=400s) | Anhes | 20-я волна, 56 мин | MARTINFCB | С 11-й волны Anhes играли втроём (одного игрока кикнуло по порогу вала) и всё равно дожали на 20-й |
+| [2](https://www.youtube.com/watch?v=_BPjcLwcS5g&t=4815s) | MARTINFCB | 18-я волна, 57 мин | MARTINFCB, Anhes на арену не пошли | Засыл Anhes больше 40 тысяч ламбера на 14-ю пробил три линии, но кинг потерял только два хила. Ответный засыл на 18-ю закончил игру |
+| [3](https://www.youtube.com/watch?v=_BPjcLwcS5g&t=9033s) | MARTINFCB | 17-я волна, 48 мин | MARTINFCB | До 16-й волны MARTINFCB ликнули втрое больше (517 крипов против 146), но выиграли размен на 17-й: 33 200 ламбера против 23 060 |
+
+- В двух играх из трёх победила команда, которая ликнула больше. Всё решал последний размен засылами.
+- Арену все три раза взяли MARTINFCB. В первой игре Anhes вложили в неё вдвое больше ламбера (33 500 против 16 760), арену решили герои.
+- Кик по валу сработал на 11-й волне: порог 4 950, у игрока было 4 820. Правило в [Гайде](reference.md#кик-по-валу).
+
+<div class="shots"><figure><img src="assets/frames/bpj_g1_kick_arena.jpg" alt="Арена первой игры, над табло порог кика 4 950"><figcaption>Игра 1, арена: над табло порог кика на 11-й волне, 4 950. <a href="https://www.youtube.com/watch?v=_BPjcLwcS5g&amp;t=1968s">0:32:48</a></figcaption></figure><figure><img src="assets/frames/bpj_g1_end.jpg" alt="Последний бой у короля MARTINFCB в первой игре"><figcaption>Игра 1, 20-я волна: последний бой у короля MARTINFCB, остался один хил. <a href="https://www.youtube.com/watch?v=_BPjcLwcS5g&amp;t=3766s">1:02:46</a></figcaption></figure><figure><img src="assets/frames/bpj_g2_w5_mid.jpg" alt="В миду MARTINFCB 75 мобов на 5-й волне"><figcaption>Игра 2, 5-я волна: в миду MARTINFCB 75 мобов. <a href="https://www.youtube.com/watch?v=_BPjcLwcS5g&amp;t=5433s">1:30:33</a></figcaption></figure><figure><img src="assets/frames/bpj_g2_w14_send.jpg" alt="Линии MARTINFCB после засыла на 14-ю"><figcaption>Игра 2, 14-я волна: на линиях MARTINFCB 409 мобов после засыла Anhes. <a href="https://www.youtube.com/watch?v=_BPjcLwcS5g&amp;t=7132s">1:58:52</a></figcaption></figure><figure><img src="assets/frames/bpj_g2_w16_hold.jpg" alt="Кинг Anhes держит мид на 16-й волне"><figcaption>Игра 2, 16-я волна: в мид Anhes пришли 142 крипа, хилов у кинга уже нет, но мид устоял. <a href="https://www.youtube.com/watch?v=_BPjcLwcS5g&amp;t=7764s">2:09:24</a></figcaption></figure><figure><img src="assets/frames/bpj_g3_end.jpg" alt="Развязка третьей игры на 17-й волне"><figcaption>Игра 3, 17-я волна: у обоих королей толпа, 81 и 76 мобов. Выстоял король MARTINFCB. <a href="https://www.youtube.com/watch?v=_BPjcLwcS5g&amp;t=11893s">3:18:13</a></figcaption></figure></div>
+
+<details class="why" markdown="1">
+<summary>Подробно: слабые волны и засылы</summary>
+
+Самая слабая волна каждой команды, лик по табло (сумма четырёх линий):
+
+| Игра | MARTINFCB | Anhes |
+| --- | --- | --- |
+| 1 | 4-я: 106 крипов, 8-я: 102 | 4-я: 77 |
+| 2 | 8-я: 137, 14-я: 136 | 16-я: 142, 12-я: 114 |
+| 3 | 8-я: 101 | 13-я: 36 |
+
+Крупные засылы, ламбер по приказам в реплеях:
+
+| Игра | Волна | Засыл | Что дал |
+| --- | --- | --- | --- |
+| 1 | 18 | Anhes 28 140, MARTINFCB 22 860 | Игра пошла дальше, до 20-й |
+| 2 | 14 | Anhes больше 40 000 | Ликнули три линии MARTINFCB, 136 крипов, кинг потерял два хила |
+| 2 | 16 | MARTINFCB 36 860, Anhes 20 060 | В мид Anhes 142 крипа, в мид MARTINFCB 110. Оба мида устояли |
+| 2 | 18 | MARTINFCB 18 180 | Конец игры: в мид Anhes 80 мобов при нуле хилов |
+| 3 | 17 | MARTINFCB 33 200, Anhes 23 060 | Конец игры |
+
+Источники: реплеи всех трёх игр (составы, победитель, арена, засылы, кик) и табло трансляции (лики по волнам). На 20-й волне первой игры табло читается плохо, поэтому её лики не приведены. Ламбер засылов по приказам может быть чуть завышен: приказ на наёмника засчитывается, даже если ламбера не хватило.
+
+</details>
+<!-- /SERIES -->
+
 <!-- MEDALS -->
 ## Медали турниров
 
@@ -10,8 +53,8 @@
 <div class="medal"><p class="mt">Несокрушимая армия</p><img src="assets/medals/value.svg?v=8d264246" alt="Медаль «Несокрушимая армия»" width="72" height="96"><p class="mw"><b>Frenk92</b></p><p class="mx">Самый большой вал на табло: <b>31 630</b> в конце игры, после 19-й волны (капитанский турнир). <a href="https://www.youtube.com/watch?v=OTuN9N5YxV8&amp;t=7401s">2:03:21</a></p></div>
 <div class="medal"><p class="mt">Железная линия</p><img src="assets/medals/iron.svg?v=e1d6a68f" alt="Медаль «Железная линия»" width="72" height="96"><p class="mw"><b>Veter</b></p><p class="mx"><b>18</b> волн подряд без единого протёкшего крипа, до 19-й волны (капитанский турнир). <a href="https://www.youtube.com/watch?v=OTuN9N5YxV8&amp;t=7094s">1:58:14</a></p></div>
 <div class="medal"><p class="mt">Последний бастион</p><img src="assets/medals/bastion.svg?v=c88c1775" alt="Медаль «Последний бастион»" width="72" height="96"><p class="mw"><b>MARTINFCB</b></p><p class="mx">17-я волна, окно засыла: трое тиммейтов ликнули <b>92</b> крипа, почти половину своих линий, а он удержал свою. Король потерял 69% здоровья, но выжил, и команда выиграла игру (капитанский турнир). <a href="https://www.youtube.com/watch?v=riXe96W3EYA&amp;t=7444s">2:04:04</a></p></div>
-<div class="medal"><p class="mt">Феникс</p><img src="assets/medals/phoenix.svg?v=f224f893" alt="Медаль «Феникс»" width="72" height="96"><p class="mw"><b>Mugetsu</b>, <b>Peqpsi</b>, <b>N-O-O-O-B</b>, <b>makimasplit</b></p><p class="mx">Команда выиграла, хотя на 14-й волне отставала от соперника сразу и по валу (на <b>15%</b>), и по инку (на <b>14%</b>) (командный турнир на 1000$). <a href="https://www.youtube.com/watch?v=G7Ov2d7UsQw&amp;t=2350s">39:10</a></p></div>
-<div class="medal"><p class="mt">Долгая битва</p><img src="assets/medals/marathon_game.svg?v=1669566c" alt="Медаль «Долгая битва»" width="72" height="96"><p class="mw"><b>AGENTyC</b>, <b>xlopni_pastb</b>, <b>-sASH</b>, <b>Veter</b>, <b>Nevermore</b>, <b>SAD_LOD</b>, <b>SOFA</b>, <b>Frenk92</b></p><p class="mx">Игра, которая зашла дальше всех: после старта 19-й волны бой шёл ещё <b>10 минут</b>, за 20-ю волну и дальше, в бонусные волны. Вся игра от 1-й волны до конца заняла <b>60 минут</b> (капитанский турнир). <a href="https://www.youtube.com/watch?v=OTuN9N5YxV8&amp;t=7516s">2:05:16</a></p></div>
+<div class="medal"><p class="mt">Феникс</p><img src="assets/medals/phoenix.svg?v=f224f893" alt="Медаль «Феникс»" width="72" height="96"><p class="mw"><b>[CbIHa]</b>, <b>Tapali4</b>, <b>DJAGER</b>, <b>[-toxic-]</b></p><p class="mx">Команда выиграла, хотя на 15-й волне отставала от соперника сразу и по валу (на <b>18%</b>), и по инку (на <b>28%</b>) (капитанский турнир). <a href="https://www.youtube.com/watch?v=_BPjcLwcS5g&amp;t=2721s">45:21</a></p></div>
+<div class="medal"><p class="mt">Долгая битва</p><img src="assets/medals/marathon_game.svg?v=1669566c" alt="Медаль «Долгая битва»" width="72" height="96"><p class="mw"><b>OverGoodSkill</b>, <b>Gr1ff1N</b>, <b>nocomment</b>, <b>MARTINFCB</b>, <b>[CbIHa]</b>, <b>Tapali4</b>, <b>DJAGER</b>, <b>[-toxic-]</b></p><p class="mx">Игра, которая зашла дальше всех: после старта 20-й волны бой шёл ещё <b>3 минуты</b>, через всю 20-ю волну. Вся игра от 1-й волны до конца заняла <b>55 минут</b> (капитанский турнир). <a href="https://www.youtube.com/watch?v=_BPjcLwcS5g&amp;t=3645s">1:00:45</a></p></div>
 <div class="medal"><p class="mt">Блиц</p><img src="assets/medals/blitz.svg?v=792725ca" alt="Медаль «Блиц»" width="72" height="96"><p class="mw"><b>Kudryavtsefff</b>, <b>u_agre</b>, <b>aimcot</b>, <b>DJAGER</b></p><p class="mx">Самая быстрая победа: вся игра заняла <b>18 минут</b>, король соперника пал на 6-й волне (апрельский турнир 2026). <a href="https://www.youtube.com/watch?v=atPHRRKuzfk&amp;t=6286s">1:44:46</a></p></div>
 <div class="medal"><p class="mt">Банкир</p><img src="assets/medals/feeder.svg?v=5a5c0a55" alt="Медаль «Банкир»" width="72" height="96"><p class="mw"><b>byshkass</b></p><p class="mx">Отдал в мид <b>115</b> крипов на волнах 2 до 5, а к 15-й волне вышел на самый большой инк во всём лобби: <b>956</b>. Команда выиграла (командный турнир на 1000$). <a href="https://www.youtube.com/watch?v=LgWboDNkdjc&amp;t=5277s">1:27:57</a></p></div>
 <div class="medal"><p class="mt">Убийца волн</p><img src="assets/medals/wavekiller.svg?v=49623087" alt="Медаль «Убийца волн»" width="72" height="96"><p class="mw"><b>SOFA</b></p><p class="mx">Волны просто исчезают на этой линии: <b>8</b> игр без единого протёкшего крипа со 2-й волны до самого конца.</p></div>
@@ -40,14 +83,14 @@
 
 - **17-я** волна решила почти треть игр: **30 из 95**. [Пример](https://www.youtube.com/watch?v=riXe96W3EYA&t=11423s)
 - **13 игр** дошли до 20-й волны или до бонусных после неё. [Бонусные волны](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=7165s)
-- Правая команда (East) выиграла **78 игр из 136**, примерно 6 из 10. [Пример](https://www.youtube.com/watch?v=riXe96W3EYA&t=11423s)
+- Правая команда (East) выиграла **80 игр из 139**, примерно 6 из 10. [Пример](https://www.youtube.com/watch?v=riXe96W3EYA&t=11423s)
 
 <div class="shots"><figure><img src="assets/frames/game_end_wave17.jpg" alt="Конец игры на 17-й волне"><figcaption>Конец игры на 17-й волне. <a href="https://www.youtube.com/watch?v=riXe96W3EYA&amp;t=11423s">3:10:23</a></figcaption></figure><figure><img src="assets/frames/bonus_wave_21.jpg" alt="Табло с Kick 21 LVL, начало бонусных волн"><figcaption>Начало бонусных волн после 20-й. <a href="https://www.youtube.com/watch?v=OTuN9N5YxV8&amp;t=7165s">1:59:25</a></figcaption></figure></div>
 
 <details class="why" markdown="1">
 <summary>Как считалось</summary>
 
-Последняя волна взята с финального экрана игры (строка Game Length), он виден в 95 играх из 136. Ещё 7 игр закончились раньше 15-й волны. Победитель по стороне посчитан по всем 136 играм рейтинга. В обычных хай играх левая и правая команды побеждают примерно поровну, так что перевес правой скорее в составах команд, чем в карте.
+Последняя волна взята с финального экрана игры (строка Game Length), он виден в 95 играх из 139. Ещё 7 игр закончились раньше 15-й волны. Победитель по стороне посчитан по всем 139 играм рейтинга. В обычных хай играх левая и правая команды побеждают примерно поровну, так что перевес правой скорее в составах команд, чем в карте.
 
 </details>
 
@@ -58,19 +101,19 @@
 | 2 | 10% |
 | 3 | 14% |
 | 4 | 35% |
-| 5 | 28% |
+| 5 | 29% |
 | 6 | 19% |
 | 7 | 27% |
 | 8 | 44% |
 | 9 | 17% |
-| 10 | 2% |
-| 11 | 15% |
+| 10 | 3% |
+| 11 | 16% |
 | 12 | 25% |
 | 13 | 32% |
-| 14 | 18% |
-| 15 | 23% |
-| 16 | 45% |
-| 17 | 43% |
+| 14 | 19% |
+| 15 | 24% |
+| 16 | 44% |
+| 17 | 42% |
 | 18 | 28% |
 | 19 | 45% |
 
@@ -93,9 +136,9 @@
 | --- | --- | --- | --- | --- | --- |
 | Leo | 14 | 94% | 30 из 32 | 104% | [13-я, 3:04:46](https://www.youtube.com/watch?v=b8QLeNzLEO4&t=11086s) |
 | samnek | 12 | 93% | 30 из 34 | 103% | [17-я, 2:09:47](https://www.youtube.com/watch?v=LgWboDNkdjc&t=7787s) |
-| [-toxic-] | 9 | 92% | 25 из 29 | 99% | [16-я, 1:43:32](https://www.youtube.com/watch?v=CnXjfIi_5VY&t=6212s) |
 | onemo7e | 11 | 92% | 30 из 32 | 105% | [17-я, 10:17:35](https://www.youtube.com/watch?v=QXUw0QFohbE&t=37055s) |
 | N-O-O-O-B | 11 | 91% | 26 из 28 | 99% | [12-я, 0:34:02](https://www.youtube.com/watch?v=58TttNSeOEk&t=2042s) |
+| [-toxic-] | 12 | 91% | 31 из 36 | 99% | [16-я, 1:43:32](https://www.youtube.com/watch?v=CnXjfIi_5VY&t=6212s) |
 | -sASH | 19 | 89% | 53 из 63 | 102% | [16-я, 3:00:58](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=10858s) |
 | SOFA | 21 | 88% | 40 из 52 | 102% | [15-я, 1:29:13](https://www.youtube.com/watch?v=58TttNSeOEk&t=5353s) |
 
@@ -192,11 +235,11 @@
 - У **HappyGhoull** хороший пик под 17-ю волну: деф будет в любом случае. [4:56:42](https://www.youtube.com/watch?v=QXUw0QFohbE&t=17802s)
 - На арене после 10-й волны у **Fox_logo** много турелей и пирса, это даёт ему преимущество. [11:02:01](https://www.youtube.com/watch?v=QXUw0QFohbE&t=39721s)
 
-Самые частые слова комментаторов проверены на сотне хай игр и на 131 турнирной: [Мифы и правда](reference.md#мифы-и-правда).
+Самые частые слова комментаторов проверены на сотне хай игр и на 134 турнирных: [Мифы и правда](reference.md#мифы-и-правда).
 
 ## Откуда данные
 
-Записи турнирных игр на YouTube: в основном канал Ilyshatheslayer_ltdx20, ещё onemoredota и HappyGhoull. Все кадры на странице из записей канала Ilyshatheslayer_ltdx20. Точные лики каждого игрока прочитаны с табло примерно в 100 играх из 38 записей. Последняя волна взята с финального экрана, слова комментаторов из первых шести записей. Каждая ссылка открывает запись на нужной секунде.
+Записи турнирных игр на YouTube: в основном канал Ilyshatheslayer_ltdx20, ещё onemoredota и HappyGhoull. Все кадры на странице из записей канала Ilyshatheslayer_ltdx20. Точные лики каждого игрока прочитаны с табло примерно в 100 играх из 39 записей. Последняя волна взята с финального экрана, слова комментаторов из первых шести записей. Каждая ссылка открывает запись на нужной секунде.
 
 Все турниры и записи со ссылками, а также рейтинг игроков с поиском по нику: [Рейтинг ELO](https://softorture.github.io/legion-td-x20-guide/rating/).
 
