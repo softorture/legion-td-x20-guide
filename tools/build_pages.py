@@ -250,7 +250,25 @@ PROSE_CSS = """.prose{display:flex;flex-direction:column;gap:34px}
 .prose .medal p{margin:0;font-size:15px;line-height:1.45}
 .prose .medal p.mt{font-family:var(--display);color:var(--gold);font-size:19px;line-height:1.2}
 .prose .medal p.mw{margin:3px 0 5px;font-size:15.5px}
-.prose .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.prose .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}
+.prose .shots figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.prose .shots figure>img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin:0;border-radius:4px;box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.35)}
+.prose .shots figcaption{font-size:14px;line-height:1.45;color:var(--text-2)}
+.prose .shots figcaption b{color:var(--gold);font-weight:600}
+.prose .lkwrap{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#33476b transparent}
+.prose .lkr{display:grid;grid-template-columns:repeat(9,minmax(0,1fr)) 30px repeat(9,minmax(0,1fr));gap:4px;align-items:end;padding-top:4px}
+.prose .lkcol{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.prose .lkcol b{font-size:12.5px;font-weight:600;color:var(--text-2);font-variant-numeric:tabular-nums}
+.prose .lkcol.hot b{color:#ff7a6e}
+.prose .lkcol .lb{display:flex;align-items:flex-end;width:60%;max-width:24px;height:96px;background:rgba(143,187,227,.05);border-radius:2px}
+.prose .lkcol .lb i{display:block;width:100%;background:var(--gold-dim);border-radius:2px 2px 0 0}
+.prose .lkcol.hot .lb i{background:#e0594d}
+.prose .lkcol img{width:100%;max-width:30px;aspect-ratio:1;height:auto;border-radius:2px;box-shadow:0 0 0 1px var(--gold-dim);margin:0}
+.prose .lkcol .n{font-size:12.5px;font-weight:700;color:var(--text)}
+.prose .lkcol.gate{justify-content:flex-end}
+.prose .lkcol.gate svg{width:22px;height:22px}
+.prose .lkcol.gate .n{font-size:10.5px;color:var(--gold-dim)}
+@media (max-width:600px){.prose .lkr{grid-template-columns:repeat(10,minmax(0,1fr));row-gap:14px}.prose .lkcol .lb{height:70px}.prose .lkcol b{font-size:11px}.prose .shots{grid-template-columns:1fr}}
 .prose details.why{--cut:8px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);padding:0 16px;margin:4px 0 6px}
 .prose details.why>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:12px 0;font-weight:600;color:var(--gold)}
 .prose details.why>summary::-webkit-details-marker{display:none}
@@ -688,6 +706,22 @@ def chart_endings(head, rows, up):
     return f'<div class="pc chamfer"><h4>Сколько турнирных игр закончилось на каждой волне</h4>' + h + '</div>'
 
 
+def chart_leaks(head, rows, up):
+    data = [(num(strip(r[0])), share(r[1])) for r in rows]
+    data = [(w, v) for w, v in data if w and v is not None]
+    mx = max(v for _, v in data) or 1
+    cols = ""
+    for w, v in data:
+        hot = v >= 0.3
+        cols += (f'<div class="lkcol{" hot" if hot else ""}" title="Волна {w}: ликнули {round(v * 100)}% игроков">'
+                 f'<b>{round(v * 100)}%</b><span class="lb"><i style="height:{max(3, v / mx * 100):.1f}%"></i></span>'
+                 f'<img src="{up}new/i/wave{w:02d}.png" alt=""><span class="n">{w}</span></div>')
+        if w == 10:
+            cols += f'<div class="lkcol gate" title="Арена">{_SVG["swords"]}<span class="n">арена</span></div>'
+    return ('<div class="pc chamfer"><h4>Сколько игроков ликнули на каждой волне</h4><div class="lkwrap"><div class="lkr">' + cols + '</div></div>'
+            f'<div class="key"><span><i style="background:{C_RED}"></i>треть игроков и больше</span><span><i style="background:var(--gold-dim)"></i>меньше трети</span></div></div>')
+
+
 CHARTS = {  # (markdown file, id of the heading the table sits under) -> builder; the table moves under a "Таблица" toggle
     ("reference.md", "главное-сколько-вала"): lambda h, r, up: chart_value_bins(h, r),
     ("reference.md", "сколько-золота-приходит"): chart_gold,
@@ -695,6 +729,7 @@ CHARTS = {  # (markdown file, id of the heading the table sits under) -> builder
     ("reference.md", "где-ломаются"): chart_breaks,
     ("research.md", "вал-по-волнам"): chart_range,
     ("tournament.md", "как-заканчивались-игры"): chart_endings,
+    ("tournament.md", "где-ликают-на-турнирах"): chart_leaks,
 }
 
 
@@ -714,6 +749,8 @@ _SVG = {
 }
 # section button icons by words in the heading, first match wins; unknown headings get no icon
 TOC_ICONS = [
+    ("медали", "svg:star"), ("заканчивались", "new/i/wave17.png"), ("где ликают", "new/i/wave08.png"), ("деф:", "icons/role_wall.png"),
+    ("корм:", "new/i/wisp.png"), ("яркие", "svg:bolt"), ("комментатор", "svg:chat"), ("откуда данные", "svg:info"),
     ("корм и деф", "new/i/wisp.png"), ("что сказать", "new/i/wave07.png"), ("пять решений", "new/i/champ.png"), ("фразы", "svg:chat"),
     ("пик своей", "icons/BTNstromgardefootman.png"), ("что проверять", "svg:info"), ("арена", "svg:swords"), ("кинга", "new/i/king.png"), ("экономика", "new/i/wisp.png"),
     ("за соперником", "svg:ask"), ("примеры с турниров", "svg:playg"),

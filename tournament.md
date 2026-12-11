@@ -29,24 +29,25 @@
 
 | Последняя волна | Игр | Пример |
 | --- | --- | --- |
-| 15 | 3 | [0:39:39](https://www.youtube.com/watch?v=G7Ov2d7UsQw&t=2379s) |
-| 16 | 5 | [2:49:32](https://www.youtube.com/watch?v=G7Ov2d7UsQw&t=10172s) |
-| 17 | 9 | [3:10:23](https://www.youtube.com/watch?v=riXe96W3EYA&t=11423s) |
-| 18 | 3 | [0:53:31](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=3211s) |
-| 19 | 4 | [2:57:27](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=10647s) |
-| 20 | 2 | [6:52:23](https://www.youtube.com/watch?v=QXUw0QFohbE&t=24743s) |
+| 15 | 12 | [0:39:39](https://www.youtube.com/watch?v=G7Ov2d7UsQw&t=2379s) |
+| 16 | 20 | [2:49:32](https://www.youtube.com/watch?v=G7Ov2d7UsQw&t=10172s) |
+| 17 | 31 | [3:10:23](https://www.youtube.com/watch?v=riXe96W3EYA&t=11423s) |
+| 18 | 6 | [0:53:31](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=3211s) |
+| 19 | 9 | [2:57:27](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=10647s) |
+| 20 | 13 | [6:52:23](https://www.youtube.com/watch?v=QXUw0QFohbE&t=24743s) |
 
-- 17-я волна решила треть турнирных игр, ровно как в обычных хай играх (там 31%). [Пример](https://www.youtube.com/watch?v=riXe96W3EYA&t=11423s)
+- **17-я** волна решила почти треть игр: **31 из 98**. [Пример](https://www.youtube.com/watch?v=riXe96W3EYA&t=11423s)
+- **13 игр** дошли до 20-й волны или до бонусных после неё. [Бонусные волны](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=7165s)
+- Правая команда (East) выиграла **82 игры из 140**, примерно 6 из 10. [Пример](https://www.youtube.com/watch?v=riXe96W3EYA&t=11423s)
 
-    ![Конец игры на 17-й волне](assets/frames/game_end_wave17.jpg)
-    *Кадр из записи канала Ilyshatheslayer_ltdx20, [3:10:23](https://www.youtube.com/watch?v=riXe96W3EYA&t=11423s)*
+<div class="shots"><figure><img src="assets/frames/game_end_wave17.jpg" alt="Конец игры на 17-й волне"><figcaption>Конец игры на 17-й волне. <a href="https://www.youtube.com/watch?v=riXe96W3EYA&amp;t=11423s">3:10:23</a></figcaption></figure><figure><img src="assets/frames/bonus_wave_21.jpg" alt="Табло с Kick 21 LVL, начало бонусных волн"><figcaption>Начало бонусных волн после 20-й. <a href="https://www.youtube.com/watch?v=OTuN9N5YxV8&amp;t=7165s">1:59:25</a></figcaption></figure></div>
 
-- Ещё одна игра дошла до бонусных волн после 20-й. [Начало бонусных волн](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=7165s)
+<details class="why" markdown="1">
+<summary>Как считалось</summary>
 
-    ![Табло с Kick 21 LVL, начало бонусных волн](assets/frames/bonus_wave_21.jpg)
-    *Кадр из записи канала Ilyshatheslayer_ltdx20, [1:59:25](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=7165s)*
+Последняя волна взята с финального экрана игры (строка Game Length), он виден в 98 играх из 140. Ещё 7 игр закончились раньше 15-й волны. Победитель по стороне посчитан по всем 140 играм рейтинга. В обычных хай играх левая и правая команды побеждают примерно поровну, так что перевес правой скорее в составах команд, чем в карте.
 
-- Правая команда выигрывает примерно 6 игр из 10 (на табло игры левая команда подписана West, правая East). В обычных хай играх стороны почти равны: левая и правая команды побеждают примерно поровну, так что дело скорее в составах команд, чем в карте. [Пример победы правой команды](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=10647s)
+</details>
 
 ## Где ликают на турнирах
 
@@ -71,161 +72,169 @@
 | 18 | 28% |
 | 19 | 45% |
 
-Доля игроков, которые на волне ликнули от 5% крипов своей линии. Посчитано по табло: очки игрока на табло падают ровно на число протёкших крипов, поэтому это точные лики, а не оценка по золоту. 1-я волна служит для сверки табло и в таблицу не входит. [Так выглядит волна, где ликнули семь игроков из восьми](https://www.youtube.com/watch?v=8ExFc2Df0_M&t=6831s)
+- Тяжелее всего **4-я, 8-я, 13-я, 16-я и 17-я**: на каждой ликает треть игроков и больше. [8-я волна, ликнули шестеро](https://www.youtube.com/watch?v=G7Ov2d7UsQw&t=4779s)
+- **10-я** почти не течёт (**2%**), а сразу после арены, на **11-й и 12-й**, ликает каждый шестой. [12-я волна](https://www.youtube.com/watch?v=4GUOxJmenlM&t=9946s)
+- На **4-й и 5-й** две трети ликов даёт корм: это план, а не ошибка. [Корм](#корм-кто-быстрее-возвращается)
 
-- Тяжелее всего турнирным игрокам дались 4-я, 8-я, 13-я, 16-я и 17-я волны: на каждой ликает примерно треть игроков и больше. [8-я волна, ликнули шестеро из восьми](https://www.youtube.com/watch?v=G7Ov2d7UsQw&t=4779s)
+<div class="shots"><figure><img src="assets/frames/wave8_king_mobs.jpg" alt="На 8-й волне к кингу дошли 19 мобов"><figcaption>8-я волна: ликнули шестеро из восьми, к кингу дошли 19 мобов. <a href="https://www.youtube.com/watch?v=G7Ov2d7UsQw&amp;t=4779s">1:19:39</a></figcaption></figure><figure><img src="assets/frames/wave2_orc_send_73.jpg" alt="2-я волна под засылом орками"><figcaption>Ранний засыл орками на 2-ю: около 900 ламбера, одна линия ликнула 19 крипов, три удержали. <a href="https://www.youtube.com/watch?v=3BAc1aXJSaw&amp;t=640s">0:10:40</a></figcaption></figure></div>
 
-    ![На 8-й волне к кингу дошли 19 мобов](assets/frames/wave8_king_mobs.jpg)
-    *Кадр из записи канала Ilyshatheslayer_ltdx20, [1:19:39](https://www.youtube.com/watch?v=G7Ov2d7UsQw&t=4779s)*
+<details class="why" markdown="1">
+<summary>Как считалось</summary>
 
-- На 4-й и 5-й около двух третей ликов дал плановый корм: игрок нарочно держит вал ниже команды и ликает волну в мид к дефам ради экономики. Подробнее в разделе [Корм](#корм-кто-быстрее-возвращается).
-- 10-я волна почти не течёт (2%), а сразу после арены, на 11-й и 12-й, ликает примерно каждый шестой. [12-я волна, ликнули пятеро](https://www.youtube.com/watch?v=4GUOxJmenlM&t=9946s)
-- До 18-й волны доходит меньше половины игр, поэтому волны с 17-й посчитаны по меньшему числу игроков. [Игра, дошедшая до 19-й](https://www.youtube.com/watch?v=8ExFc2Df0_M&t=7061s)
-- Ранний засыл орками на 2-ю волну: в игре #73 левая команда заслала около 900 ламбера орками, Hermit и лучниками, одна линия правой команды ликнула 19 крипов, три удержали чисто. [0:10:40](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=640s)
+Доля игроков, которые на волне ликнули от 5% крипов своей линии. Посчитано по табло: очки игрока падают ровно на число протёкших крипов, поэтому это точные лики, а не оценка по золоту. 1-я волна служит для сверки табло и в таблицу не входит. До 18-й волны доходит меньше половины игр, поэтому волны с 17-й посчитаны по меньшему числу игроков.
 
-    ![2-я волна под засылом орками, на табло 243 моба у правой команды](assets/frames/wave2_orc_send_73.jpg)
-    *Кадр из записи канала Ilyshatheslayer_ltdx20, [0:11:00](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=660s)*
+</details>
 
 ## Деф: кто держит лучше
 
-| Игрок | Игр в дефе | Волн без лика | Волны засыла без лика | Вал к рекомендованному | Момент |
+| Игрок | Игр | Без лика | Засыл чисто | Вал к норме | Момент |
 | --- | --- | --- | --- | --- | --- |
-| **run-Vasya-run** | 5 | 97% | 13 из 14 | 103% | [17-я, 4:16:30](https://www.youtube.com/watch?v=s_cQtbrSTxo&t=15390s) |
-| **Bobs** | 4 | 96% | 10 из 10 | 105% | [15-я, 1:41:52](https://www.youtube.com/watch?v=yE4G-aT2CXY&t=6112s) |
-| **AKK-1** | 3 | 95% | 8 из 9 | 100% | [7-я, 3:28:41](https://www.youtube.com/watch?v=CnXjfIi_5VY&t=12521s) |
-| **bakhzveR** | 6 | 95% | 13 из 14 | 98% | [13-я, 2:36:51](https://www.youtube.com/watch?v=G7Ov2d7UsQw&t=9411s) |
-| **KoJlxoZNIk** | 3 | 95% | 5 из 6 | 101% | [11-я, 0:35:51](https://www.youtube.com/watch?v=IsldILdmcY8&t=2151s) |
-| **Leo** | 14 | 94% | 30 из 32 | 104% | [13-я, 3:04:46](https://www.youtube.com/watch?v=b8QLeNzLEO4&t=11086s) |
-| **samnek** | 12 | 93% | 30 из 34 | 103% | [17-я, 2:09:47](https://www.youtube.com/watch?v=LgWboDNkdjc&t=7787s) |
-| **NervniyRick** | 3 | 93% | 9 из 9 | 95% | [16-я, 0:46:53](https://www.youtube.com/watch?v=fLvaMUQBQm8&t=2813s) |
-| **BogHblu)** | 6 | 92% | 15 из 16 | 103% | [9-я, 2:25:10](https://www.youtube.com/watch?v=Dt5100cj0T0&t=8710s) |
-| **[-toxic-]** | 9 | 92% | 25 из 29 | 99% | [16-я, 1:43:32](https://www.youtube.com/watch?v=CnXjfIi_5VY&t=6212s) |
-| **onemo7e** | 11 | 92% | 30 из 32 | 105% | [17-я, 10:17:35](https://www.youtube.com/watch?v=QXUw0QFohbE&t=37055s) |
-| **Ravenb** | 3 | 91% | 9 из 9 | 97% | [16-я, 0:46:53](https://www.youtube.com/watch?v=fLvaMUQBQm8&t=2813s) |
-| **N-O-O-O-B** | 11 | 91% | 26 из 28 | 99% | [12-я, 0:34:02](https://www.youtube.com/watch?v=58TttNSeOEk&t=2042s) |
-| **Zef** | 6 | 91% | 15 из 20 | 96% | [16-я, 1:29:49](https://www.youtube.com/watch?v=9vMVhER5Q8k&t=5389s) |
-| **HappyGhoull** | 5 | 91% | 15 из 17 | 105% | [17-я, 1:54:01](https://www.youtube.com/watch?v=8ExFc2Df0_M&t=6841s) |
-| **Frenk92** | 5 | 91% | 9 из 13 | 101% | [12-я, 1:43:45](https://www.youtube.com/watch?v=eO1L10IgA4w&t=6225s) |
-| **COMEBACK** | 4 | 91% | 8 из 8 | 98% | [13-я, 2:41:56](https://www.youtube.com/watch?v=IsldILdmcY8&t=9716s) |
-| **Cpt_Bravo** | 6 | 91% | 14 из 17 | 102% | [8-я, 2:28:30](https://www.youtube.com/watch?v=QXUw0QFohbE&t=8910s) |
-| **aimcot** | 5 | 90% | 10 из 12 | 107% | [13-я, 3:04:46](https://www.youtube.com/watch?v=b8QLeNzLEO4&t=11086s) |
-| **OverGoodSkill** | 5 | 90% | 11 из 12 | 104% | [16-я, 0:49:59](https://www.youtube.com/watch?v=eO1L10IgA4w&t=2999s) |
-| **-sASH** | 19 | 89% | 53 из 63 | 102% | [16-я, 3:00:58](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=10858s) |
-| **ilyshatheslayer** | 7 | 89% | 17 из 18 | 106% | [15-я, 1:09:13](https://www.youtube.com/watch?v=yLbNkMnbSUk&t=4153s) |
-| **Kudryavtsefff** | 4 | 89% | 10 из 12 | 97% | [14-я, 1:46:10](https://www.youtube.com/watch?v=25BcyOj39rc&t=6370s) |
-| **[CbIHa]** | 3 | 88% | 8 из 9 | 97% | [16-я, 1:44:34](https://www.youtube.com/watch?v=H5TW-y4kHxA&t=6274s) |
-| **ROYKSOPP** | 6 | 88% | 17 из 20 | 99% | [16-я, 1:52:28](https://www.youtube.com/watch?v=0twX10Pgzbw&t=6748s) |
-| **SOFA** | 21 | 88% | 40 из 52 | 102% | [15-я, 1:29:13](https://www.youtube.com/watch?v=58TttNSeOEk&t=5353s) |
+| run-Vasya-run | 5 | 97% | 13 из 14 | 103% | [17-я, 4:16:30](https://www.youtube.com/watch?v=s_cQtbrSTxo&t=15390s) |
+| Bobs | 4 | 96% | 10 из 10 | 105% | [15-я, 1:41:52](https://www.youtube.com/watch?v=yE4G-aT2CXY&t=6112s) |
+| AKK-1 | 3 | 95% | 8 из 9 | 100% | [7-я, 3:28:41](https://www.youtube.com/watch?v=CnXjfIi_5VY&t=12521s) |
+| bakhzveR | 6 | 95% | 13 из 14 | 98% | [13-я, 2:36:51](https://www.youtube.com/watch?v=G7Ov2d7UsQw&t=9411s) |
+| KoJlxoZNIk | 3 | 95% | 5 из 6 | 101% | [11-я, 0:35:51](https://www.youtube.com/watch?v=IsldILdmcY8&t=2151s) |
+| Leo | 14 | 94% | 30 из 32 | 104% | [13-я, 3:04:46](https://www.youtube.com/watch?v=b8QLeNzLEO4&t=11086s) |
+| samnek | 12 | 93% | 30 из 34 | 103% | [17-я, 2:09:47](https://www.youtube.com/watch?v=LgWboDNkdjc&t=7787s) |
+| NervniyRick | 3 | 93% | 9 из 9 | 95% | [16-я, 0:46:53](https://www.youtube.com/watch?v=fLvaMUQBQm8&t=2813s) |
+| BogHblu) | 6 | 92% | 15 из 16 | 103% | [9-я, 2:25:10](https://www.youtube.com/watch?v=Dt5100cj0T0&t=8710s) |
+| [-toxic-] | 9 | 92% | 25 из 29 | 99% | [16-я, 1:43:32](https://www.youtube.com/watch?v=CnXjfIi_5VY&t=6212s) |
 
-Роль игрока в каждой игре видна по табло на 4-й и 5-й волнах. Деф держит вал не ниже среднего по своей команде и съедает в миде крипов, которых ликнул корм. Ниже игроки хотя бы с 3 играми в роли дефа и от 88% волн без лика; волны засыла это 6, 7, 16 и 17. Ссылка ведёт на самую тяжёлую волну, которую игрок удержал: на ней ликнула половина лобби или больше. В среднем деф проходит без лика 86% волн.
+<details class="why" markdown="1">
+<summary>Ещё 16 дефов</summary>
 
-Дефа чаще всего ставят третьим и четвёртым игроком команды на табло: в этих слотах дефом играют 76% игроков, кормом только 4%. Корм почти всегда в первых двух слотах команды.
+| Игрок | Игр | Без лика | Засыл чисто | Вал к норме | Момент |
+| --- | --- | --- | --- | --- | --- |
+| onemo7e | 11 | 92% | 30 из 32 | 105% | [17-я, 10:17:35](https://www.youtube.com/watch?v=QXUw0QFohbE&t=37055s) |
+| Ravenb | 3 | 91% | 9 из 9 | 97% | [16-я, 0:46:53](https://www.youtube.com/watch?v=fLvaMUQBQm8&t=2813s) |
+| N-O-O-O-B | 11 | 91% | 26 из 28 | 99% | [12-я, 0:34:02](https://www.youtube.com/watch?v=58TttNSeOEk&t=2042s) |
+| Zef | 6 | 91% | 15 из 20 | 96% | [16-я, 1:29:49](https://www.youtube.com/watch?v=9vMVhER5Q8k&t=5389s) |
+| HappyGhoull | 5 | 91% | 15 из 17 | 105% | [17-я, 1:54:01](https://www.youtube.com/watch?v=8ExFc2Df0_M&t=6841s) |
+| Frenk92 | 5 | 91% | 9 из 13 | 101% | [12-я, 1:43:45](https://www.youtube.com/watch?v=eO1L10IgA4w&t=6225s) |
+| COMEBACK | 4 | 91% | 8 из 8 | 98% | [13-я, 2:41:56](https://www.youtube.com/watch?v=IsldILdmcY8&t=9716s) |
+| Cpt_Bravo | 6 | 91% | 14 из 17 | 102% | [8-я, 2:28:30](https://www.youtube.com/watch?v=QXUw0QFohbE&t=8910s) |
+| aimcot | 5 | 90% | 10 из 12 | 107% | [13-я, 3:04:46](https://www.youtube.com/watch?v=b8QLeNzLEO4&t=11086s) |
+| OverGoodSkill | 5 | 90% | 11 из 12 | 104% | [16-я, 0:49:59](https://www.youtube.com/watch?v=eO1L10IgA4w&t=2999s) |
+| -sASH | 19 | 89% | 53 из 63 | 102% | [16-я, 3:00:58](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=10858s) |
+| ilyshatheslayer | 7 | 89% | 17 из 18 | 106% | [15-я, 1:09:13](https://www.youtube.com/watch?v=yLbNkMnbSUk&t=4153s) |
+| Kudryavtsefff | 4 | 89% | 10 из 12 | 97% | [14-я, 1:46:10](https://www.youtube.com/watch?v=25BcyOj39rc&t=6370s) |
+| [CbIHa] | 3 | 88% | 8 из 9 | 97% | [16-я, 1:44:34](https://www.youtube.com/watch?v=H5TW-y4kHxA&t=6274s) |
+| ROYKSOPP | 6 | 88% | 17 из 20 | 99% | [16-я, 1:52:28](https://www.youtube.com/watch?v=0twX10Pgzbw&t=6748s) |
+| SOFA | 21 | 88% | 40 из 52 | 102% | [15-я, 1:29:13](https://www.youtube.com/watch?v=58TttNSeOEk&t=5353s) |
 
-Среди дефов с 5 играми и больше линию лучше всех держат **run-Vasya-run** (97% волн без лика в 5 играх, 13 из 14 волн засыла) и **bakhzveR** (95% в 6 играх). У **-sASH** 89% волн без лика в 19 играх в роли дефа. Самая сильная волна **-sASH** это 16-я, на которой ликнули шесть игроков из восьми, а **-sASH** и **Veter** удержали свои линии. [16-я волна](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=10848s) Ещё у **-sASH** вал к 15-й волне в среднем на 4% выше лобби. [Игра без единого лика](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=3214s)
+</details>
 
-![Табло сразу после 16-й волны](assets/frames/sash_wave16_hold.jpg)
-*Кадр из записи канала Ilyshatheslayer_ltdx20, [3:00:48](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=10848s)*
+- Деф в среднем проходит без лика **86%** волн.
+- Дефом чаще играют **3-й и 4-й** слоты команды (76%), корм почти всегда в **первых двух**.
+
+<div class="shots"><figure><img src="assets/frames/sash_wave16_hold.jpg" alt="Табло сразу после 16-й волны"><figcaption>16-я волна: ликнули шесть из восьми, а <b>-sASH</b> и <b>Veter</b> удержали свои линии. <a href="https://www.youtube.com/watch?v=OTuN9N5YxV8&amp;t=10848s">3:00:48</a></figcaption></figure></div>
+
+<details class="why" markdown="1">
+<summary>Как считалось</summary>
+
+Роль игрока видна по табло на 4-й и 5-й волнах. Деф держит вал не ниже среднего по команде и съедает в миде крипов, которых ликнул корм. В таблице игроки хотя бы с 3 играми дефом и от 88% волн без лика. «Засыл чисто»: волны засыла 6, 7, 16 и 17 без лика. «Вал к норме»: вал к рекомендованному игрой. «Момент» ведёт на самую тяжёлую удержанную волну, где ликнула половина лобби или больше.
+
+</details>
 
 ## Корм: кто быстрее возвращается
 
-| Игрок | Игр кормом | Без лика с 6-й по 15-ю | Лучший возврат | Инк к 10-й к лобби | Момент |
+| Игрок | Игр | Без лика с 6-й по 15-ю | Возврат | Инк к 10-й | Момент |
 | --- | --- | --- | --- | --- | --- |
-| **Veter** | 6 | 84% | с 6-й | -1% | [6-я, 0:15:58](https://www.youtube.com/watch?v=KSxcRDtdsLs&t=958s) |
-| **AGENTyC** | 8 | 76% | с 6-й | +2% | [6-я, 0:23:29](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=1409s) |
-| **ROYKSOPP** | 2 | 75% | с 12-й | +36% | [12-я, 2:43:27](https://www.youtube.com/watch?v=CnXjfIi_5VY&t=9807s) |
-| **Passion.LTD** | 9 | 74% | с 6-й | -1% | [6-я, 10:50:31](https://www.youtube.com/watch?v=QXUw0QFohbE&t=39031s) |
-| **Cska924** | 5 | 73% | с 5-й | -16% | [5-я, 2:21:21](https://www.youtube.com/watch?v=CnXjfIi_5VY&t=8481s) |
-| **xlopni_pastb** | 11 | 72% | с 6-й | +6% | [6-я, 2:22:08](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=8528s) |
-| **MoonNoob** | 6 | 72% | с 6-й | +6% | [6-я, 1:16:16](https://www.youtube.com/watch?v=QXUw0QFohbE&t=4576s) |
-| **nocomment** | 2 | 71% | с 9-й | +24% | [9-я, 1:32:48](https://www.youtube.com/watch?v=eO1L10IgA4w&t=5568s) |
-| **√Ck** | 2 | 70% | с 15-й | +4% | [15-я, 2:50:15](https://www.youtube.com/watch?v=QXUw0QFohbE&t=10215s) |
-| **Gr1ff1N** | 3 | 70% | с 10-й | +3% | [6-я, 1:34:46](https://www.youtube.com/watch?v=riXe96W3EYA&t=5686s) |
+| Veter | 6 | 84% | с 6-й | -1% | [6-я, 0:15:58](https://www.youtube.com/watch?v=KSxcRDtdsLs&t=958s) |
+| AGENTyC | 8 | 76% | с 6-й | +2% | [6-я, 0:23:29](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=1409s) |
+| ROYKSOPP | 2 | 75% | с 12-й | +36% | [12-я, 2:43:27](https://www.youtube.com/watch?v=CnXjfIi_5VY&t=9807s) |
+| Passion.LTD | 9 | 74% | с 6-й | -1% | [6-я, 10:50:31](https://www.youtube.com/watch?v=QXUw0QFohbE&t=39031s) |
+| Cska924 | 5 | 73% | с 5-й | -16% | [5-я, 2:21:21](https://www.youtube.com/watch?v=CnXjfIi_5VY&t=8481s) |
+| xlopni_pastb | 11 | 72% | с 6-й | +6% | [6-я, 2:22:08](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=8528s) |
+| MoonNoob | 6 | 72% | с 6-й | +6% | [6-я, 1:16:16](https://www.youtube.com/watch?v=QXUw0QFohbE&t=4576s) |
+| nocomment | 2 | 71% | с 9-й | +24% | [9-я, 1:32:48](https://www.youtube.com/watch?v=eO1L10IgA4w&t=5568s) |
+| √Ck | 2 | 70% | с 15-й | +4% | [15-я, 2:50:15](https://www.youtube.com/watch?v=QXUw0QFohbE&t=10215s) |
+| Gr1ff1N | 3 | 70% | с 10-й | +3% | [6-я, 1:34:46](https://www.youtube.com/watch?v=riXe96W3EYA&t=5686s) |
 
-Корм на 4-й и 5-й держит вал ниже команды, в среднем около 88% от её среднего, нарочно ликает волну в мид к дефам и вкладывает золото в виспов, ламбер и инк: к 6-й его инк на 14% выше команды. Лик корма на этих волнах входит в план. Дальше важно, как быстро он возвращается к обороне без лика. Ниже игроки хотя бы с 2 играми в роли корма и от 70% чистых волн с 6-й по 15-ю. «Лучший возврат»: волна, с которой игрок держал без лика до 15-й. Ссылка ведёт на первую чистую волну после роли корма.
+- Корм на **4-й и 5-й** держит вал около **88%** от команды и ликает в мид ради экономики: к 6-й его инк на **14%** выше команды. Это план, а не ошибка.
+- Главное дальше: как быстро он возвращается к обороне без лика.
 
-Сильнее всех экономику в роли корма разгоняли **ROYKSOPP** (инк к 10-й на 36% выше лобби) и **Mugetsu** (инк к 10-й на 26% выше лобби).
+<details class="why" markdown="1">
+<summary>Как считалось</summary>
 
+В таблице игроки хотя бы с 2 играми кормом и от 70% чистых волн с 6-й по 15-ю. «Возврат»: волна, с которой игрок держал без лика до 15-й. «Инк к 10-й»: к среднему по лобби. «Момент» ведёт на первую чистую волну после роли корма.
+
+</details>
 
 ### Кто разгонял экономику
 
-- **spongy9**: в среднем на 14% выше лобби (8 игр). [0:45:06](https://www.youtube.com/watch?v=Ay0BAXVGEIE&t=2706s)
-- **AKK-1**: в среднем на 11% выше лобби (6 игр). [0:43:37](https://www.youtube.com/watch?v=nu6127HpDgI&t=2617s)
-- **Cska924**: в среднем на 9% выше лобби (7 игр). [1:41:24](https://www.youtube.com/watch?v=XVtzHhJqi6c&t=6084s)
-- **Fox_logo**: в среднем на 9% выше лобби (3 игры). [10:09:34](https://www.youtube.com/watch?v=QXUw0QFohbE&t=36574s)
-- **MoonNoob**: в среднем на 6% выше лобби (8 игр). [0:40:44](https://www.youtube.com/watch?v=3T-sZ140_U4&t=2444s)
+| Игрок | Инк к 15-й выше лобби | Игр | Момент |
+| --- | --- | --- | --- |
+| spongy9 | +14% | 8 | [0:45:06](https://www.youtube.com/watch?v=Ay0BAXVGEIE&t=2706s) |
+| AKK-1 | +11% | 6 | [0:43:37](https://www.youtube.com/watch?v=nu6127HpDgI&t=2617s) |
+| Cska924 | +9% | 7 | [1:41:24](https://www.youtube.com/watch?v=XVtzHhJqi6c&t=6084s) |
+| Fox_logo | +9% | 3 | [10:09:34](https://www.youtube.com/watch?v=QXUw0QFohbE&t=36574s) |
+| MoonNoob | +6% | 8 | [0:40:44](https://www.youtube.com/watch?v=3T-sZ140_U4&t=2444s) |
 
-Во всех ролях сразу: инк игрока к 15-й волне по табло в сравнении со средним по лобби той же игры, игроки хотя бы с 3 играми. Ссылка ведёт на 15-ю волну игры, где отрыв был больше всего.
+Все роли сразу, игроки хотя бы с 3 играми. «Момент» ведёт на 15-ю волну игры с самым большим отрывом.
 
 ## Яркие моменты
 
-- **HappyGhoull** на 17-й волне остался единственным из восьми, кто не ликнул крипов, и прошёл всю игру без лика. [1:53:51](https://www.youtube.com/watch?v=8ExFc2Df0_M&t=6831s)
+### Удержали волну, на которой ликнули почти все
 
-    ![17-я волна: протёкших добивает кинг](assets/frames/happyghoull_wave17.jpg)
-    *Кадр из записи канала Ilyshatheslayer_ltdx20, [1:53:51](https://www.youtube.com/watch?v=8ExFc2Df0_M&t=6831s)*
+| Кто | Волна | Ликнули | Момент |
+| --- | --- | --- | --- |
+| HappyGhoull | 17 | 7 из 8 | [1:53:51](https://www.youtube.com/watch?v=8ExFc2Df0_M&t=6831s) |
+| SOFA | 15 | 7 из 8 | [командный турнир, 1:29:03](https://www.youtube.com/watch?v=58TttNSeOEk&t=5343s) |
+| Frenk92 | 15 | 7 из 8 | [командный турнир, 0:49:49](https://www.youtube.com/watch?v=KSxcRDtdsLs&t=2989s) |
+| OverGoodSkill | 16 | 6 из 8 | [2:03:39](https://www.youtube.com/watch?v=riXe96W3EYA&t=7419s) |
+| NervniyRick, Ravenb | 16 | 6 из 8 | [капитанский турнир, 0:46:43](https://www.youtube.com/watch?v=fLvaMUQBQm8&t=2803s) |
+| onemo7e, HappyGhoull | 17 | 6 из 8 | [10:17:25](https://www.youtube.com/watch?v=QXUw0QFohbE&t=37045s) |
+| onemo7e | 17 | 6 из 8 | [командный турнир, 4:31:45](https://www.youtube.com/watch?v=eO1L10IgA4w&t=16305s) |
+| Alex_Lev, COMEBACK | 13 | 6 из 8 | [MAJOR SUMMER, 2:41:46](https://www.youtube.com/watch?v=IsldILdmcY8&t=9706s) |
+| Fantomas27, KoJlxoZNIk | 11 | 6 из 8 | [MAJOR SUMMER, 0:35:41](https://www.youtube.com/watch?v=IsldILdmcY8&t=2141s) |
+| N-O-O-O-B | 6 и 8 | 6 из 8 | [1:13:05](https://www.youtube.com/watch?v=G7Ov2d7UsQw&t=4385s) |
+| run-Vasya-run, Veter | 2 | 6 из 8 | [капитанский турнир, 0:06:11](https://www.youtube.com/watch?v=0twX10Pgzbw&t=371s) |
+| MARTINFCB | 17 | 5 из 8 | [1:01:44](https://www.youtube.com/watch?v=riXe96W3EYA&t=3704s) |
+| HappyGhoull, rioter31, Fox_logo | 5 | 5 из 8 | [10:47:25](https://www.youtube.com/watch?v=QXUw0QFohbE&t=38845s) |
 
-- **OverGoodSkill** удержал 16-ю волну, на которой ликнули шесть игроков из восьми. [2:03:39](https://www.youtube.com/watch?v=riXe96W3EYA&t=7419s)
-- **N-O-O-O-B** удержал 6-ю и 8-ю волны, на каждой из которых ликнули шесть игроков из восьми. [1:13:05](https://www.youtube.com/watch?v=G7Ov2d7UsQw&t=4385s)
-- **Veter** прошёл без лика все 18 волн игры, которая потом дошла до бонусных волн. [1:57:53](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=7073s)
-- **MOKLAUD1988** прошёл без лика 18 волн и к концу той же игры поднял инк до 1 346. [1:51:57](https://www.youtube.com/watch?v=4GUOxJmenlM&t=6717s)
-- **MARTINFCB** прошёл без лика все 17 волн игры и удержал 17-ю, на которой ликнули пятеро. [1:01:44](https://www.youtube.com/watch?v=riXe96W3EYA&t=3704s)
+### Вся игра без лика
 
-    ![Линия MARTINFCB после 17-й волны](assets/frames/martinfcb_wave17.jpg)
-    *Кадр из записи канала Ilyshatheslayer_ltdx20, [1:01:44](https://www.youtube.com/watch?v=riXe96W3EYA&t=3704s)*
+| Кто | Волн | Момент |
+| --- | --- | --- |
+| Veter | 18, игра дошла до бонусных | [1:57:53](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=7073s) |
+| MOKLAUD1988 | 18, инк к концу 1 346 | [1:51:57](https://www.youtube.com/watch?v=4GUOxJmenlM&t=6717s) |
+| BogHblu) | 18 | [6:49:48](https://www.youtube.com/watch?v=QXUw0QFohbE&t=24588s) |
+| [-toxic-] | 18 | [капитанский турнир, 4:22:11](https://www.youtube.com/watch?v=s_cQtbrSTxo&t=15731s) |
+| Cska924, Zef, Kudryavtsefff | 18 | [капитанский турнир, 1:39:41](https://www.youtube.com/watch?v=9vMVhER5Q8k&t=5981s) |
+| MARTINFCB | 17 | [1:01:44](https://www.youtube.com/watch?v=riXe96W3EYA&t=3704s) |
+| AKK-1 | 17 | [капитанский турнир, 4:06:39](https://www.youtube.com/watch?v=CnXjfIi_5VY&t=14799s) |
+| Tapali4 | 17 | [капитанский турнир, 0:51:22](https://www.youtube.com/watch?v=H5TW-y4kHxA&t=3082s) |
+| Frenk92, Zef | 17 | [капитанский турнир, 0:53:32](https://www.youtube.com/watch?v=nu6127HpDgI&t=3212s) |
+| Jfr3q | 16 | [1:55:08](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=6908s) |
+| onemo7e | 3 игры за одну запись | [0:45:35](https://www.youtube.com/watch?v=QXUw0QFohbE&t=2735s) |
 
-- **Jfr3q** прошёл без лика все 16 волн игры. [1:55:08](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=6908s)
-- **BogHblu)** прошёл без лика все 18 волн игры. [6:49:48](https://www.youtube.com/watch?v=QXUw0QFohbE&t=24588s)
-- **onemo7e** за одну запись трижды прошёл всю игру без лика, в одной из них вместе с **-sASH** и **Veter**. [0:45:35](https://www.youtube.com/watch?v=QXUw0QFohbE&t=2735s)
-- **onemo7e** и **HappyGhoull** удержали 17-ю волну, на которой ликнули шесть игроков из восьми. [10:17:25](https://www.youtube.com/watch?v=QXUw0QFohbE&t=37045s)
-- **HappyGhoull**, **rioter31** и **Fox_logo** удержали 5-ю волну, на которой ликнули пятеро. [10:47:25](https://www.youtube.com/watch?v=QXUw0QFohbE&t=38845s)
-- **spongy9** к 19-й волне довёл инк до 1 731, это самый большой инк на табло за все прочитанные игры. [капитанский турнир, 2:58:00](https://www.youtube.com/watch?v=Dt5100cj0T0&t=10680s)
-- **[-toxic-]** прошёл без лика все 18 волн игры. [капитанский турнир, 4:22:11](https://www.youtube.com/watch?v=s_cQtbrSTxo&t=15731s)
-- **AKK-1** прошёл без лика все 17 волн игры. [капитанский турнир, 4:06:39](https://www.youtube.com/watch?v=CnXjfIi_5VY&t=14799s)
-- **Tapali4** прошёл без лика все 17 волн игры. [капитанский турнир, 0:51:22](https://www.youtube.com/watch?v=H5TW-y4kHxA&t=3082s)
-- **Frenk92** и **Zef** прошли без лика все 17 волн одной игры. [капитанский турнир, 0:53:32](https://www.youtube.com/watch?v=nu6127HpDgI&t=3212s)
-- **NervniyRick** и **Ravenb** удержали 16-ю волну, на которой ликнули шесть игроков из восьми. [капитанский турнир, 0:46:43](https://www.youtube.com/watch?v=fLvaMUQBQm8&t=2803s)
-- На 2-й волне ликнули шестеро из восьми, а **run-Vasya-run** и **Veter** удержали свои линии. [капитанский турнир, 0:06:11](https://www.youtube.com/watch?v=0twX10Pgzbw&t=371s)
-- **SOFA** удержал 15-ю волну, на которой ликнули семь игроков из восьми, и 8-ю волну финала с тем же счётом. [командный турнир, 1:29:03](https://www.youtube.com/watch?v=58TttNSeOEk&t=5343s)
-- **Frenk92** удержал 15-ю волну, на которой ликнули семь игроков из восьми, и прошёл ту игру без лика. [командный турнир, 0:49:49](https://www.youtube.com/watch?v=KSxcRDtdsLs&t=2989s)
-- **onemo7e** удержал 17-ю волну, на которой ликнули шесть игроков из восьми. [командный турнир, 4:31:45](https://www.youtube.com/watch?v=eO1L10IgA4w&t=16305s)
-- **Cska924**, **Zef** и **Kudryavtsefff** прошли без лика все 18 волн одной игры. [капитанский турнир, 1:39:41](https://www.youtube.com/watch?v=9vMVhER5Q8k&t=5981s)
-- **Fantomas27** и **KoJlxoZNIk** удержали 11-ю волну, на которой ликнули шесть игроков из восьми. [MAJOR SUMMER, 0:35:41](https://www.youtube.com/watch?v=IsldILdmcY8&t=2141s)
-- **Alex_Lev** и **COMEBACK** удержали 13-ю волну, на которой ликнули шесть игроков из восьми. [MAJOR SUMMER, 2:41:46](https://www.youtube.com/watch?v=IsldILdmcY8&t=9706s)
-- **Frenk92** собрал самый большой вал на табло за все прочитанные игры: 31 630 в бонусных волнах. [2:03:20](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=7400s)
+<div class="shots"><figure><img src="assets/frames/happyghoull_wave17.jpg" alt="17-я волна: протёкших добивает кинг"><figcaption><b>HappyGhoull</b> на 17-й волне единственный из восьми без лика. <a href="https://www.youtube.com/watch?v=8ExFc2Df0_M&amp;t=6831s">1:53:51</a></figcaption></figure><figure><img src="assets/frames/martinfcb_wave17.jpg" alt="Линия MARTINFCB после 17-й волны"><figcaption>Линия <b>MARTINFCB</b> после 17-й волны. <a href="https://www.youtube.com/watch?v=riXe96W3EYA&amp;t=3704s">1:01:44</a></figcaption></figure><figure><img src="assets/frames/frenk92_top_value.jpg" alt="Табло бонусной волны с валом 31 630"><figcaption>Вал <b>31 630</b> у <b>Frenk92</b> в бонусных волнах. <a href="https://www.youtube.com/watch?v=OTuN9N5YxV8&amp;t=7400s">2:03:20</a></figcaption></figure><figure><img src="assets/frames/arena_142.jpg" alt="Бой на арене в игре #142"><figcaption>Арена в игре #142: правая команда заслала <b>29 700</b> ламбера против <b>20 500</b> и забрала арену. <a href="https://www.youtube.com/watch?v=3BAc1aXJSaw&amp;t=9215s">2:33:35</a></figcaption></figure></div>
 
-    ![Табло бонусной волны с валом 31 630](assets/frames/frenk92_top_value.jpg)
-    *Кадр из записи канала Ilyshatheslayer_ltdx20, [2:03:20](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=7400s)*
+## Что отметили комментаторы
 
-- **BogatyR** пожертвовал Медузой, поставил на арену Мирану и каты и, по словам комментатора, это решило арену, после чего команда сделала камбэк. [1:30:03](https://www.youtube.com/watch?v=4GUOxJmenlM&t=5403s)
-- Арена в игре #142: правая команда заслала около 29 700 ламбера против 20 500 у левой и забрала арену. [2:33:35](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=9215s)
-
-    ![Бой на арене в игре #142](assets/frames/arena_142.jpg)
-    *Кадр из записи канала Ilyshatheslayer_ltdx20, [2:34:00](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=9240s)*
-
-- **braga** начал игру через каты, комментатор назвал это агрессивным разгоном экономики. [0:08:17](https://www.youtube.com/watch?v=ZdqW8ejkbuk&t=497s)
-- Команда **Мартина** апнула кинга при хороших пиках, и комментатор назвал это правильным решением, чтобы не кормить соперников. [0:21:08](https://www.youtube.com/watch?v=riXe96W3EYA&t=1268s)
-- Перед 17-й волной у команды **Мартина** было больше ламбера, запасной хил и гарь против волны, и комментатор считал её позицию в размене выигрышной. [0:55:40](https://www.youtube.com/watch?v=riXe96W3EYA&t=3340s)
-
-## Кого отметили комментаторы
-
+- **BogatyR** пожертвовал Медузой, поставил на арену Мирану и каты, и это решило арену: команда сделала камбэк. [1:30:03](https://www.youtube.com/watch?v=4GUOxJmenlM&t=5403s)
+- **braga** начал игру через каты: агрессивный разгон экономики. [0:08:17](https://www.youtube.com/watch?v=ZdqW8ejkbuk&t=497s)
+- Команда **Мартина** апнула кинга при хороших пиках, чтобы не кормить соперников. [0:21:08](https://www.youtube.com/watch?v=riXe96W3EYA&t=1268s)
+- Перед 17-й волной у команды **Мартина** больше ламбера, запасной хил и гарь против волны: позиция в размене выигрышная. [0:55:40](https://www.youtube.com/watch?v=riXe96W3EYA&t=3340s)
+- По расчётам комментатора, к 17-й волне лучше всех в команде подготовлен **Мартин**. [3:02:00](https://www.youtube.com/watch?v=riXe96W3EYA&t=10920s)
 - Билд **Джеффри** универсален: уверенно держит 6-ю, 7-ю и 8-ю волны. [1:15:27](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=4527s)
 - У **Русика** очень лёгкий деф 5-й волны благодаря подходящему билду. [5:36:13](https://www.youtube.com/watch?v=QXUw0QFohbE&t=20173s)
 - **Русику** на связке медузы с тремя катами можно спокойно брать чемпа на 7-й волне. [4:14:41](https://www.youtube.com/watch?v=QXUw0QFohbE&t=15281s)
 - У команды **HappyGhoul** хороший пик под деф 17-й волны. [4:21:52](https://www.youtube.com/watch?v=QXUw0QFohbE&t=15712s)
 - У **Овера** крепкий передний ряд, катапульты, пирс под козами и хилки, поэтому 17-я волна ему не так страшна. [0:53:08](https://www.youtube.com/watch?v=riXe96W3EYA&t=3188s)
-- По расчётам комментатора, к 17-й волне лучше всех в команде подготовлен **Мартин**. [3:02:00](https://www.youtube.com/watch?v=riXe96W3EYA&t=10920s)
-- На арене после 10-й волны у **Fox_logo** много турелей и пирса, и это даёт ему преимущество. [11:02:01](https://www.youtube.com/watch?v=QXUw0QFohbE&t=39721s)
+- На арене после 10-й волны у **Fox_logo** много турелей и пирса, это даёт ему преимущество. [11:02:01](https://www.youtube.com/watch?v=QXUw0QFohbE&t=39721s)
 
-## Что говорят о юнитах и волнах
-
-Самые частые утверждения комментаторов проверены почти на сотне хай игр в разделе [Мифы и правда](reference.md#мифы-и-правда).
+Самые частые слова комментаторов о юнитах и волнах проверены почти на сотне хай игр: [Мифы и правда](reference.md#мифы-и-правда).
 
 ## Откуда данные
 
-Факты из записей турнирных игр на YouTube: в основном канал Ilyshatheslayer_ltdx20, ещё onemoredota и HappyGhoull. Концовки игр и слова комментаторов собраны по картинке и речи первых шести записей (около 30 часов, 27 доигранных игр). Точные лики каждого игрока прочитаны с табло примерно в 70 играх из 24 записей. Каждая ссылка открывает запись на нужной секунде.
+Записи турнирных игр на YouTube: в основном канал Ilyshatheslayer_ltdx20, ещё onemoredota и HappyGhoull. Все кадры на странице из записей канала Ilyshatheslayer_ltdx20. Точные лики каждого игрока прочитаны с табло примерно в 100 играх из 38 записей. Последняя волна взята с финального экрана, слова комментаторов из первых шести записей. Каждая ссылка открывает запись на нужной секунде.
 
-Рейтинг игроков по этим играм с поиском по нику, победами и частой ролью: [Рейтинг](https://softorture.github.io/legion-td-x20-guide/rating/).
+Все турниры и записи со ссылками, а также рейтинг игроков с поиском по нику: [Рейтинг](https://softorture.github.io/legion-td-x20-guide/rating/).
 
-## Записи
+<details class="why" markdown="1">
+<summary>Записи со словами комментаторов</summary>
 
 - [youtu.be/riXe96W3EYA](https://youtu.be/riXe96W3EYA): 3 часа, серия до двух побед
 - [youtu.be/3BAc1aXJSaw](https://youtu.be/3BAc1aXJSaw): 3 часа, серия плей-офф
@@ -237,6 +246,6 @@
 - [youtu.be/8ExFc2Df0_M](https://youtu.be/8ExFc2Df0_M): около 4,5 часа, турнирный день
 - [youtu.be/4GUOxJmenlM](https://youtu.be/4GUOxJmenlM): около 3 часов, турнирный день
 
-Здесь записи, из которых взяты слова комментаторов. Все турниры и записи, чьи табло прочитаны, перечислены со ссылками внизу страницы [Рейтинг](https://softorture.github.io/legion-td-x20-guide/rating/).
+</details>
 
 Есть предложения, как улучшить гайд? Пишите в Telegram: [@rarealmatysnowflake](https://t.me/rarealmatysnowflake).
