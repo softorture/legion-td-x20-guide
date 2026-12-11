@@ -22,25 +22,23 @@
 <details class="why" markdown="1">
 <summary>Подробно: слабые волны и засылы</summary>
 
-Самая слабая волна каждой команды, лик по табло (сумма четырёх линий):
+Самая слабая волна каждой команды, лик всех четырёх линий:
 
 | Игра | MARTINFCB | Anhes |
 | --- | --- | --- |
-| 1 | 4-я: 106 крипов, 8-я: 102 | 4-я: 77 |
-| 2 | 8-я: 137, 14-я: 136 | 16-я: 142, 12-я: 114 |
-| 3 | 8-я: 101 | 13-я: 36 |
+| 1 | [4-я: 106 крипов](https://www.youtube.com/watch?v=_BPjcLwcS5g&t=824s), [8-я: 102](https://www.youtube.com/watch?v=_BPjcLwcS5g&t=1444s) | [4-я: 77](https://www.youtube.com/watch?v=_BPjcLwcS5g&t=824s) |
+| 2 | [8-я: 137](https://www.youtube.com/watch?v=_BPjcLwcS5g&t=5842s), [14-я: 136](https://www.youtube.com/watch?v=_BPjcLwcS5g&t=7050s) | [16-я: 142](https://www.youtube.com/watch?v=_BPjcLwcS5g&t=7514s), [12-я: 114](https://www.youtube.com/watch?v=_BPjcLwcS5g&t=6632s) |
+| 3 | [8-я: 101](https://www.youtube.com/watch?v=_BPjcLwcS5g&t=9988s) | [13-я: 36](https://www.youtube.com/watch?v=_BPjcLwcS5g&t=11061s) |
 
-Крупные засылы, ламбер по приказам в реплеях:
+Крупные засылы:
 
 | Игра | Волна | Засыл | Что дал |
 | --- | --- | --- | --- |
-| 1 | 18 | Anhes 28 140, MARTINFCB 22 860 | Игра пошла дальше, до 20-й |
-| 2 | 14 | Anhes больше 40 000 | Ликнули три линии MARTINFCB, 136 крипов, кинг потерял два хила |
-| 2 | 16 | MARTINFCB 36 860, Anhes 20 060 | В мид Anhes 142 крипа, в мид MARTINFCB 110. Оба мида устояли |
-| 2 | 18 | MARTINFCB 18 180 | Конец игры: в мид Anhes 80 мобов при нуле хилов |
-| 3 | 17 | MARTINFCB 33 200, Anhes 23 060 | Конец игры |
-
-Источники: реплеи всех трёх игр (составы, победитель, арена, засылы, кик) и табло трансляции (лики по волнам). На 20-й волне первой игры табло читается плохо, поэтому её лики не приведены. Ламбер засылов по приказам может быть чуть завышен: приказ на наёмника засчитывается, даже если ламбера не хватило.
+| 1 | [18](https://www.youtube.com/watch?v=_BPjcLwcS5g&t=3217s) | Anhes 28 140, MARTINFCB 22 860 | Игра пошла дальше, до 20-й |
+| 2 | [14](https://www.youtube.com/watch?v=_BPjcLwcS5g&t=7050s) | Anhes больше 40 000 | Ликнули три линии MARTINFCB, 136 крипов, кинг потерял два хила |
+| 2 | [16](https://www.youtube.com/watch?v=_BPjcLwcS5g&t=7514s) | MARTINFCB 36 860, Anhes 20 060 | В мид Anhes 142 крипа, в мид MARTINFCB 110. Оба мида устояли |
+| 2 | [18](https://www.youtube.com/watch?v=_BPjcLwcS5g&t=8010s) | MARTINFCB 18 180 | Конец игры: в мид Anhes 80 мобов при нуле хилов |
+| 3 | [17](https://www.youtube.com/watch?v=_BPjcLwcS5g&t=11679s) | MARTINFCB 33 200, Anhes 23 060 | Конец игры |
 
 </details>
 <!-- /SERIES -->
