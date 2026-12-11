@@ -87,6 +87,7 @@ main h1+p{font-size:17px!important;line-height:1.6!important;max-width:66ch!impo
 .ckey+.ccard{margin-top:16px!important}
 main section{row-gap:16px}
 main details[open]>summary.small{margin-bottom:12px}
+.prose h2 img.hi{width:34px;height:34px;flex:0 0 auto;border-radius:4px;box-shadow:0 0 0 1px var(--gold-dim)}
 /*end nav2*/
 """
 
@@ -764,7 +765,7 @@ _SVG = {
 }
 # section button icons by words in the heading, first match wins; unknown headings get no icon
 TOC_ICONS = [
-    ("медали", "svg:star"), ("заканчивались", "new/i/wave17.png"), ("где ликают", "new/i/wave08.png"), ("деф:", "icons/role_wall.png"),
+    ("медали", "svg:star"), ("заканчивались", "new/i/wave17.png"), ("где ликают", "new/i/wave08.png"), ("надёжные дефы", "icons/role_wall.png"),
     ("корм:", "new/i/wisp.png"), ("яркие", "svg:bolt"), ("комментатор", "svg:chat"), ("откуда данные", "svg:info"),
     ("корм и деф", "new/i/wisp.png"), ("что сказать", "new/i/wave07.png"), ("пять решений", "new/i/champ.png"), ("фразы", "svg:chat"),
     ("пик своей", "icons/BTNstromgardefootman.png"), ("что проверять", "svg:info"), ("арена", "svg:swords"), ("кинга", "new/i/king.png"), ("экономика", "new/i/wisp.png"),
@@ -779,6 +780,9 @@ TOC_ICONS = [
     ("лики", "new/i/gold.png"), ("золот", "new/i/gold.png"),
     ("ролл", "icons/BTNSummonWaterElemental.png"), ("тир", "icons/BTNSummonWaterElemental.png"),
 ]
+
+
+HEAD_ICONS = [("Самые надёжные дефы", "icons/role_wall.png"), ("Корм: кто быстрее", "new/i/wisp.png")]
 
 
 def toc_link(i, t, up):
@@ -1010,6 +1014,8 @@ def render(src, depth):
     hero, rest = (body[:first], body[first:]) if first >= 0 else (body, "")
     heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', rest)
     toc = ('<nav class="toc" aria-label="Содержание">' + "".join(toc_link(i, t, up) for i, t in heads) + "</nav>") if len(heads) >= 5 else ""
+    for hk, hi in HEAD_ICONS:
+        rest = re.sub(r'(<h2 id="[^"]+">)(?=[^<]*' + hk + ')', lambda m: m.group(1) + f'<img class="hi" src="{up}{hi}" alt="">', rest, flags=re.I)
     parts = re.split(r'(?=<h2 id=")', rest)
     secs = ""
     for p in parts:
