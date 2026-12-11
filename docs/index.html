@@ -203,6 +203,11 @@ footer{color:var(--text-2);font-size:14px;display:flex;flex-direction:column;gap
   .sitenav::-webkit-scrollbar{display:none}
   .sitenav a{flex:none;font-size:16px}
 }
+/* one frame for every page: same width, same title, same lead */
+main{max-width:1080px!important;padding:22px 18px 64px!important;gap:30px!important}
+main h1{font-family:"Philosopher","Golos Text",serif!important;font-size:clamp(30px,4.6vw,48px)!important;line-height:1.1!important;letter-spacing:normal!important;max-width:760px!important;margin-top:0!important;text-wrap:balance}
+main h1+p{font-size:17px!important;line-height:1.6!important;max-width:66ch!important}
+@media (min-width:821px){.sitenav{flex-wrap:wrap!important;overflow:visible!important;margin:0!important}}
 /*end nav2*/
 .prose{display:flex;flex-direction:column;gap:34px}
 .prose .hero{display:flex;flex-direction:column;gap:10px}
