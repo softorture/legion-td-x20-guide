@@ -17,7 +17,7 @@ PAGES = [  # key, title in the nav, folder under docs ('' = site root), markdown
     ("builds", "Билды", "builds", None),
     ("stats", "Статистика", "stats", None),
     ("tournament", "Турнирные факты", "tournament", "tournament.md"),
-    ("rating", "Рейтинг", "rating", None),
+    ("rating", "Рейтинг ELO", "rating", None),
     ("research", "Разбор", "research", "research.md"),
 ]
 LINKS = {"README.md": "", "reference.md": "guide/", "captain.md": "captain/", "research.md": "research/", "tournament.md": "tournament/",
