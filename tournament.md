@@ -15,8 +15,8 @@
 <div class="medal"><img src="assets/medals/feeder.svg" alt="Медаль «Лучший кормилец»" width="72" height="96"><div><p class="mt">Лучший кормилец</p><p class="mw"><b>Kudryavtsefff</b></p><p>В роли корма разогнал экономику сильнее всех: к 10-й волне его инк на <b>33%</b> выше, чем в среднем у остальных игроков его команды (капитанский турнир). <a href="https://www.youtube.com/watch?v=8ExFc2Df0_M&amp;t=14417s">4:00:17</a></p></div></div>
 <div class="medal"><img src="assets/medals/wavekiller.svg" alt="Медаль «Убийца волн»" width="72" height="96"><div><p class="mt">Убийца волн</p><p class="mw"><b>SOFA</b></p><p>Волны просто исчезают на этой линии: <b>8</b> игр без единого протёкшего крипа со 2-й волны до самого конца.</p></div></div>
 <div class="medal"><img src="assets/medals/comeback.svg" alt="Медаль «Возвращение»" width="72" height="96"><div><p class="mt">Возвращение</p><p class="mw"><b>Peqpsi</b></p><p>Начал игру в роли корма, а с 7-й волны и до конца игры не пустил ни одного крипа: <b>13</b> волн подряд (капитанский турнир). <a href="https://www.youtube.com/watch?v=QXUw0QFohbE&amp;t=22416s">6:13:36</a></p></div></div>
-<div class="medal"><img src="assets/medals/games.svg" alt="Медаль «Марафонец»" width="72" height="96"><div><p class="mt">Марафонец</p><p class="mw"><b>Veter</b></p><p>Больше всех турнирных игр в рейтинге: <b>27</b>.</p></div></div>
-<div class="medal"><img src="assets/medals/streak.svg" alt="Медаль «Неудержимый»" width="72" height="96"><div><p class="mt">Неудержимый</p><p class="mw"><b>AGENTyC</b></p><p>Самая длинная серия побед подряд: <b>9</b>. Последняя победа серии: <a href="https://www.youtube.com/watch?v=OTuN9N5YxV8&amp;t=504s">8:24</a></p></div></div>
+<div class="medal"><img src="assets/medals/games.svg" alt="Медаль «Марафонец»" width="72" height="96"><div><p class="mt">Марафонец</p><p class="mw"><b>Veter</b></p><p>Больше всех турнирных игр в рейтинге: <b>33</b>.</p></div></div>
+<div class="medal"><img src="assets/medals/streak.svg" alt="Медаль «Неудержимый»" width="72" height="96"><div><p class="mt">Неудержимый</p><p class="mw"><b>Veter</b></p><p>Самая длинная серия побед подряд: <b>9</b>. Последняя победа серии: <a href="https://www.youtube.com/watch?v=OTuN9N5YxV8&amp;t=504s">8:24</a></p></div></div>
 </div>
 
 Рекорды по табло турнирных игр 2026 года и по рейтингу всех учтённых игр. Ссылка ведёт на момент в записи.
@@ -44,28 +44,28 @@
     ![Табло с Kick 21 LVL, начало бонусных волн](assets/frames/bonus_wave_21.jpg)
     *Кадр из записи канала Ilyshatheslayer_ltdx20, [1:59:25](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=7165s)*
 
-- Правая команда выигрывает примерно две игры из трёх (на табло игры левая команда подписана West, правая East). В обычных хай играх стороны почти равны: левая и правая команды побеждают примерно поровну, так что дело скорее в составах команд, чем в карте. [Пример победы правой команды](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=10647s)
+- Правая команда выигрывает примерно 6 игр из 10 (на табло игры левая команда подписана West, правая East). В обычных хай играх стороны почти равны: левая и правая команды побеждают примерно поровну, так что дело скорее в составах команд, чем в карте. [Пример победы правой команды](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=10647s)
 
 ## Где пускают на турнирах
 
 | Волна | Пустили |
 | --- | --- |
-| 2 | 9% |
+| 2 | 10% |
 | 3 | 14% |
-| 4 | 36% |
+| 4 | 34% |
 | 5 | 29% |
-| 6 | 20% |
-| 7 | 27% |
+| 6 | 19% |
+| 7 | 26% |
 | 8 | 44% |
 | 9 | 18% |
 | 10 | 3% |
-| 11 | 16% |
-| 12 | 23% |
+| 11 | 18% |
+| 12 | 24% |
 | 13 | 31% |
-| 14 | 18% |
-| 15 | 22% |
+| 14 | 19% |
+| 15 | 23% |
 | 16 | 44% |
-| 17 | 42% |
+| 17 | 43% |
 | 18 | 26% |
 | 19 | 46% |
 
@@ -89,34 +89,34 @@
 | Игрок | Игр в дефе | Волн без пуска | Волны засыла без пуска | Вал к рекомендованному | Момент |
 | --- | --- | --- | --- | --- | --- |
 | **run-Vasya-run** | 5 | 97% | 13 из 14 | 103% | [17-я, 4:16:30](https://www.youtube.com/watch?v=s_cQtbrSTxo&t=15390s) |
-| **AKK-1** | 3 | 97% | 8 из 8 | 100% | [7-я, 3:28:41](https://www.youtube.com/watch?v=CnXjfIi_5VY&t=12521s) |
-| **bakhzveR** | 4 | 96% | 9 из 10 | 100% | [13-я, 2:36:51](https://www.youtube.com/watch?v=G7Ov2d7UsQw&t=9411s) |
 | **Bobs** | 3 | 96% | 8 из 8 | 102% | [15-я, 1:41:52](https://www.youtube.com/watch?v=yE4G-aT2CXY&t=6112s) |
+| **bakhzveR** | 6 | 95% | 13 из 14 | 98% | [13-я, 2:36:51](https://www.youtube.com/watch?v=G7Ov2d7UsQw&t=9411s) |
+| **KoJlxoZNIk** | 3 | 95% | 5 из 6 | 101% | [11-я, 0:35:51](https://www.youtube.com/watch?v=IsldILdmcY8&t=2151s) |
 | **Zef** | 4 | 95% | 11 из 13 | 97% | [16-я, 1:29:49](https://www.youtube.com/watch?v=9vMVhER5Q8k&t=5389s) |
-| **samnek** | 13 | 94% | 33 из 37 | 104% | [17-я, 2:09:47](https://www.youtube.com/watch?v=LgWboDNkdjc&t=7787s) |
-| **Kudryavtsefff** | 3 | 93% | 8 из 10 | 105% | [16-я, 1:29:49](https://www.youtube.com/watch?v=9vMVhER5Q8k&t=5389s) |
-| **[-toxic-]** | 8 | 93% | 23 из 26 | 99% | [16-я, 1:43:32](https://www.youtube.com/watch?v=CnXjfIi_5VY&t=6212s) |
+| **samnek** | 12 | 93% | 30 из 34 | 103% | [17-я, 2:09:47](https://www.youtube.com/watch?v=LgWboDNkdjc&t=7787s) |
+| **Leo** | 10 | 93% | 20 из 22 | 103% | [8-я, 1:19:03](https://www.youtube.com/watch?v=XVtzHhJqi6c&t=4743s) |
 | **BogHblu)** | 6 | 92% | 15 из 16 | 103% | [9-я, 2:25:10](https://www.youtube.com/watch?v=Dt5100cj0T0&t=8710s) |
+| **[-toxic-]** | 9 | 92% | 25 из 29 | 99% | [16-я, 1:43:32](https://www.youtube.com/watch?v=CnXjfIi_5VY&t=6212s) |
 | **onemo7e** | 11 | 92% | 30 из 32 | 105% | [17-я, 10:17:35](https://www.youtube.com/watch?v=QXUw0QFohbE&t=37055s) |
 | **N-O-O-O-B** | 11 | 91% | 26 из 28 | 99% | [12-я, 0:34:02](https://www.youtube.com/watch?v=58TttNSeOEk&t=2042s) |
-| **Leo** | 9 | 91% | 18 из 20 | 103% | [8-я, 1:19:03](https://www.youtube.com/watch?v=XVtzHhJqi6c&t=4743s) |
 | **Frenk92** | 5 | 91% | 9 из 13 | 101% | [12-я, 1:43:45](https://www.youtube.com/watch?v=eO1L10IgA4w&t=6225s) |
+| **COMEBACK** | 4 | 91% | 8 из 8 | 98% | [13-я, 2:41:56](https://www.youtube.com/watch?v=IsldILdmcY8&t=9716s) |
 | **Cpt_Bravo** | 6 | 91% | 14 из 17 | 102% | [8-я, 2:28:30](https://www.youtube.com/watch?v=QXUw0QFohbE&t=8910s) |
-| **Veter** | 13 | 90% | 38 из 42 | 104% | [16-я, 3:00:58](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=10858s) |
-| **byshkass** | 4 | 90% | 9 из 10 | 105% | [9-я, 0:39:38](https://www.youtube.com/watch?v=LgWboDNkdjc&t=2378s) |
 | **-sASH** | 18 | 90% | 50 из 59 | 102% | [16-я, 3:00:58](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=10858s) |
 | **OverGoodSkill** | 5 | 90% | 11 из 12 | 104% | [16-я, 0:49:59](https://www.youtube.com/watch?v=eO1L10IgA4w&t=2999s) |
-| **ilyshatheslayer** | 3 | 90% | 6 из 7 | 107% | [9-я, 6:32:49](https://www.youtube.com/watch?v=G7Ov2d7UsQw&t=23569s) |
 | **HappyGhoull** | 6 | 89% | 19 из 21 | 103% | [17-я, 1:54:01](https://www.youtube.com/watch?v=8ExFc2Df0_M&t=6841s) |
+| **Veter** | 15 | 89% | 42 из 46 | 104% | [16-я, 3:00:58](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=10858s) |
+| **Kudryavtsefff** | 4 | 89% | 10 из 12 | 97% | [14-я, 1:46:10](https://www.youtube.com/watch?v=25BcyOj39rc&t=6370s) |
+| **[CbIHa]** | 3 | 88% | 8 из 9 | 97% | [16-я, 1:44:34](https://www.youtube.com/watch?v=H5TW-y4kHxA&t=6274s) |
 | **ROYKSOPP** | 6 | 88% | 17 из 20 | 99% | [16-я, 1:52:28](https://www.youtube.com/watch?v=0twX10Pgzbw&t=6748s) |
 | **SOFA** | 21 | 88% | 40 из 52 | 102% | [15-я, 1:29:13](https://www.youtube.com/watch?v=58TttNSeOEk&t=5353s) |
-| **SAD_LOD** | 4 | 88% | 13 из 14 | 97% | [8-я, 1:22:14](https://www.youtube.com/watch?v=QXUw0QFohbE&t=4934s) |
+| **ilyshatheslayer** | 6 | 88% | 13 из 14 | 104% | [9-я, 6:32:49](https://www.youtube.com/watch?v=G7Ov2d7UsQw&t=23569s) |
 
 Роль игрока в каждой игре видна по табло на 4-й и 5-й волнах. Деф держит вал не ниже среднего по своей команде и съедает в миде крипов, которых пропустил корм. Ниже игроки хотя бы с 3 играми в роли дефа и от 88% волн без пуска; волны засыла это 6, 7, 16 и 17. Ссылка ведёт на самую тяжёлую волну, которую игрок удержал: на ней пустила половина лобби или больше. В среднем деф проходит без пуска 86% волн.
 
-Дефа чаще всего ставят третьим и четвёртым игроком команды на табло: в этих слотах дефом играют 78% игроков, кормом только 4%. Корм почти всегда в первых двух слотах команды.
+Дефа чаще всего ставят третьим и четвёртым игроком команды на табло: в этих слотах дефом играют 77% игроков, кормом только 5%. Корм почти всегда в первых двух слотах команды.
 
-Среди дефов с 5 играми и больше линию лучше всех держат **run-Vasya-run** (97% волн без пуска в 5 играх, 13 из 14 волн засыла) и **samnek** (94% в 13 играх). У **-sASH** 90% волн без пуска в 18 играх в роли дефа. Самая сильная волна **-sASH** это 16-я, на которой пустили шесть игроков из восьми, а **-sASH** и **Veter** удержали свои линии. [16-я волна](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=10848s) Ещё у **-sASH** вал к 15-й волне в среднем на 5% выше лобби. [Игра без единого пуска](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=3214s)
+Среди дефов с 5 играми и больше линию лучше всех держат **run-Vasya-run** (97% волн без пуска в 5 играх, 13 из 14 волн засыла) и **bakhzveR** (95% в 6 играх). У **-sASH** 90% волн без пуска в 18 играх в роли дефа. Самая сильная волна **-sASH** это 16-я, на которой пустили шесть игроков из восьми, а **-sASH** и **Veter** удержали свои линии. [16-я волна](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=10848s) Ещё у **-sASH** вал к 15-й волне в среднем на 5% выше лобби. [Игра без единого пуска](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=3214s)
 
 ![Табло сразу после 16-й волны](assets/frames/sash_wave16_hold.jpg)
 *Кадр из записи канала Ilyshatheslayer_ltdx20, [3:00:48](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=10848s)*
@@ -125,19 +125,19 @@
 
 | Игрок | Игр кормом | Без пуска с 6-й по 15-ю | Лучший возврат | Инк к 10-й к лобби | Момент |
 | --- | --- | --- | --- | --- | --- |
-| **[-toxic-]** | 2 | 95% | с 5-й | +7% | [5-я, 0:12:38](https://www.youtube.com/watch?v=H5TW-y4kHxA&t=758s) |
-| **Veter** | 7 | 81% | с 6-й | +0% | [6-я, 0:15:58](https://www.youtube.com/watch?v=KSxcRDtdsLs&t=958s) |
+| **Veter** | 6 | 84% | с 6-й | -1% | [6-я, 0:15:58](https://www.youtube.com/watch?v=KSxcRDtdsLs&t=958s) |
 | **AGENTyC** | 8 | 76% | с 6-й | +2% | [6-я, 0:23:29](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=1409s) |
 | **ROYKSOPP** | 2 | 75% | с 12-й | +36% | [12-я, 2:43:27](https://www.youtube.com/watch?v=CnXjfIi_5VY&t=9807s) |
-| **Gr1ff1N** | 4 | 75% | с 9-й | +1% | [6-я, 1:34:46](https://www.youtube.com/watch?v=riXe96W3EYA&t=5686s) |
 | **Passion.LTD** | 9 | 74% | с 6-й | -1% | [6-я, 10:50:31](https://www.youtube.com/watch?v=QXUw0QFohbE&t=39031s) |
 | **xlopni_pastb** | 11 | 72% | с 6-й | +6% | [6-я, 2:22:08](https://www.youtube.com/watch?v=3BAc1aXJSaw&t=8528s) |
 | **MoonNoob** | 6 | 72% | с 6-й | +6% | [6-я, 1:16:16](https://www.youtube.com/watch?v=QXUw0QFohbE&t=4576s) |
+| **nocomment** | 2 | 71% | с 9-й | +24% | [9-я, 1:32:48](https://www.youtube.com/watch?v=eO1L10IgA4w&t=5568s) |
 | **√Ck** | 2 | 70% | с 15-й | +4% | [15-я, 2:50:15](https://www.youtube.com/watch?v=QXUw0QFohbE&t=10215s) |
+| **Gr1ff1N** | 3 | 70% | с 10-й | +3% | [6-я, 1:34:46](https://www.youtube.com/watch?v=riXe96W3EYA&t=5686s) |
 
-Корм на 4-й и 5-й держит вал ниже команды, в среднем около 88% от её среднего, нарочно пропускает волну в мид к дефам и вкладывает золото в виспов, ламбер и инк: к 6-й его инк на 13% выше команды. Лик корма на этих волнах входит в план. Дальше важно, как быстро он возвращается к обороне без пуска. Ниже игроки хотя бы с 2 играми в роли корма и от 70% чистых волн с 6-й по 15-ю. «Лучший возврат»: волна, с которой игрок держал без пуска до 15-й. Ссылка ведёт на первую чистую волну после роли корма.
+Корм на 4-й и 5-й держит вал ниже команды, в среднем около 89% от её среднего, нарочно пропускает волну в мид к дефам и вкладывает золото в виспов, ламбер и инк: к 6-й его инк на 14% выше команды. Лик корма на этих волнах входит в план. Дальше важно, как быстро он возвращается к обороне без пуска. Ниже игроки хотя бы с 2 играми в роли корма и от 70% чистых волн с 6-й по 15-ю. «Лучший возврат»: волна, с которой игрок держал без пуска до 15-й. Ссылка ведёт на первую чистую волну после роли корма.
 
-Сильнее всех экономику в роли корма разгоняли **ROYKSOPP** (инк к 10-й на 36% выше лобби) и **braga** (инк к 10-й на 17% выше лобби).
+Сильнее всех экономику в роли корма разгоняли **ROYKSOPP** (инк к 10-й на 36% выше лобби) и **nocomment** (инк к 10-й на 24% выше лобби).
 
 
 ### Кто разгонял экономику
@@ -182,6 +182,8 @@
 - **Frenk92** удержал 15-ю волну, на которой пустили семь игроков из восьми, и прошёл ту игру без пуска. [командный турнир, 0:49:49](https://www.youtube.com/watch?v=KSxcRDtdsLs&t=2989s)
 - **onemo7e** удержал 17-ю волну, на которой пустили шесть игроков из восьми. [командный турнир, 4:31:45](https://www.youtube.com/watch?v=eO1L10IgA4w&t=16305s)
 - **Cska924**, **Zef** и **Kudryavtsefff** прошли без пуска все 18 волн одной игры. [капитанский турнир, 1:39:41](https://www.youtube.com/watch?v=9vMVhER5Q8k&t=5981s)
+- **Fantomas27** и **KoJlxoZNIk** удержали 11-ю волну, на которой пустили шесть игроков из восьми. [MAJOR SUMMER, 0:35:41](https://www.youtube.com/watch?v=IsldILdmcY8&t=2141s)
+- **Alex_Lev** и **COMEBACK** удержали 13-ю волну, на которой пустили шесть игроков из восьми. [MAJOR SUMMER, 2:41:46](https://www.youtube.com/watch?v=IsldILdmcY8&t=9706s)
 - **Frenk92** собрал самый большой вал на табло за все прочитанные игры: 31 630 в бонусных волнах. [2:03:20](https://www.youtube.com/watch?v=OTuN9N5YxV8&t=7400s)
 
     ![Табло бонусной волны с валом 31 630](assets/frames/frenk92_top_value.jpg)
