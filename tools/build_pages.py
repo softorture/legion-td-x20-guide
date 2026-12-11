@@ -14,11 +14,11 @@ PAGES = [  # key, title in the nav, folder under docs ('' = site root), markdown
     ("cheat", "Основы", "", "README.md"),
     ("guide", "Гайд", "guide", "reference.md"),
     ("captain", "Руль", "captain", "captain.md"),
-    ("builds", "Билды по волнам", "builds", None),
-    ("stats", "Статистика юнитов", "stats", None),
+    ("builds", "Билды", "builds", None),
+    ("stats", "Статистика", "stats", None),
     ("tournament", "Турнирные факты", "tournament", "tournament.md"),
     ("rating", "Рейтинг", "rating", None),
-    ("research", "Подробный разбор", "research", "research.md"),
+    ("research", "Разбор", "research", "research.md"),
 ]
 LINKS = {"README.md": "", "reference.md": "guide/", "captain.md": "captain/", "research.md": "research/", "tournament.md": "tournament/",
          "https://softorture.github.io/legion-td-x20-guide/builds/": "builds/",
@@ -34,6 +34,41 @@ NAV_CSS = """.sitenav{display:flex;flex-wrap:wrap;gap:8px}
 # chart colours, checked with the dataviz validator against the panel #1c2a44 (dark mode): gold and blue are the two series
 # (high games, general stream), green the third stacked part; red is the leak colour
 C_GOLD, C_BLUE, C_GREEN, C_RED = "#bb8a30", "#4f95dc", "#3fa86a", "#e0594d"
+
+NAV_ICONS = {  # own line icons, 24x24, drawn with currentColor
+    "cheat": '<path d="M12 6c-2-1.6-4.6-2-8-2v14c3.4 0 6 .4 8 2 2-1.6 4.6-2 8-2V4c-3.4 0-6 .4-8 2z"/><path d="M12 6v14"/>',
+    "guide": '<path d="M7 4h11a2 2 0 0 1 2 2v1H9"/><path d="M7 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7"/><path d="M9 11h6M9 15h6"/>',
+    "captain": '<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/>',
+    "builds": '<path d="M3 20h18"/><path d="M5 20v-5h4v5M10 20V9h4v11M15 20v-8h4v8"/><path d="M10 9l2-3 2 3"/>',
+    "stats": '<path d="M4 4v16h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
+    "tournament": '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5H5v1a3 3 0 0 0 3 3M16 5h3v1a3 3 0 0 1-3 3M12 13v4M8.5 20h7M10 17h4v3h-4z"/>',
+    "rating": '<path d="M3 20h18M4 20v-6h5v6M9.5 20V9h5v11M15 20v-4h5v4"/><path d="M12 3l.9 1.8 2 .3-1.5 1.400.4 2-1.8-1-1.8 1 .4-2L9.1 5.1l2-.3z"/>',
+    "research": '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5M8 10.5h5M10.5 8v5"/>',
+}
+NAVX = """/*nav2*/
+.sitenav{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:10px 10px 12px;position:relative;
+  background:linear-gradient(0deg,rgba(79,181,117,.30),rgba(79,181,117,0) 7px),
+    linear-gradient(180deg,rgba(215,171,85,.13),rgba(215,171,85,0) 45%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28'%3E%3Cg fill='none' stroke-width='1'%3E%3Cpath stroke='%23000' stroke-opacity='.32' d='M0 .5h56M0 14.5h56M14 0v14M42 0v14M0 14v14M28 14v14M56 14v14'/%3E%3Cpath stroke='%23fff' stroke-opacity='.045' d='M0 1.5h56M0 15.5h56M15 1v13M43 1v13M1 15v13M29 15v13'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg,#26365a,#131b2e);
+  box-shadow:inset 0 0 0 1px #8c7342,inset 0 0 0 2px rgba(0,0,0,.35),inset 0 -3px 0 0 #2c5f3a;
+  clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
+.sitenav a{--cut:7px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:7px 11px 7px 9px;font-size:15px;background:rgba(17,25,43,.88);color:#ece4d2;
+  text-decoration:none;font-weight:500;line-height:1.2;white-space:nowrap;border:0;border-radius:0;
+  clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut));
+  box-shadow:inset 0 0 0 1px #8c7342}
+.sitenav a svg{width:18px;height:18px;flex:none;fill:none;stroke:#d7ab55;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sitenav a:hover{background:rgba(35,54,90,.95);box-shadow:inset 0 0 0 1px #d7ab55;border-color:transparent}
+.sitenav a[aria-current="page"]{background:linear-gradient(180deg,#e9c676,#c0923c);color:#1a1408;box-shadow:inset 0 0 0 1px #f4dfa6;font-weight:600}
+.sitenav a[aria-current="page"] svg{stroke:#1a1408}
+@media (max-width:820px){
+  .sitenav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:0 -18px;padding:9px 18px 11px;scrollbar-width:none;clip-path:none;
+    box-shadow:inset 0 1px 0 0 #8c7342,inset 0 -3px 0 0 #2c5f3a,inset 0 -4px 0 0 #8c7342}
+  .sitenav::-webkit-scrollbar{display:none}
+  .sitenav a{flex:none;font-size:16px}
+}
+/*end nav2*/
+"""
 
 NIGHT_CSS = """:root{
   --night:#152036; --panel:#1c2a44; --raised:#23365a; --line:#33476b;
@@ -64,6 +99,8 @@ footer p{margin:0}
   .sitenav a{flex:none}
 }
 """
+NIGHT_CSS += NAVX
+NAV_CSS += NAVX
 
 # everything inside the markdown part lives under .prose, so the cheatsheet can carry it next to the concept styles
 PROSE_CSS = """.prose{display:flex;flex-direction:column;gap:34px}
@@ -941,7 +978,7 @@ def cheatsheet(depth):
     body = re.sub(r"<h1([^>]*)>(.*?)</h1>", r"<h2\1>\2</h2>", body, count=1, flags=re.S)
     up = "../" * depth
     s = s.replace("const W=D.waves, U='../icons/', I='i/';", f"const W=D.waves, U='{up}icons/', I='{up}new/i/';")
-    s = s.replace("</style>", PROSE_CSS + ".prose .intro h2{margin-bottom:8px}\n.prose .intro p{color:var(--text-2);max-width:66ch}\n</style>", 1)
+    s = s.replace("</style>", NAVX + PROSE_CSS + ".prose .intro h2{margin-bottom:8px}\n.prose .intro p{color:var(--text-2);max-width:66ch}\n</style>", 1)
     s = re.sub(r'<nav class="sitenav".*?</nav>', nav("cheat", depth), s, count=1, flags=re.S)
     s = s.replace("<footer>", f'<div class="prose">\n{body}\n</div>\n\n<footer>', 1)
     s = s.replace("</style>", ".who .big.arena-ic{align-self:start;aspect-ratio:1/1;height:auto}\n</style>", 1)
@@ -955,15 +992,15 @@ def nav(cur, depth):
     out = '<nav class="sitenav" aria-label="Разделы гайда">'
     for key, title, folder, _ in PAGES:
         href = up + (folder + "/" if folder else "") or "./"
-        out += f'<a href="{href}"' + (' aria-current="page"' if key == cur else "") + f">{title}</a>"
+        out += f'<a href="{href}"' + (' aria-current="page"' if key == cur else "") + f'><svg viewBox="0 0 24 24" aria-hidden="true">{NAV_ICONS[key]}</svg>{title}</a>'
     js = "<script>(function(){var n=document.currentScript.parentNode,a=n.querySelector('[aria-current]');if(a)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})()</script>"
     return out + js + "</nav>"
 
 
 def patch_nav(path, cur, depth):
     s = path.read_text(encoding="utf-8")
-    if "sitenav{" not in s:
-        s = s.replace("</style>", NAV_CSS + "</style>", 1)
+    s = re.sub(r"/\*nav2\*/.*?/\*end nav2\*/\n?", "", s, flags=re.S)
+    s = s.replace("</style>", (NAVX if "sitenav{" in s else NAV_CSS) + "</style>", 1)
     if '<nav class="sitenav"' in s:
         s = re.sub(r'<nav class="sitenav".*?</nav>', nav(cur, depth), s, count=1, flags=re.S)
     else:
