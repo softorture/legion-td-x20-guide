@@ -956,7 +956,8 @@ def nav(cur, depth):
     for key, title, folder, _ in PAGES:
         href = up + (folder + "/" if folder else "") or "./"
         out += f'<a href="{href}"' + (' aria-current="page"' if key == cur else "") + f">{title}</a>"
-    return out + "</nav>"
+    js = "<script>(function(){var n=document.currentScript.parentNode,a=n.querySelector('[aria-current]');if(a)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2;})()</script>"
+    return out + js + "</nav>"
 
 
 def patch_nav(path, cur, depth):
