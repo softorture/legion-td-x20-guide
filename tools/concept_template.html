@@ -189,13 +189,13 @@ footer{color:var(--text-2);font-size:14px;display:flex;flex-direction:column;gap
 
 <header class="hero">
   <h1>Двадцать волн: что ставить, сколько копить и где ждать засыл</h1>
-  <p class="lead">Основы Legion TD x20 OZ, режим Prophet, 4 на 4. Под каждой волной видно, как часто на ней пускают сильные игроки. Карточка волны открывается по нажатию на неё.</p>
+  <p class="lead">Основы Legion TD x20 OZ, режим Prophet, 4 на 4. Под каждой волной видно, как часто на ней ликают сильные игроки. Карточка волны открывается по нажатию на неё.</p>
 </header>
 
 <section aria-label="Волны">
   <div class="rail-wrap"><div class="rail" id="rail" role="group" aria-label="Волны с 1 по 20"></div></div>
   <div class="legend">
-    <span><span class="bar"></span>доля игроков, пустивших на турнирах</span>
+    <span><span class="bar"></span>доля игроков, ликнувших на турнирах</span>
     <span><span class="bar hatch"></span>по табло не видно: 1-я волна служит для сверки, 20-я финальная</span>
     <span><svg viewBox="0 0 16 16" width="16" height="16" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M2 12h12l1-8-4 3-3-5-3 5-4-3z" fill="#d7ab55"/></svg>чемпа берут больше половины сильных</span>
     <span><svg viewBox="0 0 16 16" width="16" height="16" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path d="M3 1v14M3 2h9l-2 3 2 3H3" fill="none" stroke="#e0594d" stroke-width="2" stroke-linejoin="round"/></svg>волна, на которую засылает каждая третья команда и чаще</span>
@@ -208,7 +208,7 @@ footer{color:var(--text-2);font-size:14px;display:flex;flex-direction:column;gap
   <p><img class="ei" data-i="gold.png" alt=""> Вал: столько держат сильные игроки, которые до 9-й волны не текли. Слоты экономики: виспы вместе со стартовым и апы ламбера, как на табло.</p>
   <p><img class="ei" data-i="lumber.png" alt=""> У наёмника цена в ламбере, красная цифра: доля от всего ламбера засыла на эту волну.</p>
   <p>«Что ставить»: хай игры, юнит считается, если на него приходится от 15% вала линии (с 12-й волны от 8%); «текут» значит недобор золота больше 15% линии.</p>
-  <p>«Пускают на турнирах»: сюда входит и плановый корм. На 4-й и 5-й около двух третей ликов дают игроки, которые нарочно пропускают волну в мид к союзникам ради экономики, подробнее в <a href="captain/#корм-и-деф">Руле, раздел «Корм и деф»</a>.</p>
+  <p>«Ликают на турнирах»: сюда входит и плановый корм. На 4-й и 5-й около двух третей ликов дают игроки, которые нарочно пропускают волну в мид к союзникам ради экономики, подробнее в <a href="captain/#корм-и-деф">Руле, раздел «Корм и деф»</a>.</p>
 </details>
 
 <section>
@@ -222,7 +222,7 @@ footer{color:var(--text-2);font-size:14px;display:flex;flex-direction:column;gap
 
 <section>
   <h2>Под засылом решает вал</h2>
-  <p class="sub">Сколько игроков пустили на волнах 4 до 9, когда соперник заслал от 1 500 ламбера, в зависимости от вала относительно рекомендованного игрой. Почти сотня хай игр.</p>
+  <p class="sub">Сколько игроков ликнули на волнах 4 до 9, когда соперник заслал от 1 500 ламбера, в зависимости от вала относительно рекомендованного игрой. Почти сотня хай игр.</p>
   <div class="chart" id="under" style="margin-top:16px"></div>
 </section>
 
@@ -248,7 +248,7 @@ function rail(){
     if(e.w===11) h+='<button class="gate wv" data-w="a" aria-pressed="'+(cur==='a')+'" aria-label="Арена после 10-й волны: сколько ламбера шлют и кто её забирает">'+SWORDS+'<span></span><b class="num">арена</b></button>';
     const has=e.tleak!=null;
     const marks=(e.champ>=0.5?'<span title="чемпа берут '+pct(e.champ)+'">'+CROWN+'</span>':'')+((e.send_share||0)>=0.3?'<span title="засылают '+pct(e.send_share)+' команд">'+FLAG+'</span>':'');
-    h+='<button class="wv" data-w="'+e.w+'" aria-pressed="'+(e.w===cur)+'" aria-label="Волна '+e.w+(has?', пускают '+pct(e.tleak):'')+'">'
+    h+='<button class="wv" data-w="'+e.w+'" aria-pressed="'+(e.w===cur)+'" aria-label="Волна '+e.w+(has?', ликают '+pct(e.tleak):'')+'">'
       +'<span class="meter">'+(has?'<i style="--h:'+Math.max(4,e.tleak/MAXL*78)+'%;--k:'+k+'"></i><b>'+pct(e.tleak)+'</b>':'<i class="none"></i>')+'</span>'
       +'<span class="ic"><img src="'+I+e.icon+'" alt="" width="46" height="46"></span><span class="num">'+e.w+'</span><span class="marks">'+marks+'</span></button>';
   });
@@ -297,7 +297,7 @@ function card(){
    +'<div class="block"><h4>Вал к началу волны</h4><div class="bignum"><img src="'+I+'gold.png" alt="">'+(e.val?sp(e.val):'нет данных')+'</div></div>'
    +'<div class="block"><h4>Экономика, как на табло</h4>'+slots(wi,10,'wisp.png','виспов '+wi+' из 10')+slots(lu,9,'lumberup.png','апов ламбера '+lu+' из 9')+'</div>';
   h+='<div class="row"><div class="block danger"><h4>Как часто здесь ломаются</h4>'
-   +(e.tleak!=null?'<div class="dbar"><span>пускают на турнирах</span><b>'+pct(e.tleak)+'</b><span class="track"><i style="width:'+e.tleak*100+'%"></i></span></div>':'')
+   +(e.tleak!=null?'<div class="dbar"><span>ликают на турнирах</span><b>'+pct(e.tleak)+'</b><span class="track"><i style="width:'+e.tleak*100+'%"></i></span></div>':'')
    +(e.w>=10?'<div class="dbar"><span>игр кончается на этой волне</span><b>'+pct(e.end)+'</b><span class="track"><i class="dark" style="width:'+e.end*100+'%"></i></span></div>':'')
    +(e.champ!=null?'<div class="dbar"><span>чемпа берут</span><b>'+pct(e.champ)+'</b><span class="track"><i style="width:'+e.champ*100+'%;background:var(--gold)"></i></span></div>':'')
    +'</div>';

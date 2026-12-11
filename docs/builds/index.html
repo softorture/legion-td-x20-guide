@@ -254,7 +254,7 @@ main h1+p{font-size:17px!important;line-height:1.6!important;max-width:66ch!impo
       <span><img src="wisp.png" alt="">виспы, <img src="lumberup.png" alt="" style="margin-left:4px">апы ламбера</span>
     </div>
     <div class="legend small" style="margin-top:6px">
-      <span><span class="sw leak"></span>красная рамка: пустил на этой волне</span>
+      <span><span class="sw leak"></span>красная рамка: ликнул на этой волне</span>
       <span><span class="sw ate"></span>зелёная рамка: доел в миду</span>
       <span><span class="sw weakf"></span>пунктир: с 12 волны признак слабее</span>
     </div>
@@ -278,8 +278,8 @@ main h1+p{font-size:17px!important;line-height:1.6!important;max-width:66ch!impo
     <p>Расстановка восстановлена из приказов в реплеях. Где стоит постройка, записано точно. Какой именно юнит апнули или продали, определяется по номерам юнитов, это удаётся для 89% построек. Остальные показаны такими, какими их поставили.</p>
     <p>Вал это сумма показанных юнитов по тем же правилам, что на табло в игре. Через дробь идут виспы и апы ламбера, как на табло: виспы вместе со стартовым, апы считаются с момента заказа.</p>
     <p>Показано состояние к началу волны. Боя в реплее нет, он хранит только приказы игроков, поэтому рамки считаются по золоту. Красная рамка: за волну игрок потратил заметно меньше, чем приносит его линия (недобор больше 15% линии). Зелёная: в ту же волну у союзника недобор, а этот игрок потратил больше, чем дала его линия. Рамка относится к волне, которая сейчас выбрана, то есть к бою с этой расстановкой.</p>
-    <p>Насколько рамкам можно верить, проверено на трёх играх, где пуски посчитаны точно по табло. Волны с 1 по 9: из 21 красной рамки верны 17, но ловится только 4 пуска из 10, в основном крупные. Мелкий пуск и пуск, после которого игрок всё равно потратил запас, рамка не видит. С 12 волны рамка пунктирная: верны 6 из 10. На 10 и 11 волнах рамок нет, арена сбивает счёт золота. Копит игрок золото или пустил, по реплею не отличить, поэтому красная рамка это «похоже, пустил», а не приговор.</p>
-    <p>В играх с пометкой «пуски по табло» число пущенных крипов точное на тех волнах, где табло было открыто в записи. В остальных играх имён игроков нет, линии подписаны цветами, как в игре. Турнирные игры показаны с никами: пуски в них взяты с табло трансляции.</p>
+    <p>Насколько рамкам можно верить, проверено на трёх играх, где лики посчитаны точно по табло. Волны с 1 по 9: из 21 красной рамки верны 17, но ловится только 4 лика из 10, в основном крупные. Мелкий лик и лик, после которого игрок всё равно потратил запас, рамка не видит. С 12 волны рамка пунктирная: верны 6 из 10. На 10 и 11 волнах рамок нет, арена сбивает счёт золота. Копит игрок золото или ликнул, по реплею не отличить, поэтому красная рамка это «похоже, ликнул», а не приговор.</p>
+    <p>В играх с пометкой «лики по табло» число ликнутых крипов точное на тех волнах, где табло было открыто в записи. В остальных играх имён игроков нет, линии подписаны цветами, как в игре. Турнирные игры показаны с никами: лики в них взяты с табло трансляции.</p>
   </details></section>
 <footer><p>Есть предложения, как улучшить гайд? Пишите в Telegram: <a href="https://t.me/rarealmatysnowflake">@rarealmatysnowflake</a></p></footer>
 </main>
@@ -305,10 +305,10 @@ const ECO=e=>'<span class="eco" title="виспы вместе со старто
 // frame for a player on a wave: k = X exact leak, H exact hold, L/l probable leak, A/a ate in mid (lower case = weak, wave 12 and later)
 function mark(p,wi){
   const k=(p.k||'')[wi]||'.', q=(p.q||[])[wi]||0, w=wi+1;
-  if(k==='X') return {cls:'leak',tag:'',short:'пустил '+q+' из '+(CREEPS[wi]||'?'),long:'По табло пустил '+q+' '+plural(q,'крипа','крипов','крипов')+' из '+(CREEPS[wi]||'?')+'.'};
+  if(k==='X') return {cls:'leak',tag:'',short:'ликнул '+q+' из '+(CREEPS[wi]||'?'),long:'По табло ликнул '+q+' '+plural(q,'крипа','крипов','крипов')+' из '+(CREEPS[wi]||'?')+'.'};
   if(k==='H') return {cls:'',tag:'',short:'',long:'По табло линию удержал.'};
-  if(k==='L') return {cls:'leak',tag:'',short:'похоже, пустил',long:'Похоже, пустил: недобор около '+sp(q)+' золота за волну.'};
-  if(k==='l') return {cls:'leak weak',tag:'weak',short:'мог пустить',long:'Мог пустить: недобор около '+sp(q)+' золота за волну. После 11 волны признак слабый.'};
+  if(k==='L') return {cls:'leak',tag:'',short:'похоже, ликнул',long:'Похоже, ликнул: недобор около '+sp(q)+' золота за волну.'};
+  if(k==='l') return {cls:'leak weak',tag:'weak',short:'мог ликнуть',long:'Мог ликнуть: недобор около '+sp(q)+' золота за волну. После 11 волны признак слабый.'};
   if(k==='A') return {cls:'ate',tag:'ate',short:'доел в миду',long:'Доел в миду: потратил примерно на '+sp(q)+' золота больше, чем дала линия.'};
   if(k==='a') return {cls:'ate weak',tag:'ate weak',short:'мог доесть в миду',long:'Мог доесть в миду: потратил примерно на '+sp(q)+' золота больше, чем дала линия. После 11 волны признак слабый.'};
   return {cls:'',tag:'',short:'',long:''};
@@ -366,12 +366,12 @@ function render(){
   let wh=''; for(let i=1;i<=g.w;i++){
     if(i===11) wh+=g.ar?'<button type="button" class="gate" data-w="a" aria-pressed="'+(!!S.a)+'" aria-label="Арена после 10-й волны: вал, засыл и кто победил" title="Арена: вал команд, засыл и победитель">'+SWORDS+'<span>арена</span></button>':'<span class="gate" aria-hidden="true" title="арена после 10-й волны">'+SWORDS+'<span>арена</span></span>';
     const nl=g.p.filter(p=>'XLl'.includes((p.k||'')[i-1]||'.')).length, cr=WV[i-1]||['?'];
-    wh+='<button type="button" data-w="'+i+'" aria-pressed="'+(!S.a&&i===w)+'" aria-label="Волна '+i+', '+esc(cr[0])+(nl?', пустили '+nl:'')+'" title="Волна '+i+': '+esc(cr[0])+(nl?', пустили '+nl+' из '+g.p.length:'')+'">'
+    wh+='<button type="button" data-w="'+i+'" aria-pressed="'+(!S.a&&i===w)+'" aria-label="Волна '+i+', '+esc(cr[0])+(nl?', ликнули '+nl:'')+'" title="Волна '+i+': '+esc(cr[0])+(nl?', ликнули '+nl+' из '+g.p.length:'')+'">'
       +'<img src="'+WI(i)+'" alt="" width="34" height="34"><span class="n">'+i+'</span><span class="lk">'+(nl?'<i style="width:'+Math.max(25,nl/g.p.length*100)+'%"></i>':'')+'</span></button>'; }
   document.getElementById('waves').innerHTML=wh;
   const selb=document.querySelector('.waves button[aria-pressed="true"]'), rail=document.querySelector('.wrail');
   if(selb&&rail.scrollWidth>rail.clientWidth){ const l=selb.getBoundingClientRect().left-rail.getBoundingClientRect().left+rail.scrollLeft-rail.clientWidth/2+selb.offsetWidth/2; rail.scrollTo({left:Math.max(0,l)}); }
-  document.getElementById('ginfo').innerHTML='<span class="chip">'+g.w+' '+plural(g.w,'волна','волны','волн')+'</span><span class="chip win">победила '+TEAML[g.win]+'</span>'+(g.tour?'<span class="chip tour">турнир, с никами</span>':(g.x?'<span class="chip tour">пуски по табло</span>':''));
+  document.getElementById('ginfo').innerHTML='<span class="chip">'+g.w+' '+plural(g.w,'волна','волны','волн')+'</span><span class="chip win">победила '+TEAML[g.win]+'</span>'+(g.tour?'<span class="chip tour">турнир, с никами</span>':(g.x?'<span class="chip tour">лики по табло</span>':''));
   const arena=!!(S.a&&g.ar);
   document.getElementById('arena-sec').hidden=!arena; document.getElementById('lanes-sec').hidden=arena; document.getElementById('detail-sec').hidden=arena; document.getElementById('teams').hidden=arena;
   if(arena){ document.getElementById('arena-sec').innerHTML=arenaHTML(g); try{ history.replaceState(null,'','#g='+encodeURIComponent(g.n.replace('#',''))+'&w=a'); }catch(e){} return; }
@@ -427,7 +427,7 @@ function render(){
   try{ history.replaceState(null,'','#g='+encodeURIComponent(g.n.replace('#',''))+'&w='+w+'&p='+S.p); }catch(e){}
 }
 const sel=document.getElementById('game');
-sel.innerHTML=D.games.map((g,i)=>'<option value="'+i+'">'+esc(g.n)+', '+g.w+' '+plural(g.w,'волна','волны','волн')+', победила '+TEAML[g.win]+(g.tour?', с никами':(g.x?', пуски по табло':''))+'</option>').join('');
+sel.innerHTML=D.games.map((g,i)=>'<option value="'+i+'">'+esc(g.n)+', '+g.w+' '+plural(g.w,'волна','волны','волн')+', победила '+TEAML[g.win]+(g.tour?', с никами':(g.x?', лики по табло':''))+'</option>').join('');
 sel.addEventListener('change',()=>{S.g=+sel.value;S.w=Math.min(S.w,D.games[S.g].w);if(!D.games[S.g].ar)S.a=false;render();});
 document.getElementById('waves').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.w==='a'){S.a=true;S.w=10;}else{S.a=false;S.w=+b.dataset.w;}render();});
 document.getElementById('board').addEventListener('click',e=>{const b=e.target.closest('.lanecard');if(b){S.p=+b.dataset.p;render();}});
