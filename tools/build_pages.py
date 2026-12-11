@@ -162,6 +162,9 @@ PROSE_CSS = """.prose{display:flex;flex-direction:column;gap:34px}
 .prose table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
 .prose th,.prose td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 .prose th{font-weight:600;color:var(--text-2);background:var(--raised);font-size:13.5px}
+.prose .tbl:has(th:nth-child(12)) th,.prose .tbl:has(th:nth-child(12)) td{padding:8px 4px;text-align:center}
+.prose .tbl:has(th:nth-child(12)) th:first-child,.prose .tbl:has(th:nth-child(12)) td:first-child{text-align:left;padding-left:12px}
+.prose .tbl,.crail-wrap{scrollbar-width:thin;scrollbar-color:#33476b transparent}
 .prose tr:last-child td{border-bottom:0}
 .prose td img.ui{display:inline-block;width:20px;height:20px;border-radius:2px;vertical-align:-5px;margin-right:5px;box-shadow:0 0 0 1px var(--gold-dim)}
 .prose td img.um{box-shadow:0 0 0 1px var(--red)}
@@ -781,6 +784,7 @@ CAP_CSS = """
 .crail-wrap{overflow-x:auto;scroll-snap-type:x proximity;margin:0 -4px;padding:4px 4px 10px;scrollbar-width:thin}
 .crail{display:flex;gap:3px;min-width:max-content}
 .crail button{all:unset;cursor:pointer;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 1px 5px;border-radius:3px;min-width:44px}
+@media (min-width:821px){.crail{min-width:0}.crail button{flex:1 1 0;min-width:28px}.crail .wi{width:100%;max-width:36px;height:auto;aspect-ratio:1}}
 .crail button:hover,.crail button:focus-visible{background:var(--raised)}
 .crail button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 .crail button[aria-pressed="true"]{background:var(--raised);box-shadow:inset 0 0 0 1px var(--gold)}
