@@ -765,7 +765,7 @@ _SVG = {
 }
 # section button icons by words in the heading, first match wins; unknown headings get no icon
 TOC_ICONS = [
-    ("медали", "svg:star"), ("заканчивались", "new/i/wave17.png"), ("где ликают", "new/i/wave08.png"), ("надёжные дефы", "icons/role_wall.png"),
+    ("медали", "svg:star"), ("заканчивались", "new/i/wave17.png"), ("где ликают", "new/i/wave08.png"), ("надёжные деферы", "icons/role_wall.png"),
     ("корм:", "new/i/wisp.png"), ("яркие", "svg:bolt"), ("комментатор", "svg:chat"), ("откуда данные", "svg:info"),
     ("корм и деф", "new/i/wisp.png"), ("что сказать", "new/i/wave07.png"), ("пять решений", "new/i/champ.png"), ("фразы", "svg:chat"),
     ("пик своей", "icons/BTNstromgardefootman.png"), ("что проверять", "svg:info"), ("арена", "svg:swords"), ("кинга", "new/i/king.png"), ("экономика", "new/i/wisp.png"),
@@ -782,7 +782,7 @@ TOC_ICONS = [
 ]
 
 
-HEAD_ICONS = [("Самые надёжные дефы", "icons/role_wall.png"), ("Корм: кто быстрее", "new/i/wisp.png")]
+HEAD_ICONS = [("Самые надёжные деферы", "icons/role_wall.png"), ("Корм: кто быстрее", "new/i/wisp.png")]
 
 
 def toc_link(i, t, up):
